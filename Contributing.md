@@ -1,0 +1,1 @@
+TODO: add general info how to contribute
