@@ -1,0 +1,1 @@
+This project uses GPL-3.0 license. For more information visit the [LICENSE](../blob/main/LICENSE) page.
