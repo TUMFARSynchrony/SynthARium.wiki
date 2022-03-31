@@ -7,6 +7,7 @@ experimental-hub is an online tool for researchers in the field of synchrony to 
 - [Project Setup](./Project-Setup)
 - [Usage](./Usage)
 - [Privacy](./Privacy)
+- [Technical Documentation](./Technical-Documentation)
 - [Contributing](./Contributing)
   - [Conventions](./Contributing#Conventions)
 - [Acknowledgements](./Acknowledgements)
