@@ -2,6 +2,7 @@
 - [Project Setup](./Project-Setup)
 - [Usage](./Usage)
 - [Privacy](./Privacy)
+- [Technical Documentation](./Technical-Documentation)
 - [Contributing](./Contributing)
   - [Conventions](./Contributing#Conventions)
 - [Acknowledgements](./Acknowledgements)
