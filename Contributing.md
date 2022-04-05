@@ -1,8 +1,1 @@
-TODO: add general info how to contribute
-
-# Conventions
-## Git Commit Messages
-## Git Branch Naming
-## Folder Structure
-## Python
-## React
+If you want to contribute, please have a look at the [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
