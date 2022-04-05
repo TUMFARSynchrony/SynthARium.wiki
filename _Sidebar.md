@@ -4,6 +4,5 @@
 - [Privacy](./Privacy)
 - [Technical Documentation](./Technical-Documentation)
 - [Contributing](./Contributing)
-  - [Conventions](./Contributing#Conventions)
 - [Acknowledgements](./Acknowledgements)
 - [License](./License)
