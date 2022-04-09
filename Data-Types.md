@@ -90,7 +90,7 @@ Array: `[ … ]`
 	title: string,
 	description: string,
 	date: number,
-	timeLimit: number, // in ms
+	timeLimit: number,
 	record: boolean,
 	participants: [ Participant ],
 	startTime?: number,
