@@ -3,6 +3,7 @@
 - [Usage](./Usage)
 - [Privacy](./Privacy)
 - [Technical Documentation](./Technical-Documentation)
+    - [Data Types](./Data-Types)
 - [Contributing](./Contributing)
 - [Acknowledgements](./Acknowledgements)
 - [License](./License)
