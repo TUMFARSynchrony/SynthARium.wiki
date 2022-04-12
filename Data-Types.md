@@ -6,6 +6,21 @@ FORMAT:
 - Between types, insert a <br> for additional spacing
 -->
 
+# Contents:
+**General:**
+- [Format](#Format)
+- [Message](#Message)
+
+**Message Types:**
+- [Error](#Error)
+- [Success](#Success)
+- [Session](#Session)
+- [Participant](#Participant)
+- [Note](#Note)
+- [Filter](#Filter)
+
+<br>
+
 # Format:
 
 Required variable:
