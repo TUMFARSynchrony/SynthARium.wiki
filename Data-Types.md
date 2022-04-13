@@ -150,7 +150,7 @@ Array: `[ … ]`
 		z: number,
 	},
 	size: {
-		with: number,
+		width: number,
 		height: number
 	},
 }
