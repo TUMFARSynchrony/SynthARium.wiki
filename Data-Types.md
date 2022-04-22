@@ -192,4 +192,11 @@ Array: `[ … ]`
 
 # Filter
 
-TODO
+```
+{
+	type: string
+}
+```
+
+## Variables
+-   `type`: filter type (unique identifier)
