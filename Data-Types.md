@@ -7,17 +7,20 @@ FORMAT:
 -->
 
 # Contents:
-**General:**
-- [Format](#Format)
-- [Message](#Message)
 
-**Message Types:**
-- [Error](#Error)
-- [Success](#Success)
-- [Session](#Session)
-- [Participant](#Participant)
-- [Note](#Note)
-- [Filter](#Filter)
+**General:**
+
+-   [Format](#Format)
+-   [Message](#Message)
+
+**Data Types:**
+
+-   [Error](#Error)
+-   [Success](#Success)
+-   [Session](#Session)
+-   [Participant](#Participant)
+-   [Note](#Note)
+-   [Filter](#Filter)
 
 <br>
 
@@ -46,7 +49,7 @@ Array: `[ … ]`
 
 ## Variables
 
--   `type`: API endpoint, e.g.: “getSessionList”, “setFilter”, “error”
+-   `type`: API endpoint, e.g.: “GET_SESSION_LIST”, “SAVE_SESSION” or “ERROR”. See [Backend API](./Backend-API).
 -   `data`: contents of the message. e.g. for type “saveSession” data: Session
 
 ## TODO
@@ -199,4 +202,5 @@ Array: `[ … ]`
 ```
 
 ## Variables
+
 -   `type`: filter type (unique identifier)
