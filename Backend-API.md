@@ -1,0 +1,193 @@
+# Contents:
+
+-   [General](#General)
+-   [Experimenter](#Experimenter)
+    -   [GET_SESSION_LIST](#GET_SESSION_LIST)
+    -   [SAVE_SESSION](#SAVE_SESSION)
+    -   [DELETE_SESSION](#DELETE_SESSION)
+    -   [CREATE_EXPERIMENT](#CREATE_EXPERIMENT)
+    -   [JOIN_EXPERIMENT](#JOIN_EXPERIMENT)
+    -   [START_EXPERIMENT](#START_EXPERIMENT)
+    -   [STOP_EXPERIMENT](#STOP_EXPERIMENT)
+    -   [ADD_NOTE](#ADD_NOTE)
+-   [Participant](#Participant)
+
+<br>
+
+# General
+
+-   The following endpoints refer to the API provided over the WebRTC data channels.
+-   All requests are made using [Message](./Data-Types#message) JSONs.
+-   Besides the responses listed bellow, all endpoint responses also include:
+    type `ERROR`, data: [Error](./Data-Types#error) JSON.
+
+# Experimenter
+
+## GET_SESSION_LIST
+
+### Description
+
+Get all sessions saved on the server.
+
+### Request
+
+| Type               | Data |
+| ------------------ | ---- |
+| `GET_SESSION_LIST` | `{}` |
+
+### Response
+
+| Type           | Data                                          |
+| -------------- | --------------------------------------------- |
+| `SESSION_LIST` | List of [Session](./Data-Types#session) JSONs |
+
+<br>
+
+## SAVE_SESSION
+
+### Description
+
+Save a session JSON on the server. Can be a new session (without any ID's) or an updated session (with session_id).
+
+### Request
+
+| Type           | Data                                 |
+| -------------- | ------------------------------------ |
+| `SAVE_SESSION` | [Session](./Data-Types#session) JSON |
+
+### Response
+
+| Type           | Data                                 |
+| -------------- | ------------------------------------ |
+| `SAVE_SESSION` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## DELETE_SESSION
+
+### Description
+
+Permanently delete a session on the server.
+
+### Request
+
+| Type             | Data                     |
+| ---------------- | ------------------------ |
+| `DELETE_SESSION` | `{ session_id: string }` |
+
+### Response
+
+| Type             | Data                                 |
+| ---------------- | ------------------------------------ |
+| `DELETE_SESSION` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## CREATE_EXPERIMENT
+
+### Description
+
+Create an experiment based on a session stored in the backend.
+The experiment will be in waiting state and participants can join.
+
+### Request
+
+| Type                | Data                     |
+| ------------------- | ------------------------ |
+| `CREATE_EXPERIMENT` | `{ session_id: string }` |
+
+### Response
+
+| Type                | Data                                 |
+| ------------------- | ------------------------------------ |
+| `CREATE_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## JOIN_EXPERIMENT
+
+### Description
+
+Join an existing experiment.
+Required for other API calls, that interact with an experiment. E.g. [START_EXPERIMENT](#START_EXPERIMENT) and [STOP_EXPERIMENT](#STOP_EXPERIMENT).
+
+### Request
+
+| Type              | Data                     |
+| ----------------- | ------------------------ |
+| `JOIN_EXPERIMENT` | `{ session_id: string }` |
+
+### Response
+
+| Type              | Data                                 |
+| ----------------- | ------------------------------------ |
+| `JOIN_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## START_EXPERIMENT
+
+### Description
+
+Start the experiment the experimenter is currently connected to.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+### Request
+
+| Type               | Data |
+| ------------------ | ---- |
+| `START_EXPERIMENT` | `{}` |
+
+### Response
+
+| Type               | Data                                 |
+| ------------------ | ------------------------------------ |
+| `START_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## STOP_EXPERIMENT
+
+### Description
+
+Stop the experiment the experimenter is currently connected to.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+### Request
+
+| Type              | Data |
+| ----------------- | ---- |
+| `STOP_EXPERIMENT` | `{}` |
+
+### Response
+
+| Type              | Data                                 |
+| ----------------- | ------------------------------------ |
+| `STOP_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## ADD_NOTE
+
+### Description
+
+Add a note to the experiment the experimenter is currently connected to.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+### Request
+
+| Type       | Data                           |
+| ---------- | ------------------------------ |
+| `ADD_NOTE` | [Note](./Data-Types#note) JSON |
+
+### Response
+
+| Type       | Data                                 |
+| ---------- | ------------------------------------ |
+| `ADD_NOTE` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+# Participant
+
+**TODO**
