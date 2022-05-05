@@ -50,6 +50,7 @@ Get all sessions saved on the server.
 
 Save a session JSON on the server. Can be a new session (without any ID's) or an updated session (with session_id).
 
+
 ### Request
 
 | Type           | Data                                 |
@@ -58,9 +59,9 @@ Save a session JSON on the server. Can be a new session (without any ID's) or an
 
 ### Response
 
-| Type           | Data                                 |
-| -------------- | ------------------------------------ |
-| `SAVE_SESSION` | [Success](./Data-Types#success) JSON |
+| Type      | Data                                 |
+| --------- | ------------------------------------ |
+| `SESSION` | [Session](./Data-Types#session) JSON |
 
 <br>
 
