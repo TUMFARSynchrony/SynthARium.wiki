@@ -156,6 +156,7 @@ Array: `[ … ]`
 		width: number,
 		height: number
 	},
+	chat: [ ChatMessage ],
 }
 ```
 
@@ -168,6 +169,7 @@ Array: `[ … ]`
 -   `filters`: Active [Filter](#filter)s for this participant
 -   `position`: x, y, z coordinates of the participant's video feed on the canvas
 -   `size`: width and height of the participant's video feed on the canvas
+-   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
 
 ## TODO
 
@@ -190,6 +192,30 @@ Array: `[ … ]`
 -   `time`: time the note was saved in milliseconds since January 1, 1970, 00:00:00 (UTC)
 -   `speakers`: list of [Participant](#participant) IDs for participants speaking when the note was saved
 -   `content`: text content the experimenter wrote
+
+<br>
+
+# ChatMessage
+
+Message format for sending messages between users.
+
+```
+{
+	message: string,
+	time: number,
+	author: string
+	target: string
+}
+```
+
+## Variables
+
+-   `message`: Message contents
+-   `time`: Time the message was send in milliseconds since January 1, 1970, 00:00:00 (UTC)
+-   `author`: Author of the message. Participant ID or "experimenter"
+-   `target`: Intended receiver
+    -   For participant: always "experimenter"
+    -   For experimenter: specific participant ID or "all" for broadcast
 
 <br>
 
