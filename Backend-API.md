@@ -11,7 +11,8 @@
     -   [STOP_EXPERIMENT](#stop_experiment)
     -   [ADD_NOTE](#add_note)
     -   [CHAT](#chat)
-    -   [KICK](#kick)
+    -   [KICK_PARTICIPANT](#kick_participant)
+    -   [BAN_PARTICIPANT](#ban_participant)
     -   [MUTE](#mute)
     -   [SET_FILTERS](#set_filters)
 -   [Participant](#participant)
@@ -217,24 +218,45 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 <br>
 
-## KICK
+## KICK_PARTICIPANT
 
 ### Description
 
 Kick a participant in the current experiment.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
-| Type   | Data                                             |
-| ------ | ------------------------------------------------ |
-| `KICK` | [KickRequest](./Data-Types#kickrequestdict) JSON |
+### Request
+
+| Type               | Data                                             |
+| ------------------ | ------------------------------------------------ |
+| `KICK_PARTICIPANT` | [KickRequest](./Data-Types#kickrequestdict) JSON |
+
+### Response
+
+| Type               | Data                                 |
+| ------------------ | ------------------------------------ |
+| `KICK_PARTICIPANT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## BAN_PARTICIPANT
+
+### Description
+
+Ban a participant in the current experiment.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
 ### Request
 
-| Type   | Data                                 |
-| ------ | ------------------------------------ |
-| `KICK` | [Success](./Data-Types#success) JSON |
+| Type              | Data                                             |
+| ----------------- | ------------------------------------------------ |
+| `BAN_PARTICIPANT` | [KickRequest](./Data-Types#kickrequestdict) JSON |
 
 ### Response
+
+| Type              | Data                                 |
+| ----------------- | ------------------------------------ |
+| `BAN_PARTICIPANT` | [Success](./Data-Types#success) JSON |
 
 <br>
 
