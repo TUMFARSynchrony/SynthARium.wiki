@@ -196,6 +196,8 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ## CHAT
 
+### Description
+
 Send a chat message to all or a single participant in the experiment the experimenter is currently connected to.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
@@ -217,6 +219,8 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ## KICK
 
+### Description
+
 Kick a participant in the current experiment.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
@@ -236,6 +240,8 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ## MUTE
 
+### Description
+
 Set the muted state for a participant in the current experiment.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
@@ -254,6 +260,8 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 <br>
 
 ## SET_FILTERS
+
+### Description
 
 Modify the filters for a participant in the current experiment. Not yet fully implemented, responds with `NOT_IMPLEMENTED` error.
 
@@ -276,6 +284,8 @@ Modify the filters for a participant in the current experiment. Not yet fully im
 # Participant
 
 ## CHAT
+
+### Description
 
 Send a chat message to the experimenters connected to the experiment the participant is part of.
 
