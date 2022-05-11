@@ -77,9 +77,9 @@ Permanently delete a session on the server.
 
 ### Request
 
-| Type             | Data                     |
-| ---------------- | ------------------------ |
-| `DELETE_SESSION` | `{ session_id: string }` |
+| Type             | Data                                                   |
+| ---------------- | ------------------------------------------------------ |
+| `DELETE_SESSION` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 ### Response
 
@@ -98,9 +98,9 @@ The experiment will be in waiting state and participants can join.
 
 ### Request
 
-| Type                | Data                     |
-| ------------------- | ------------------------ |
-| `CREATE_EXPERIMENT` | `{ session_id: string }` |
+| Type                | Data                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `CREATE_EXPERIMENT` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 ### Response
 
@@ -119,9 +119,9 @@ Required for other API calls, that interact with an experiment. E.g. [START_EXPE
 
 ### Request
 
-| Type              | Data                     |
-| ----------------- | ------------------------ |
-| `JOIN_EXPERIMENT` | `{ session_id: string }` |
+| Type              | Data                                                   |
+| ----------------- | ------------------------------------------------------ |
+| `JOIN_EXPERIMENT` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 ### Response
 
