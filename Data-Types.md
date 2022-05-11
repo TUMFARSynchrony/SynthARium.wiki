@@ -10,18 +10,23 @@ FORMAT:
 
 **General**
 
--   [Format](#Format)
--   [Message](#Message)
+-   [Format](#format)
+-   [Message](#message)
 
 **Data Types**
 
--   [Error](#Error)
--   [Success](#Success)
--   [Session](#Session)
--   [Participant](#Participant)
--   [Note](#Note)
+-   [Error](#error)
+-   [Success](#success)
+-   [Session](#session)
+-   [Participant](#participant)
+-   [Note](#note)
 -   [ChatMessage](#chatmessage)
--   [Filter](#Filter)
+-   [BasicFilter](#basicfilter)
+-   [SetFiltersRequest](#setfiltersrequest)
+-   [KickRequest](#kickrequest)
+-   [KickNotification](#kicknotification)
+-   [SessionIdRequest](#sessionidrequest)
+-   [MuteRequest](#muterequest)
 
 <br>
 
@@ -222,7 +227,7 @@ Message format for sending messages between users.
 
 <br>
 
-# Filter
+# BasicFilter
 
 ```
 {
@@ -233,3 +238,83 @@ Message format for sending messages between users.
 ## Variables
 
 -   `type`: filter type (unique identifier)
+
+<br>
+
+# SetFiltersRequest
+
+```
+{
+	participant_id: string
+	filters: [ Filter ]
+}
+```
+
+## Variables
+
+-   `participant_id`: Participant ID for the requested endpoint
+-   `filters`: Active filters for participant with `participant_id`. See [Basic Filter](#Basic-Filter)
+
+<br>
+
+# KickRequest
+
+```
+{
+	participant_id: string
+	reason: string
+}
+```
+
+## Variables
+
+-   `participant_id`: ID of the participant that should be kicked
+-   `reason`: Reason for kicking the participant
+
+<br>
+
+# KickNotification
+
+```
+{
+	reason: string
+}
+```
+
+## Variables
+
+-   `reason`: Reason for being kicked
+
+<br>
+
+# SessionIdRequest
+
+```
+{
+	session_id: string
+}
+```
+
+## Variables
+
+-   `session_id`: Session ID for the requested endpoint
+
+<br>
+
+# MuteRequest
+
+```
+{
+	participant_id: string
+	mute_video: boolean
+	mute_audio: boolean
+}
+```
+
+## Variables
+
+-   `participant_id`: Participant ID for the requested endpoint
+-   `mute_video`: Whether the participants video should be muted
+-   `mute_audio`: Whether the participants audio should be muted
+
+<br>

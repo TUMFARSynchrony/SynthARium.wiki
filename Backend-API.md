@@ -10,7 +10,12 @@
     -   [START_EXPERIMENT](#START_EXPERIMENT)
     -   [STOP_EXPERIMENT](#STOP_EXPERIMENT)
     -   [ADD_NOTE](#ADD_NOTE)
+    -   [CHAT](#CHAT)
+    -   [KICK](#KICK)
+    -   [MUTE](#MUTE)
+    -   [SET_FILTERS](#SET_FILTERS)
 -   [Participant](#Participant)
+    -   [CHAT](#CHAT)
 
 <br>
 
@@ -49,7 +54,6 @@ Get all sessions saved on the server.
 ### Description
 
 Save a session JSON on the server. Can be a new session (without any ID's) or an updated session (with session_id).
-
 
 ### Request
 
@@ -190,6 +194,104 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 <br>
 
+## CHAT
+
+Send a chat message to all or a single participant in the experiment the experimenter is currently connected to.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+### Request
+
+| Type   | Data                                         |
+| ------ | -------------------------------------------- |
+| `CHAT` | [ChatMessage](./Data-Types#chatmessage) JSON |
+
+-   `author` must be `experimenter`
+
+### Response
+
+| Type   | Data                                 |
+| ------ | ------------------------------------ |
+| `CHAT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## KICK
+
+Kick a participant in the current experiment.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+| Type   | Data                                             |
+| ------ | ------------------------------------------------ |
+| `KICK` | [KickRequest](./Data-Types#kickrequestdict) JSON |
+
+### Request
+
+| Type   | Data                                 |
+| ------ | ------------------------------------ |
+| `KICK` | [Success](./Data-Types#success) JSON |
+
+### Response
+
+<br>
+
+## MUTE
+
+Set the muted state for a participant in the current experiment.
+Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+### Request
+
+| Type   | Data                                         |
+| ------ | -------------------------------------------- |
+| `MUTE` | [MuteRequest](./Data-Types#muterequest) JSON |
+
+### Response
+
+| Type   | Data                                 |
+| ------ | ------------------------------------ |
+| `MUTE` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## SET_FILTERS
+
+Modify the filters for a participant in the current experiment. Not yet fully implemented, responds with `NOT_IMPLEMENTED` error.
+
+**TODO** update when implemented
+
+### Request
+
+| Type          | Data                                                     |
+| ------------- | -------------------------------------------------------- |
+| `SET_FILTERS` | [SetFiltersRequest](./Data-Types#setfiltersrequest) JSON |
+
+### Response
+
+| Type          | Data                                 |
+| ------------- | ------------------------------------ |
+| `SET_FILTERS` | [Success](./Data-Types#success) JSON |
+
+<br>
+
 # Participant
 
-**TODO**
+## CHAT
+
+Send a chat message to the experimenters connected to the experiment the participant is part of.
+
+### Request
+
+| Type   | Data                                         |
+| ------ | -------------------------------------------- |
+| `CHAT` | [ChatMessage](./Data-Types#chatmessage) JSON |
+
+-   `target` must be `experimenter`
+-   `author` must be the participant ID
+
+### Response
+
+| Type   | Data                                 |
+| ------ | ------------------------------------ |
+| `CHAT` | [Success](./Data-Types#success) JSON |
+
+<br>
