@@ -58,10 +58,6 @@ Array: `[ … ]`
 -   `type`: API endpoint, e.g.: “GET_SESSION_LIST”, “SAVE_SESSION” or “ERROR”. See [Backend API](./Backend-API).
 -   `data`: contents of the message. e.g. for type “saveSession” data: Session
 
-## TODO
-
--   Check if name has any collisions. Another name proposal was "Command"
-
 <br>
 
 # Error
@@ -164,6 +160,7 @@ Array: `[ … ]`
 		height: number
 	},
 	chat: [ ChatMessage ],
+	banned: boolean
 }
 ```
 
@@ -178,10 +175,7 @@ Array: `[ … ]`
 -   `position`: x, y, z coordinates of the participant's video feed on the canvas
 -   `size`: width and height of the participant's video feed on the canvas
 -   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
-
-## TODO
-
--   Does `muted` refer to audio only or also to video? Maybe we need to split it into two variables
+-   `banned`: whether the participant is banned from the experiment
 
 <br>
 
