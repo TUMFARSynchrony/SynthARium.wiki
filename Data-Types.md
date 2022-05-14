@@ -217,7 +217,7 @@ Message format for sending messages between users.
 -   `author`: Author of the message. Participant ID or "experimenter"
 -   `target`: Intended receiver
     -   For participant: always "experimenter"
-    -   For experimenter: specific participant ID or "all" for broadcast
+    -   For experimenter: specific participant ID or "participants" for broadcast
 
 <br>
 
