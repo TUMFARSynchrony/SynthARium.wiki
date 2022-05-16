@@ -64,9 +64,13 @@ Save a session JSON on the server. Can be a new session (without any ID's) or an
 
 ### Response
 
-| Type      | Data                                 |
-| --------- | ------------------------------------ |
-| `SESSION` | [Session](./Data-Types#session) JSON |
+If the session passed in the request is new, response is `CREATED_SESSION`, otherwise `UPDATED_SESSION`.
+The responses are broadcasted to all experimenters.
+
+| Type              | Data                                 |
+| ----------------- | ------------------------------------ |
+| `CREATED_SESSION` | [Session](./Data-Types#session) JSON |
+| `UPDATED_SESSION` | [Session](./Data-Types#session) JSON |
 
 <br>
 
@@ -84,9 +88,11 @@ Permanently delete a session on the server.
 
 ### Response
 
-| Type             | Data                                 |
-| ---------------- | ------------------------------------ |
-| `DELETE_SESSION` | [Success](./Data-Types#success) JSON |
+The response contains the id of the deleted session and is broadcasted to all experimenters.
+
+| Type               | Data                                                   |
+| ------------------ | ------------------------------------------------------ |
+| `DELETED_SESSION ` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 <br>
 
