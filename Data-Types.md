@@ -55,8 +55,38 @@ Array: `[ … ]`
 
 ## Variables
 
--   `type`: API endpoint, e.g.: “GET_SESSION_LIST”, “SAVE_SESSION” or “ERROR”. See [Backend API](./Backend-API).
+-   `type`: API endpoint. Possible types see [bellow](#message-types). For endpoint details, see [Backend API](./Backend-API).
 -   `data`: contents of the message. e.g. for type “saveSession” data: Session
+
+### Message Types
+
+For API details, see [Backend API](./Backend-API).
+
+| Type                 | Data Type                               | Target |
+| -------------------- | --------------------------------------- | ------ |
+| `SUCCESS`            | [Success](#success)                     | Client |
+| `ERROR`              | [Error](#error)                         | Client |
+| `SAVE_SESSION`       | [Session](#session)                     | Server |
+| `CREATED_SESSION`    | [Session](#session)                     | Client |
+| `UPDATED_SESSION`    | [Session](#session)                     | Client |
+| `DELETE_SESSION`     | [SessionIdRequest](#sessionidrequest)   | Server |
+| `DELETED_SESSION`    | [SessionIdRequest](#sessionidrequest)   | Client |
+| `GET_SESSION_LIST`   | `{}`                                    | Server |
+| `SESSION_LIST`       | list of [Session](#session)             | Client |
+| `CHAT`               | [ChatMessage](#chatmessage)             | Server |
+| `CREATE_EXPERIMENT`  | [SessionIdRequest](#sessionidrequest)   | Server |
+| `JOIN_EXPERIMENT`    | [SessionIdRequest](#sessionidrequest)   | Server |
+| `START_EXPERIMENT`   | `{}`                                    | Server |
+| `STOP_EXPERIMENT`    | `{}`                                    | Server |
+| `EXPERIMENT_STARTED` | `{}`                                    | Client |
+| `EXPERIMENT_ENDED`   | `{}`                                    | Client |
+| `ADD_NOTE`           | [Note](#note)                           | Server |
+| `KICK_PARTICIPANT`   | [KickRequest](#kickrequest)             | Server |
+| `BAN_PARTICIPANT`    | [KickRequest](#kickrequest)             | Server |
+| `KICK_NOTIFICATION`  | [KickNotification](#kicknotification)   | Client |
+| `BAN_NOTIFICATION`   | [KickNotification](#kicknotification)   | Client |
+| `MUTE`               | [MuteRequest](#muterequest)             | Server |
+| `SET_FILTERS`        | [SetFiltersRequest](#setfiltersrequest) | Server |
 
 <br>
 
@@ -73,12 +103,25 @@ Array: `[ … ]`
 ## Variables
 
 -   `code`: HTTP response status code. See [mdn web docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
--   `type`: unique error type. E.g. on "SAVE_SESSION": “INVALID_SESSION”
+-   `type`: error type, see [bellow](#error-types).
 -   `description`: error description
 
-## TODO
+## Error Types
 
--   Define valid types and create a list
+-   `NOT_IMPLEMENTED`
+-   `INTERNAL_SERVER_ERROR`
+-   `INVALID_REQUEST`
+-   `INVALID_DATATYPE`
+-   `UNKNOWN_ID`
+-   `DUPLICATE_ID`
+-   `UNKNOWN_SESSION`
+-   `UNKNOWN_EXPERIMENT`
+-   `UNKNOWN_PARTICIPANT`
+-   `UNKNOWN_USER`
+-   `SESSION_ALREADY_STARTED`
+-   `INVALID_PARAMETER`
+-   `NOT_CONNECTED_TO_EXPERIMENT`
+-   `EXPERIMENT_RUNNING`
 
 <br>
 
@@ -94,11 +137,22 @@ Array: `[ … ]`
 ## Variables
 
 -   `type`: success types, could be used to identify the success message with a previous API request. E.g. "SAVED_SESSION". Can be used internally to identify what happened
--   `description`: e.g. “Successfully saved session”. Can be used to inform the user
+-   `description`: Description of successful request that can be used to inform the user. e.g. “Successfully saved session”.
 
-## TODO
+### Success Types
 
--   Define valid types and create a list
+| Type               | Trigger                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `SAVE_SESSION`     | Send after successful [SAVE_SESSION](./Backend-API.md#savesession) request         |
+| `DELETE_SESSION`   | Send after successful [DELETE_SESSION](./Backend-API.md#deletesession) request     |
+| `JOIN_EXPERIMENT`  | Send after successful [JOIN_EXPERIMENT](./Backend-API.md#joinexperiment) request   |
+| `START_EXPERIMENT` | Send after successful [START_EXPERIMENT](./Backend-API.md#startexperiment) request |
+| `STOP_EXPERIMENT`  | Send after successful [STOP_EXPERIMENT](./Backend-API.md#stopexperiment) request   |
+| `ADD_NOTE`         | Send after successful [ADD_NOTE](./Backend-API.md#add-note) request                |
+| `CHAT`             | Send after successful [CHAT](./Backend-API.md#chat) request                        |
+| `KICK_PARTICIPANT` | Send after successful [KICK_PARTICIPANT](./Backend-API.md#kickparticipant) request |
+| `BAN_PARTICIPANT`  | Send after successful [BAN_PARTICIPANT](./Backend-API.md#banparticipant) request   |
+| `MUTE`             | Send after successful [MUTE](./Backend-API.md#mute) request                        |
 
 <br>
 
