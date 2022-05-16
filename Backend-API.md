@@ -111,9 +111,12 @@ The experiment will be in waiting state and participants can join.
 
 ### Response
 
-| Type                | Data                                 |
-| ------------------- | ------------------------------------ |
-| `CREATE_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+If successful, the backend sends a `CREATED_EXPERIMENT` message to all experimenters and a `JOIN_EXPERIMENT` to the caller.
+
+| Type                 | Data                                                   |
+| -------------------- | ------------------------------------------------------ |
+| `JOIN_EXPERIMENT`    | [Success](./Data-Types#success) JSON                   |
+| `CREATED_EXPERIMENT` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 <br>
 

@@ -75,6 +75,7 @@ For API details, see [Backend API](./Backend-API).
 | `SESSION_LIST`       | list of [Session](#session)             | Client |
 | `CHAT`               | [ChatMessage](#chatmessage)             | Server |
 | `CREATE_EXPERIMENT`  | [SessionIdRequest](#sessionidrequest)   | Server |
+| `CREATED_EXPERIMENT` | [SessionIdRequest](#sessionidrequest)   | Client |
 | `JOIN_EXPERIMENT`    | [SessionIdRequest](#sessionidrequest)   | Server |
 | `START_EXPERIMENT`   | `{}`                                    | Server |
 | `STOP_EXPERIMENT`    | `{}`                                    | Server |
