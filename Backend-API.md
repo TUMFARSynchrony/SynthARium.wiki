@@ -236,9 +236,9 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ### Request
 
-| Type               | Data                                             |
-| ------------------ | ------------------------------------------------ |
-| `KICK_PARTICIPANT` | [KickRequest](./Data-Types#kickrequestdict) JSON |
+| Type               | Data                                         |
+| ------------------ | -------------------------------------------- |
+| `KICK_PARTICIPANT` | [KickRequest](./Data-Types#kickrequest) JSON |
 
 ### Response
 
@@ -257,9 +257,9 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ### Request
 
-| Type              | Data                                             |
-| ----------------- | ------------------------------------------------ |
-| `BAN_PARTICIPANT` | [KickRequest](./Data-Types#kickrequestdict) JSON |
+| Type              | Data                                         |
+| ----------------- | -------------------------------------------- |
+| `BAN_PARTICIPANT` | [KickRequest](./Data-Types#kickrequest) JSON |
 
 ### Response
 
