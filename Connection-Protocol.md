@@ -1,0 +1,3 @@
+# Connection Protocol
+
+**TODO** WIP
