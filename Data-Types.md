@@ -19,6 +19,7 @@ FORMAT:
 -   [Success](#success)
 -   [Session](#session)
 -   [Participant](#participant)
+-   [ParticipantSummary](#participantsummary)
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
 -   [BasicFilter](#basicfilter)
@@ -27,6 +28,9 @@ FORMAT:
 -   [KickNotification](#kicknotification)
 -   [SessionIdRequest](#sessionidrequest)
 -   [MuteRequest](#muterequest)
+-   [ConnectionOffer](#connectionoffer)
+-   [ConnectionAnswer](#connectionanswer)
+-   [RTCSessionDescription](#rtcsessiondescription)
 
 <br>
 
@@ -241,6 +245,35 @@ For API details, see [Backend API](./Backend-API).
 
 <br>
 
+# ParticipantSummary
+
+```
+{
+	first_name: string,
+	last_name: string,
+	position: {
+		x: number,
+		y: number,
+		z: number,
+	},
+	size: {
+		width: number,
+		height: number
+	},
+	chat: [ ChatMessage ],
+}
+```
+
+## Variables
+
+-   `first_name`: first name of the participant
+-   `last_name`: last name of the participant
+-   `position`: x, y, z coordinates of the participant's video feed on the canvas
+-   `size`: width and height of the participant's video feed on the canvas
+-   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
+
+<br>
+
 # Note
 
 ```
@@ -372,5 +405,55 @@ Message format for sending messages between users.
 -   `participant_id`: Participant ID for the requested endpoint
 -   `mute_video`: Whether the participants video should be muted
 -   `mute_audio`: Whether the participants audio should be muted
+
+<br>
+
+# ConnectionOffer
+
+```
+{
+	id: string,
+	offer: RTCSessionDescription,
+	participant_summary: ParticipantSummary | null,
+}
+```
+
+## Variables
+
+-   `id`: Identifier of this offer. The ID should not be related to any other ID, e.g. participant ID. Must be used in the [ConnectionAnswer](#connectionanswer) to identify the answer
+-   `offer`: WebRtc offer, see [RTCSessionDescription](#rtcsessiondescription)
+-   `participant_summary`: Optional summary for the participant the new offer is for. See [ParticipantSummary](#participantsummary)
+
+<br>
+
+# ConnectionAnswer
+
+```
+{
+	id: string,
+	answer: RTCSessionDescription,
+}
+```
+
+## Variables
+
+-   `id`: ID from the initial [ConnectionOffer](#connectionoffer)
+-   `answer`: WebRtc answer, see [RTCSessionDescription](#rtcsessiondescription)
+
+<br>
+
+# RTCSessionDescription
+
+```
+{
+	sdp: string,
+	type: "offer" | "pranswer" | "answer" | "rollback",
+}
+```
+
+## Variables
+
+-   `sdp`: Session Description Protocol
+-   `type`: Type of the session description
 
 <br>
