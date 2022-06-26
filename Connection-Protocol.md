@@ -24,19 +24,10 @@ In case you are unfamiliar with WebRTC, a good entry point to get a basic unders
 
 # Approach
 
-To allow the experiment hub to modify the streams (audio and or video tracks) of its users, all streams must be send to the Server.
-For the connection, this means that all streams must be send to and received from the Server. This can be donne using one of the following approaches:
+To allow the experiment hub to modify the streams (audio and/or video tracks) of its users, all streams must be send to the Server.
 
--   Using a single connection to send multiple streams from the server to the client
--   Using one connection per stream to send the streams from the server to the client
-
-The first approach requires renegotiation of the WebRTC connection every time a stream is added or removed (e.g. if a participant joins or leaves). The second approach avoids this by simply adding or removing (sub) connections.
-
-For more details, take a look at Tsahi Levent-Levi's article: [WebRTC RTCPeerConnection. One to rule them all, or one per stream?](https://bloggeek.me/webrtc-rtcpeerconnection-one-per-stream/).
-
-There are arguments for both approaches, but we decided to use the second, _multi connection_, approach.
-
-However, the Connection classes on server and client side are designed in a way that hides the specific approach and allows the interchangeability of them. They can provide the same interface independently of the used approach.
+For each incoming stream, the server applies relevant filters, records and then distributes the stream to other users.
+This is mainly the task of the `Connection` class, with help of `SubConnection`s to distribute incoming streams to other users.
 
 <br>
 
