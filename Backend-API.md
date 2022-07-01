@@ -64,13 +64,12 @@ Save a session JSON on the server. Can be a new session (without any ID's) or an
 
 ### Response
 
-If the session passed in the request is new, response is `CREATED_SESSION`, otherwise `UPDATED_SESSION`.
-The responses are broadcasted to all experimenters.
+A `SAVED_SESSION` message is send to the caller and `SESSION_CHANGE` to all other experimenters connected to the hub.
 
-| Type              | Data                                 |
-| ----------------- | ------------------------------------ |
-| `CREATED_SESSION` | [Session](./Data-Types#session) JSON |
-| `UPDATED_SESSION` | [Session](./Data-Types#session) JSON |
+| Type             | Data                                 |
+| ---------------- | ------------------------------------ |
+| `SAVED_SESSION`  | [Session](./Data-Types#session) JSON |
+| `SESSION_CHANGE` | [Session](./Data-Types#session) JSON |
 
 <br>
 
