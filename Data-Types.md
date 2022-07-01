@@ -173,6 +173,7 @@ For API details, see [Backend API](./Backend-API).
 	time_limit: number,
 	record: boolean,
 	participants: [ Participant ],
+	creation_time: number,
 	start_time: number,
 	end_time: number,
 	notes: [ Note ],
@@ -190,6 +191,8 @@ For API details, see [Backend API](./Backend-API).
 -   `time_limit`: experiment time limit in milliseconds since January 1, 1970, 00:00:00 (UTC)
 -   `record`: whether the experiment is to be recorded
 -   `participants`: list of invited participants (see [Participant](#participant))
+-   `creation_time`: time the experiment was created
+    -   Default: 0, read only for client
 -   `start_time`: time the experiment started in milliseconds since January 1, 1970, 00:00:00 (UTC).
     -   Default: 0, read only for client
 -   `end_time`: time the experiment ended in milliseconds since January 1, 1970, 00:00:00 (UTC).
@@ -198,6 +201,17 @@ For API details, see [Backend API](./Backend-API).
     -   Default: [], read only for client
 -   `log`: log created by the backend.
     -   Default: [], read only for client
+
+| creation_time | start_time | end_time |                      State                       |
+| :-----------: | :--------: | :------: | :----------------------------------------------: |
+|       0       |     0      |    0     |   Planned state, no experiment created/started   |
+|      >0       |     0      |    0     |     Experiment created and in waiting state      |
+|       0       |     >0     |    0     |                  INVALID STATE                   |
+|       0       |     0      |    >0    |                  INVALID STATE                   |
+|      >0       |     >0     |    0     | Experiment created and started. In running state |
+|      >0       |     0      |    >0    |                  INVALID STATE                   |
+|       0       |     >0     |    >0    |           Experiment ended and closed            |
+|      >0       |     >0     |    >0    |       Experiment ended but still available       |
 
 ## TODO
 
