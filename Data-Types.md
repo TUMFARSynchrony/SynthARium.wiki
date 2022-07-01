@@ -71,8 +71,8 @@ For API details, see [Backend API](./Backend-API).
 | `SUCCESS`            | [Success](#success)                     | Client |
 | `ERROR`              | [Error](#error)                         | Client |
 | `SAVE_SESSION`       | [Session](#session)                     | Server |
-| `CREATED_SESSION`    | [Session](#session)                     | Client |
-| `UPDATED_SESSION`    | [Session](#session)                     | Client |
+| `SAVED_SESSION`      | [Session](#session)                     | Client |
+| `SESSION_CHANGE`     | [Session](#session)                     | Client |
 | `DELETE_SESSION`     | [SessionIdRequest](#sessionidrequest)   | Server |
 | `DELETED_SESSION`    | [SessionIdRequest](#sessionidrequest)   | Client |
 | `GET_SESSION_LIST`   | `{}`                                    | Server |
@@ -81,6 +81,7 @@ For API details, see [Backend API](./Backend-API).
 | `CREATE_EXPERIMENT`  | [SessionIdRequest](#sessionidrequest)   | Server |
 | `CREATED_EXPERIMENT` | [SessionIdRequest](#sessionidrequest)   | Client |
 | `JOIN_EXPERIMENT`    | [SessionIdRequest](#sessionidrequest)   | Server |
+| `LEAVE_EXPERIMENT`   | `{}`                                    | Server |
 | `START_EXPERIMENT`   | `{}`                                    | Server |
 | `STOP_EXPERIMENT`    | `{}`                                    | Server |
 | `EXPERIMENT_STARTED` | `{}`                                    | Client |
@@ -128,6 +129,7 @@ For API details, see [Backend API](./Backend-API).
 -   `INVALID_PARAMETER`
 -   `NOT_CONNECTED_TO_EXPERIMENT`
 -   `EXPERIMENT_RUNNING`
+-   `ALREADY_JOINED_EXPERIMENT`
 
 <br>
 

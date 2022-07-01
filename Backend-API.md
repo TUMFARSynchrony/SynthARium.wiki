@@ -7,6 +7,7 @@
     -   [DELETE_SESSION](#delete_session)
     -   [CREATE_EXPERIMENT](#create_experiment)
     -   [JOIN_EXPERIMENT](#join_experiment)
+    -   [LEAVE_EXPERIMENT](#leave_experiment)
     -   [START_EXPERIMENT](#start_experiment)
     -   [STOP_EXPERIMENT](#stop_experiment)
     -   [ADD_NOTE](#add_note)
@@ -137,6 +138,26 @@ Required for other API calls, that interact with an experiment. E.g. [START_EXPE
 | Type              | Data                                 |
 | ----------------- | ------------------------------------ |
 | `JOIN_EXPERIMENT` | [Success](./Data-Types#success) JSON |
+
+<br>
+
+## LEAVE_EXPERIMENT
+
+### Description
+
+Leave the experiment the experimenter is currently connected to. Returns an error if not connected to an experiment.
+
+### Request
+
+| Type               | Data |
+| ------------------ | ---- |
+| `LEAVE_EXPERIMENT` | `{}` |
+
+### Response
+
+| Type               | Data                                 |
+| ------------------ | ------------------------------------ |
+| `LEAVE_EXPERIMENT` | [Success](./Data-Types#success) JSON |
 
 <br>
 
