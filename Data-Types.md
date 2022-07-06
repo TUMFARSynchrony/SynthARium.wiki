@@ -28,6 +28,7 @@ FORMAT:
 -   [KickNotification](#kicknotification)
 -   [SessionIdRequest](#sessionidrequest)
 -   [MuteRequest](#muterequest)
+-   [ConnectionProposal](#connectionproposal)
 -   [ConnectionOffer](#connectionoffer)
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
@@ -424,6 +425,22 @@ Message format for sending messages between users.
 
 <br>
 
+# ConnectionProposal
+
+```
+{
+	id: string,
+	participant_summary: ParticipantSummary | null,
+}
+```
+
+## Variables
+
+-   `id`: Identifier of this offer. The ID should not be related to any other ID, e.g. participant ID. Must be used in the [ConnectionAnswer](#connectionanswer) to identify the answer
+-   `participant_summary`: Optional summary for the participant the new offer is for. See [ParticipantSummary](#participantsummary)
+
+<br>
+
 # ConnectionOffer
 
 ```
@@ -436,9 +453,8 @@ Message format for sending messages between users.
 
 ## Variables
 
--   `id`: Identifier of this offer. The ID should not be related to any other ID, e.g. participant ID. Must be used in the [ConnectionAnswer](#connectionanswer) to identify the answer
+-   `id`: Identifier of this offer. The ID should not be related to any other ID, e.g. participant ID. Must be an ID received from a [ConnectionProposal](#connectionproposal) and used in the [ConnectionAnswer](#connectionanswer) to identify the answer
 -   `offer`: WebRtc offer, see [RTCSessionDescription](#rtcsessiondescription)
--   `participant_summary`: Optional summary for the participant the new offer is for. See [ParticipantSummary](#participantsummary)
 
 <br>
 
@@ -453,7 +469,7 @@ Message format for sending messages between users.
 
 ## Variables
 
--   `id`: ID from the initial [ConnectionOffer](#connectionoffer)
+-   `id`: ID from the initial [ConnectionProposal](#connectionproposal) and [ConnectionOffer](#connectionoffer)
 -   `answer`: WebRtc answer, see [RTCSessionDescription](#rtcsessiondescription)
 
 <br>
