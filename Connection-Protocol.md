@@ -119,29 +119,31 @@ Sub connections should not include a datachannel, the initial connection is used
 
 ## Protocol
 
-1. **[Server]** Initialize new RTCPeerConnection
+1. **[Server]** Create new SubConnection and notify client
+
+    - Create RTCPeerConnection
+        - Add required [event handlers](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection#events) to RTCPeerConnection
+        - Add video & audio tracks
+    - Create [ConnectionProposal](./Data-Types#connectionproposal) [Message](./Data-Types#message) and send it to the client
+        - Endpoint / message type: `CONNECTION_PROPOSAL`
+
+2. **[Client]** Initialize WebRTC connection
 
     - Create new RTCPeerConnection
-    - Add (audio and video) tracks
     - Add required [event handlers](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection#events) to RTCPeerConnection here
-
-2. **[Server]** Create and send `CONNECTION_OFFER` to client
-
-    - Create new WebRTC offer
-    - Set offer as local description
-    - Create [ConnectionOffer](./Data-Types#connectionoffer) [Message](./Data-Types#message) and send it to the client
+    - Create [ConnectionOffer](./Data-Types#connectionoffer) [Message](./Data-Types#message) and send it to the server
         - Endpoint / message type: `CONNECTION_OFFER`
 
-3. **[Client]** Respond with `CONNECTION_ANSWER`
+3. **[Server]** Respond with `CONNECTION_ANSWER`
 
-    - Create new RTCPeerConnection
-    - Add required [event handlers](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection#events) to RTCPeerConnection now
-    - Set remote description to offer
+    - Handle offer in RTCPeerConnection created in step 1.
     - Create answer
     - Set local description to answer
-    - Create [ConnectionAnswer](./Data-Types#connectionanswer) [Message](./Data-Types#message) and send it to the server
+    - Create [ConnectionAnswer](./Data-Types#connectionanswer) [Message](./Data-Types#message) and send it to the client
         - Endpoint / message type: `CONNECTION_ANSWER`
 
-4. **[Server]** Handle answer
+4. **[Client]** Handle answer
 
     - Set remote description to answer
+
+Step 1 / the `CONNECTION_PROPOSAL` ensures that the client always initiates the connection. This can help with ICE.
