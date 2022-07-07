@@ -103,6 +103,8 @@ The response contains the id of the deleted session and is broadcasted to all ex
 Create an experiment based on a session stored in the backend.
 The experiment will be in waiting state and participants can join.
 
+If successful, a `CREATED_EXPERIMENT` message will be send to all experimenters connected to the hub.
+
 ### Request
 
 | Type                | Data                                                   |
@@ -168,6 +170,8 @@ Leave the experiment the experimenter is currently connected to. Returns an erro
 Start the experiment the experimenter is currently connected to.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
 
+If successful, a `EXPERIMENT_STARTED` message will be send to all experimenters connected to the experiment.
+
 ### Request
 
 | Type               | Data |
@@ -188,6 +192,8 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 Stop the experiment the experimenter is currently connected to.
 Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMENT) to connect to an experiment.
+
+If successful, a `EXPERIMENT_ENDED` message will be send to all experimenters connected to the experiment.
 
 ### Request
 
