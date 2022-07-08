@@ -67,33 +67,37 @@ Array: `[ … ]`
 
 For API details, see [Backend API](./Backend-API).
 
-| Type                 | Data Type                               | Target |
-| -------------------- | --------------------------------------- | ------ |
-| `SUCCESS`            | [Success](#success)                     | Client |
-| `ERROR`              | [Error](#error)                         | Client |
-| `SAVE_SESSION`       | [Session](#session)                     | Server |
-| `SAVED_SESSION`      | [Session](#session)                     | Client |
-| `SESSION_CHANGE`     | [Session](#session)                     | Client |
-| `DELETE_SESSION`     | [SessionIdRequest](#sessionidrequest)   | Server |
-| `DELETED_SESSION`    | [SessionIdRequest](#sessionidrequest)   | Client |
-| `GET_SESSION_LIST`   | `{}`                                    | Server |
-| `SESSION_LIST`       | list of [Session](#session)             | Client |
-| `CHAT`               | [ChatMessage](#chatmessage)             | Server |
-| `CREATE_EXPERIMENT`  | [SessionIdRequest](#sessionidrequest)   | Server |
-| `CREATED_EXPERIMENT` | [SessionIdRequest](#sessionidrequest)   | Client |
-| `JOIN_EXPERIMENT`    | [SessionIdRequest](#sessionidrequest)   | Server |
-| `LEAVE_EXPERIMENT`   | `{}`                                    | Server |
-| `START_EXPERIMENT`   | `{}`                                    | Server |
-| `STOP_EXPERIMENT`    | `{}`                                    | Server |
-| `EXPERIMENT_STARTED` | `{}`                                    | Client |
-| `EXPERIMENT_ENDED`   | `{}`                                    | Client |
-| `ADD_NOTE`           | [Note](#note)                           | Server |
-| `KICK_PARTICIPANT`   | [KickRequest](#kickrequest)             | Server |
-| `BAN_PARTICIPANT`    | [KickRequest](#kickrequest)             | Server |
-| `KICK_NOTIFICATION`  | [KickNotification](#kicknotification)   | Client |
-| `BAN_NOTIFICATION`   | [KickNotification](#kicknotification)   | Client |
-| `MUTE`               | [MuteRequest](#muterequest)             | Server |
-| `SET_FILTERS`        | [SetFiltersRequest](#setfiltersrequest) | Server |
+| Type                  | Data Type                                       | Target                                 |
+| --------------------- | ----------------------------------------------- | -------------------------------------- |
+| `SUCCESS`             | [Success](#success)                             | Client                                 |
+| `ERROR`               | [Error](#error)                                 | Client                                 |
+| `SESSION_DESCRIPTION` | [RTCSessionDescription](#rtcsessiondescription) | Client (Used internally by Connection) |
+| `CONNECTION_PROPOSAL` | [CONNECTION_PROPOSAL](#connectionproposal)      | Client (Used internally by Connection) |
+| `CONNECTION_OFFER`    | [CONNECTION_OFFER](#connectionoffer)            | Server (Used internally by Connection) |
+| `CONNECTION_ANSWER`   | [CONNECTION_ANSWER](#connectionanswer)          | Client (Used internally by Connection) |
+| `SAVE_SESSION`        | [Session](#session)                             | Server                                 |
+| `SAVED_SESSION`       | [Session](#session)                             | Client                                 |
+| `SESSION_CHANGE`      | [Session](#session)                             | Client                                 |
+| `DELETE_SESSION`      | [SessionIdRequest](#sessionidrequest)           | Server                                 |
+| `DELETED_SESSION`     | [SessionIdRequest](#sessionidrequest)           | Client                                 |
+| `GET_SESSION_LIST`    | `{}`                                            | Server                                 |
+| `SESSION_LIST`        | list of [Session](#session)                     | Client                                 |
+| `CHAT`                | [ChatMessage](#chatmessage)                     | Server                                 |
+| `CREATE_EXPERIMENT`   | [SessionIdRequest](#sessionidrequest)           | Server                                 |
+| `JOIN_EXPERIMENT`     | [SessionIdRequest](#sessionidrequest)           | Server                                 |
+| `LEAVE_EXPERIMENT`    | `{}`                                            | Server                                 |
+| `START_EXPERIMENT`    | `{}`                                            | Server                                 |
+| `STOP_EXPERIMENT`     | `{}`                                            | Server                                 |
+| `EXPERIMENT_CREATED`  | `{session_id: str, creation_time: int}`         | Client                                 |
+| `EXPERIMENT_STARTED`  | `{start_time: int}`                             | Client                                 |
+| `EXPERIMENT_ENDED`    | `{end_time: int, start_time: int}`              | Client                                 |
+| `ADD_NOTE`            | [Note](#note)                                   | Server                                 |
+| `KICK_PARTICIPANT`    | [KickRequest](#kickrequest)                     | Server                                 |
+| `BAN_PARTICIPANT`     | [KickRequest](#kickrequest)                     | Server                                 |
+| `KICK_NOTIFICATION`   | [KickNotification](#kicknotification)           | Client                                 |
+| `BAN_NOTIFICATION`    | [KickNotification](#kicknotification)           | Client                                 |
+| `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
+| `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
 
 <br>
 
@@ -125,8 +129,10 @@ For API details, see [Backend API](./Backend-API).
 -   `UNKNOWN_EXPERIMENT`
 -   `UNKNOWN_PARTICIPANT`
 -   `UNKNOWN_USER`
+-   `UNKNOWN_SUBCONNECTION_ID`
 -   `BANNED_PARTICIPANT`
--   `SESSION_ALREADY_STARTED`
+-   `PARTICIPANT_ALREADY_CONNECTED`
+-   `EXPERIMENT_ALREADY_STARTED`
 -   `INVALID_PARAMETER`
 -   `NOT_CONNECTED_TO_EXPERIMENT`
 -   `EXPERIMENT_RUNNING`
