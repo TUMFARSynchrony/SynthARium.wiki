@@ -103,7 +103,7 @@ The response contains the id of the deleted session and is broadcasted to all ex
 Create an experiment based on a session stored in the backend.
 The experiment will be in waiting state and participants can join.
 
-If successful, a `CREATED_EXPERIMENT` message will be send to all experimenters connected to the hub.
+If successful, a `EXPERIMENT_CREATED` message will be send to all experimenters connected to the hub.
 
 ### Request
 
@@ -113,12 +113,12 @@ If successful, a `CREATED_EXPERIMENT` message will be send to all experimenters 
 
 ### Response
 
-If successful, the backend sends a `CREATED_EXPERIMENT` message to all experimenters and a `JOIN_EXPERIMENT` to the caller.
+If successful, the backend sends a `EXPERIMENT_CREATED` message to all experimenters and a `JOIN_EXPERIMENT` to the caller.
 
 | Type                 | Data                                                   |
 | -------------------- | ------------------------------------------------------ |
 | `JOIN_EXPERIMENT`    | [Success](./Data-Types#success) JSON                   |
-| `CREATED_EXPERIMENT` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
+| `EXPERIMENT_CREATED` | [SessionIdRequest](./Data-Types#sessionidrequest) JSON |
 
 <br>
 
