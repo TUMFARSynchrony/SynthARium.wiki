@@ -72,7 +72,9 @@ dict):
 
 ### Additions to the Filter API
 
-If the filter requires access to data or functionality not yet provided by the FilterAPI, the Filter API must be extended
+If the filter requires access to data or functionality not yet provided by the FilterAPI, the Filter API must be extended.
+
+The filter API is also required if a filter wants to access filters from other tracks, since their TrackHandler may run on a separate subprocess. Please make sure to understand how multiprocessing is handled by the server.
 
 1. Define new abstract function in `FilterSubprocessAPI` at `backend/modules/filter_api_interface.py`
 2. Implement function in `FilterAPI` at `backend/modules/filter_api.py`, which handles the requests on the main process with direct access to the data
