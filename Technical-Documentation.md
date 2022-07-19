@@ -4,5 +4,6 @@
 -   [Data Types](./Data-Types)
 -   [Backend Api](./Backend-API)
 -   [Connection Protocol](./Connection-Protocol)
+-   [Filters](./Filters)
 
 TODO: add technical documentation

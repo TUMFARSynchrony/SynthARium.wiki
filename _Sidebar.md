@@ -7,6 +7,7 @@
     -   [Data Types](./Data-Types)
     -   [Backend API](./Backend-API)
     -   [Connection Protocol](./Connection-Protocol)
+    -   [Filters](./Filters)
 -   [Contributing](./Contributing)
 -   [Acknowledgements](./Acknowledgements)
 -   [License](./License)

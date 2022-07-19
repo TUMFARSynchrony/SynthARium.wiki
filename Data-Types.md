@@ -22,7 +22,7 @@ FORMAT:
 -   [ParticipantSummary](#participantsummary)
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
--   [BasicFilter](#basicfilter)
+-   [Filter](#filter)
 -   [SetFiltersRequest](#setfiltersrequest)
 -   [KickRequest](#kickrequest)
 -   [KickNotification](#kicknotification)
@@ -339,16 +339,18 @@ Message format for sending messages between users.
 
 <br>
 
-# BasicFilter
+# Filter
 
 ```
 {
+	id: string,
 	type: string
 }
 ```
 
 ## Variables
 
+-   `id`: filter id, can be used to access this filter from another filter
 -   `type`: filter type (unique identifier)
 
 <br>
@@ -365,7 +367,7 @@ Message format for sending messages between users.
 ## Variables
 
 -   `participant_id`: Participant ID for the requested endpoint
--   `filters`: Active filters for participant with `participant_id`. See [Basic Filter](#Basic-Filter)
+-   `filters`: Active filters for participant with `participant_id`. See [Filter](#filter)
 
 <br>
 
