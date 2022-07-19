@@ -320,9 +320,9 @@ Use [CREATE_EXPERIMENT](#CREATE_EXPERIMENT) or [JOIN_EXPERIMENT](#JOIN_EXPERIMEN
 
 ### Description
 
-Modify the filters for a participant in the current experiment. Not yet fully implemented, responds with `NOT_IMPLEMENTED` error.
+Modify the filters for a participant in the current experiment. See [SetFiltersRequest](./Data-Types#setfiltersrequest) for details about the request contents.
 
-**TODO** update when implemented
+A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experimenters connected to the hub.
 
 ### Request
 
@@ -332,9 +332,10 @@ Modify the filters for a participant in the current experiment. Not yet fully im
 
 ### Response
 
-| Type          | Data                                 |
-| ------------- | ------------------------------------ |
-| `SET_FILTERS` | [Success](./Data-Types#success) JSON |
+| Type             | Data                                 |
+| ---------------- | ------------------------------------ |
+| `SET_FILTERS`    | [Success](./Data-Types#success) JSON |
+| `SESSION_CHANGE` | [Session](./Data-Types#session) JSON |
 
 <br>
 
