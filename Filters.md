@@ -164,16 +164,18 @@ For this example we will assume that the buffer is a video buffer and neglect er
 class AnotherExampleFilter(Filter):
     """Filter accessing BufferFilter to execute a secret algorithm."""
 
+    _frame_buffer: BufferFilter | None = None
+
     async def complete_setup(self) -> None:
         # Get frame buffer
         buffer_filter_id = self._config["buffer_filter_id"]
         buffer_filter = self.video_track_handler.filters[buffer_filter_id]
-        self.frame_buffer = buffer_filter.frame_buffer
+        self._frame_buffer = buffer_filter.frame_buffer
 
     async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
 
         # Execute algorithm that requires the data from the other filter using
-        foo(frame_buffer=self.frame_buffer)
+        foo(frame_buffer=self._frame_buffer)
 
         return ndarray
 ```
