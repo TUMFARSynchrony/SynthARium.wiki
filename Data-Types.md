@@ -353,21 +353,31 @@ Message format for sending messages between users.
 -   `id`: filter id, can be used to access this filter from another filter
 -   `type`: filter type (unique identifier)
 
+### Filter Types
+
+-   `MUTE_AUDIO`
+-   `MUTE_VIDEO`
+-   `ROTATION`
+-   `EDGE_OUTLINE`
+-   `FILTER_API_TEST`
+
 <br>
 
 # SetFiltersRequest
 
 ```
 {
-	participant_id: string
-	filters: [ Filter ]
+	participant_id: string,
+	audio_filters: [ Filter ],
+	video_filters: [ Filter ]
 }
 ```
 
 ## Variables
 
--   `participant_id`: Participant ID for the requested endpoint
--   `filters`: Active filters for participant with `participant_id`. See [Filter](#filter)
+-   `participant_id`: `all` or Participant ID for the requested endpoint. If `participant_id` is `all`, filters will be applied to all participants
+-   `audio_filters`: list of audio filters. See [Filter](#filter)
+-   `video_filters`: list of video filters. See [Filter](#filter)
 
 <br>
 
