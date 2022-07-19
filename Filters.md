@@ -91,7 +91,7 @@ As an example, we will take at a filter adding a simple text to a video track us
 ```python
 # ... Imports
 
-class SimpleExampleFilter(VideoFilter):
+class SimpleExampleFilter(Filter):
     """A simple example filter printing `Hello World` on a video Track."""
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
