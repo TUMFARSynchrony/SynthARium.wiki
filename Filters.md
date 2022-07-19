@@ -1,5 +1,3 @@
-# Filters
-
 This page outlines what filters are and how you can implement a custom filter.
 
 # Contents
@@ -96,16 +94,16 @@ class SimpleExampleFilter(VideoFilter):
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Parameters for cv2.putText
-		origin = (50, 50)
+        origin = (50, 50)
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_size = 1
         color = (0, 0, 0)
 
-		# Put text on image
+        # Put text on image
         ndarray = cv2.putText(ndarray, "Hello World", origin, font, font_size, color)
 
-		# Return modified frame
-		return ndarray
+        # Return modified frame
+        return ndarray
 ```
 
 We could extend this filter by adding a variables to the filter config which specify the position, size and contents of the text.
@@ -120,21 +118,21 @@ For this example, we will use a simple buffer filter that buffers the last n fra
 # ... Imports
 
 class BufferFilter(Filter):
-	"""Filter saving the last 60 frames in `frame_buffer`."""
+    """Filter saving the last 60 frames in `frame_buffer`."""
 
-	frame_buffer: collections.deque
+    frame_buffer: collections.deque
 
-	def __init__(self, ...) -> None:
+    def __init__(self, ...) -> None:
         super().__init__(...)
-		self.frame_buffer = collections.deque(maxlen=60)
-		# To run this filter in the muted state:
-		self.run_if_muted = True
+        self.frame_buffer = collections.deque(maxlen=60)
+        # To run this filter in the muted state:
+        self.run_if_muted = True
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Add frame to buffer:
-		self.frame_buffer.append(ndarray)
-		# Return unmodified frame:
-		return ndarray
+        self.frame_buffer.append(ndarray)
+        # Return unmodified frame:
+        return ndarray
 ```
 
 To access this buffer filter, the second filter needs to know its id. Therefore we need to add a variable to its config, lets call it `buffer_filter_id`.
@@ -144,18 +142,18 @@ For this example we will assume that the buffer is a video buffer and neglect er
 # ... Imports
 
 class AnotherExampleFilter(Filter):
-	"""Filter accessing BufferFilter to execute a secret algorithm."""
+    """Filter accessing BufferFilter to execute a secret algorithm."""
 
     async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
-		# Get frame buffer
-		buffer_filter_id = self._config["buffer_filter_id"]
-		buffer_filter = self.video_track_handler.filters[buffer_filter_id]
-		frame_buffer = buffer_filter.frame_buffer
+        # Get frame buffer
+        buffer_filter_id = self._config["buffer_filter_id"]
+        buffer_filter = self.video_track_handler.filters[buffer_filter_id]
+        frame_buffer = buffer_filter.frame_buffer
 
-		# Execute algorithm that requires the data from the other filter
-		# ...
+        # Execute algorithm that requires the data from the other filter
+        # ...
 
-		return ndarray
+        return ndarray
 ```
 
 ## Further Examples
