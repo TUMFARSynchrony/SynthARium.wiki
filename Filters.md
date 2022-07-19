@@ -5,6 +5,7 @@ This page outlines what filters are and how you can implement a custom filter.
 -   [Filter Definition & Capabilities](#filter-definition--capabilities)
     -   [Capabilities](#capabilities)
     -   [Pipeline](#pipeline)
+-   [Filter Class](#filter-class)
 -   [Implementing a Filter](#implementing-a-filter)
     -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
         -   [Adding the Filter](#adding-the-filter)
@@ -25,9 +26,9 @@ Filters are audio or video manipulators and / or analyzers. They extend the abst
 A single filter can:
 
 -   Edit and or analyze audio or video
-    -   A filter is either a audio or video filter. When a filter concept requires audio and video input, two filters are required
+    -   A filter is either a audio or video filter. When a filter concept requires audio and video input, two filters are required. This can be as simple as one filter buffering the frames and the other filter simply using the buffer. See [Accessing other Filters](#accessing-other-filters) for this example
     -   The modification and analysis is not limited in any specific way. It can e.g. include ML, libraries like OpenFace, ...
--   Save data
+-   Store data
     -   E.g. frame counter, analysis results, frame buffer, ...
 -   Access data from other filters
 -   Use the FilterAPI to access data and functionality from any other part of the server, including:
@@ -50,6 +51,23 @@ In case the track is muted, only filters with the `run_if_muted` variable set to
 
 <br>
 
+# Filter Class
+
+Each filter must extend the `Filter` class located in `backend/filters/filter.py`.
+
+This base class provides basic functionality, only the process function is to be implemented. However, some functions are intended to be overwritten for more extensive filters.
+
+The following list gives a short overview over important functions. Please take a look at the code documentation for more details.
+
+-   `audio_track_handler` and `video_track_handler` variables: `TrackHandler`s for the stream a Filter is part of. If the filter is used for video tracks, it is handled by `video_track_handler`, otherwise `audio_track_handler`. Both can be used for direct access to other audio or video filters for the same stream / user.
+-   `run_if_muted` variable: bool indicating if `TrackHandler` should execute this filter even if the track is muted. Default `False`.
+-   `async set_config(config: FilterDict) -> None`: setter for config, called if a [SET_FILTERS](./Backend-API#setfilters) request updates an existing filter (same `id` and `type`). Can be overwritten in case the filter should react to config changes
+-   `async def complete_setup(self) -> None`: called after setup of all filters in the pipeline is complete. Can be used to access other filters (other filters may not be initialized when a filter is initialized itself) or complete asynchronous setup tasks
+-   `async def cleanup(self) -> None`: cleanup function called if a filter is no longer needed. If the filter created asyncio Tasks, they should be stopped and awaited in `cleanup`.
+-   `async def process(self, original: VideoFrame | AudioFrame, ndarray: numpy.ndarray) -> numpy.ndarray`: process incoming audio or video frames, depending on the type. It receives the original input frame for reference and meta data and a parsed numpy ndarray. The TrackHandler parses the input frame into a ndarray for easy access in the filters and passes it through the pipeline.
+
+<br>
+
 # Implementing a Filter
 
 Please make sure to **always** test changes & additions. Both with multiprocessing enabled and disabled, as filters are potentially executed on a subprocess.
@@ -58,7 +76,7 @@ Please make sure to **always** test changes & additions. Both with multiprocessi
 
 ### Adding the Filter
 
-1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for details.
+1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples.
 2. Add the new filter type to `FILTER_TYPES` in `backend/custom_types/filter.py`. Make sure the new type is unique and not yet used by any other filter.
 3. Import the filter class implemented in step 1 in `backend/modules/track_handler.py` and add it to the match case statement in `_create_filter`. This makes sure the TrackHandler knows the new filter and initiates it correctly.
 
@@ -146,14 +164,16 @@ For this example we will assume that the buffer is a video buffer and neglect er
 class AnotherExampleFilter(Filter):
     """Filter accessing BufferFilter to execute a secret algorithm."""
 
-    async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
+    async def complete_setup(self) -> None:
         # Get frame buffer
         buffer_filter_id = self._config["buffer_filter_id"]
         buffer_filter = self.video_track_handler.filters[buffer_filter_id]
-        frame_buffer = buffer_filter.frame_buffer
+        self.frame_buffer = buffer_filter.frame_buffer
 
-        # Execute algorithm that requires the data from the other filter
-        # ...
+    async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
+
+        # Execute algorithm that requires the data from the other filter using
+        foo(frame_buffer=self.frame_buffer)
 
         return ndarray
 ```
