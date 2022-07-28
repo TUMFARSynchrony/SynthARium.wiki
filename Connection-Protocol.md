@@ -103,6 +103,10 @@ The initial connection provides the following features:
     - This step refers to event handlers that should be set in step 1, after the RTCPeerConnection is initialized in the Client
     - Tracks send to the backend should be send back now. Handlers for the `track` event set in step 1 will be called now
 
+[Initial Connection Sequence Diagram](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/MainConnection.svg)
+
+![Initial Connection Sequence Diagram](./images/MainConnection.svg)
+
 <br>
 
 # Adding a Sub Connection
@@ -147,3 +151,7 @@ Sub connections should not include a datachannel, the initial connection is used
     - Set remote description to answer
 
 Step 1 / the `CONNECTION_PROPOSAL` ensures that the client always initiates the connection. This can help with ICE.
+
+[SubConnection Sequence Diagram](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/SubConnection.svg)
+
+![SubConnection Sequence Diagram](./images/SubConnection.svg)
