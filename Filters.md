@@ -74,6 +74,8 @@ Please make sure to **always** test changes & additions. Both with multiprocessi
 
 ## Steps to Implement a Filter
 
+This section outlines how to implement a custom filter. Simple filters (as defined in [Simple Filter](#simple-filter)) may only need to follow the instructions in the [Adding the Filter](#adding-the-filter) section.
+
 ### Adding the Filter
 
 1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples.
@@ -82,11 +84,15 @@ Please make sure to **always** test changes & additions. Both with multiprocessi
 
 ### Custom Config
 
-If the filter uses a custom config with additional variables (based on the basic [Filter](./Data-Types#filter)
+If the filter required optional variables, it requires a custom config ([TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict)). If not, skip this section.
+
+Adding a custom config [TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict) with additional variables (based on the basic [Filter](./Data-Types#filter)
 dict):
 
 1.  Add a new TypedDict based on [Filter](./Data-Types#filter) to `backend/custom_types/filter.py`. Custom configs may not remove or modify variables in the base filter config.
 2.  Add the new TypedDict to the [Data Types Wiki](./Data-Types), possibly bellow the [Filter](./Data-Types#filter) section.
+
+For an example, take a look at the `DelayFilter` in `backend/filters/delay.py` and its config type `DelayFilterDict` in `backend/custom_types.filters.py`.
 
 ### Additions to the Filter API
 
@@ -186,5 +192,6 @@ Further examples can be found in the filters module. These include:
 
 -   `EdgeOutlineFilter`: Edge outline using opencv canny edge detector algorithm ([wiki](http://en.wikipedia.org/wiki/Canny_edge_detector))
 -   `RotationFilter`: Rotates the video track.
+-   `DelayFilter`: Artificially delays audio or video frames by a set amount. The delay can be set in the filter config.
 -   `FilterAPITestFilter`: Filter intended to test the FilterAPI. Currently sends messages to the client every 300 frames (about 10 seconds, assuming 30fps)
 -   Mute Filters: Muting users is donne using classes extending Filter. They are not used inside the filter pipeline (for performance reasons), but could be.

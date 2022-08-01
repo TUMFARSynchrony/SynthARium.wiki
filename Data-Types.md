@@ -357,9 +357,30 @@ Message format for sending messages between users.
 
 -   `MUTE_AUDIO`
 -   `MUTE_VIDEO`
+-   `DELAY`
 -   `ROTATION`
 -   `EDGE_OUTLINE`
 -   `FILTER_API_TEST`
+
+<br>
+
+# DelayFilter
+
+Extends [Filter](#filter).
+
+```
+{
+	id: string,
+	type: string,
+	size: number
+}
+```
+
+## Variables
+
+-   `id`: see [Filter](#filter)
+-   `type`: see [Filter](#filter)
+-   `size`: buffer size, determines the amount of frames that are being delayed
 
 <br>
 
