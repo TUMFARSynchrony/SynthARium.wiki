@@ -24,11 +24,13 @@
 
 # General
 
--   API endpoints depend on the user type. Endpoints available for experimenters are listed in the [Experimenter](#Experimenter) section, endpoints for participants in [Participant](#Participant).
+-   API endpoints depend on the user type. Endpoints available for experimenters are listed in the [Experimenter](#Experimenter) section, endpoints for participants in [Participant](#Participant). Endpoints in [All Users](#all-users) are exempt from this and available to all users.
 -   The following endpoints refer to the API provided over the WebRTC data channels.
 -   All requests are made using [Message](./Data-Types#message) JSONs.
 -   Besides the responses listed bellow, all endpoint responses also include:
     type `ERROR`, data: [Error](./Data-Types#error) JSON.
+
+<br>
 
 # All Users
 
