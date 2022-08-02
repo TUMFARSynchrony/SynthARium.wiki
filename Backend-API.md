@@ -1,6 +1,7 @@
 # Contents:
 
 -   [General](#general)
+-   [All Users](#all-users)
 -   [Experimenter](#experimenter)
     -   [GET_SESSION_LIST](#get_session_list)
     -   [SAVE_SESSION](#save_session)
@@ -28,6 +29,28 @@
 -   All requests are made using [Message](./Data-Types#message) JSONs.
 -   Besides the responses listed bellow, all endpoint responses also include:
     type `ERROR`, data: [Error](./Data-Types#error) JSON.
+
+# All Users
+
+## PING
+
+### Description
+
+Send a echo request / ping message. Server will respond with a pong message including the original data from the ping as well as a server timestamp.
+
+### Request
+
+| Type   | Data                             |
+| ------ | -------------------------------- |
+| `PING` | `{ ...optional arbitrary data }` |
+
+### Response
+
+| Type    | Data                           |
+| ------- | ------------------------------ |
+| `´PONG` | [Pong](./Data-Types#pong) JSON |
+
+<br>
 
 # Experimenter
 

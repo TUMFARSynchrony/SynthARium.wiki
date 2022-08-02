@@ -17,12 +17,14 @@ FORMAT:
 
 -   [Error](#error)
 -   [Success](#success)
+-   [Pong](#pong)
 -   [Session](#session)
 -   [Participant](#participant)
 -   [ParticipantSummary](#participantsummary)
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
 -   [Filter](#filter)
+-   [DelayFilter](#delayfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
 -   [KickRequest](#kickrequest)
 -   [KickNotification](#kicknotification)
@@ -137,6 +139,22 @@ For API details, see [Backend API](./Backend-API).
 -   `NOT_CONNECTED_TO_EXPERIMENT`
 -   `EXPERIMENT_RUNNING`
 -   `ALREADY_JOINED_EXPERIMENT`
+
+<br>
+
+# Pong
+
+```
+{
+	server_time: number
+	ping_data: any
+}
+```
+
+## Variables
+
+-   `server_time`: time the server handled the `PING` message that triggered the `PONG` message.
+-   `ping_data`: data from a `PING` message.
 
 <br>
 
