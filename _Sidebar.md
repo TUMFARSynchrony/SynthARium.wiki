@@ -8,7 +8,7 @@
     -   [Backend API](./Backend-API)
     -   [Connection Protocol](./Connection-Protocol)
     -   [Filters](./Filters)
--   [Testing Tools](./Testing-Tools.md)
+-   [Testing Tools](./Testing-Tools)
 -   [Contributing](./Contributing)
 -   [Acknowledgements](./Acknowledgements)
 -   [License](./License)
