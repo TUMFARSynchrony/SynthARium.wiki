@@ -23,7 +23,7 @@ It was used to confirm the implementation of both the server as well as the conn
 
 ## Features
 
--   **Configurable user authentication:**: user type, experimenter password or participant id and session id can be configured before starting the connection
+-   **Configurable user authentication:** user type, experimenter password or participant id and session id can be configured before starting the connection
 -   **Local & Remote Peer Streams:** ability to see the own and other users streams
 -   **API Testing:** test a selection of API endpoints to confirm their functionality. Can easily expanded to test new endpoints
     -   Focused on API endpoints for managing experiments. Allows conducting experiments with multiple experimenters & participants within only this tool
@@ -94,7 +94,7 @@ Unless you want to just conduct a quick test, please take a look at [Performance
     -   If the latency value shown on top of the config during an measurement is "0.00ms", the QR-Code is likely too small to be parsed. In general, `latency: 0.00ms` means that the tool failed to parse the incoming frame
 -   `Print Time`: If true, the timestamp will additionally be printed on the input video
 -   `Ping API (once per frame)`: En-/Disable API RTT testing. If true, a ping message will be sent with every frame. Therefore the interval depends on the `Frames per Second` option
--   `Optional Ping Data Size (bytes):`: Amount of random additional ping data that should be added to each request.
+-   `Optional Ping Data Size (bytes):` Amount of random additional ping data that should be added to each request.
     -   Note that WebRTC will likely close the datachannel if messages with more than ~64Kib are send. See [this article](https://lgrahl.de/articles/demystifying-webrtc-dc-size-limit.html)
 -   `Outline QR Code (Debug)`: Debugging option, outlines the area in the input video that the QR-Code is expected in. Only this area is parsed to reduce parsing time. Leave unchecked / false
 -   `Connection Log (Debug)`: En-/Disable connection logging in the frontend (browser console)
