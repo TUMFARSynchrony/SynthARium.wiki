@@ -52,7 +52,15 @@ The latency testing tool was designed to test the end-to-end video latency and t
 The end-to-end video latency is tested by adding a QR-Code with a timestamp to to the local video feed before sending it.
 For each incoming frame, the QR-Code is then analyzed and the time difference calculated.
 
+![Latency Test in Progress](./images/LatencyTest.gif)
+
+![Connection Latency Test Tool - Results Overview](./images/ConnectionLatencyTestTool-Overview.png)
+
+![Connection Latency Test Tool - Results Graphs](./images/ConnectionLatencyTestTool-Graphs.png)
+
 ## Usage
+
+Unless you want to just conduct a quick test, please take a look at [Performance Notes](#performance-notes) before testing.
 
 1. Open the frontend and navigate to `/connectionLatencyTest` (e.g. [localhost:8080/connectionLatencyTest](localhost:8080/connectionLatencyTest)).
     - **Tip (optional):** Add `sessionId` and `participantId` to the url to avoid reentering the information when reloading (e.g.: `localhost:8080/connectionLatencyTest?participantId=<abc>&sessionId=<123>`)
@@ -80,6 +88,7 @@ For each incoming frame, the QR-Code is then analyzed and the time difference ca
 -   `QR Code Size (px)`: size (width & height) for the QR-Code. Smaller QR-Codes reduce the time required to parse them and lower the load on the CPU. Too small and parsing might be a problem, resulting in "invalid Data Points".
     -   WebRTC might temporarily decrease the video dimensions, which will affect the QR-Code size and can lead to "invalid Data Points" if `QR Code Size (px)` is too small
     -   The optimal value depends on the video width and height. Increase if the results show "invalid Data Points", decrease to improve general performance
+    -   If the latency value shown on top of the config during an measurement is "0.00ms", the QR-Code is likely too small to be parsed. In general, `latency: 0.00ms` means that the tool failed to parse the incoming frame
 -   `Print Time`: If true, the timestamp will additionally be printed on the input video
 -   `Ping API (once per frame)`: En-/Disable API RTT testing. If true, a ping message will be sent with every frame. Therefore the interval depends on the `Frames per Second` option
 -   `Optional Ping Data Size (bytes):`: Amount of random additional ping data that should be added to each request.
@@ -103,3 +112,15 @@ For each incoming frame, the QR-Code is then analyzed and the time difference ca
     -   Note that the server time used for this measurement is not as accurate as the browser time. This can lead to measurements of 0ms. Therefore this measurement should be taken with a grain of salt
 -   **ping.timeBack** _number_: API ping time the message needed from the server back.
     -   Note that the server time used for this measurement is not as accurate as the browser time. This can lead to measurements of 0ms. Therefore this measurement should be taken with a grain of salt
+
+## Performance Notes
+
+Important notes for conducting measurements:
+
+-   To improve consistency between tests, disable any CPU boost feature and set it to a fixed frequency. This has shown to notably impact result consistency.
+-   Avoid other background tasks and close all other browser tabs and instances
+-   Disable logging or set it to `WARNING` (`log` and `log_dependencies` in `backend/config.json`). Otherwise each ping message will be logged
+
+General notes regarding the tools performance compared to the main UI and [General Connection Testing Tool](#general-connection-testing-tool):
+
+-   The usage of the QR-Code seems to increase the probability of WebRTC reducing the video dimensions. This could be caused by a high load on the encoders and decoders. Choosing a small QR-Code size is recommended, see: [Configuration](#configuration) -> `QR Code Size (px)`
