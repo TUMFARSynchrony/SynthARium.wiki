@@ -9,6 +9,7 @@ The testing tools outlined on this page allow to test the server and client-serv
     -   [Usage](#usage-1)
     -   [Configuration](#configuration)
     -   [Collected Data](#collected-data)
+    -   [Performance Notes](#performance-notes)
 
 <br/>
 
@@ -17,6 +18,8 @@ The testing tools outlined on this page allow to test the server and client-serv
 This tool is targeted towards general usage testing.
 
 It was used to confirm the implementation of both the server as well as the connection implementation for the frontend.
+
+![General Connection Testing Tool](./images/ConnectionTestTool.png)
 
 ## Features
 
