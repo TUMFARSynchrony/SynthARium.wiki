@@ -25,7 +25,7 @@ It was used to confirm the implementation of both the server as well as the conn
 
 -   **Configurable user authentication:** user type, experimenter password or participant id and session id can be configured before starting the connection
 -   **Local & Remote Peer Streams:** ability to see the own and other users streams
--   **API Testing:** test a selection of API endpoints to confirm their functionality. Can easily expanded to test new endpoints
+-   **API Testing:** test a selection of API endpoints to confirm their functionality. Can easily be expanded to test new endpoints
     -   Focused on API endpoints for managing experiments. Allows conducting experiments with multiple experimenters & participants within only this tool
 -   **Filter Presets:** pre-configured [SET_FILTERS](./Backend-API.md#setfilters) requests to test filters. Also easily expandable to test new filters or filter configurations and combinations
 -   **Server Responses:** View message history for messages received from server (bottom of page)
