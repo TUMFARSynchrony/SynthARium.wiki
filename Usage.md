@@ -1,11 +1,7 @@
 TODO: add information about using the project
 
 
-Workflow Instructions
-
-Ending an Experiment
-
-Saved Data
+Workflow Instructions (Before: creating, During: starting an experiment, After: acessing data after experiement)
 
 Ending an experiment saves the data in a the folder backend/sessions/"SessionID"
  
