@@ -62,3 +62,5 @@ For details about the Connection and SubConnection, see: [connection protocol](.
 
 An experiment is an instantiated session, which is created when a experimenter starts an experiment.
 It is based on a session and allows participants to connect.
+
+[Authors] Alexander Liebald
