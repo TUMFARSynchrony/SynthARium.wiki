@@ -1,4 +1,4 @@
 Workflow Instructions:
-1. Create an experiment. Fill in duration, record, and participants' info. Rearranging the participants' video location on the screen is also done in this step.
+1. Create an experiment. Fill out the duration, record, and participants' info. Rearranging the participants' video location on the screen is also done in this step.
 2. Join the experiment page. Wait for all participants to join and start the experiment.
-3. End the experiment.  If recorded, the video and audio data can be accessed in the folder backend/sessions/{session_id}. Each file is saved as participantID_date_timestamp.mp3/mp4, the participantID can be looked up in the sessions folder and the respective {session_id}.json. The format for date is yyyymmdd and timestamp is hhmmss.
+3. End the experiment.  If recorded, the video and audio data can be accessed in the folder backend/sessions/{session_id}. Each file is saved as participantID_date_timestamp.mp3/mp4, the participantID can be looked up in the sessions folder and the respective {session_id}.json. The filename format for the date is yyyymmdd and the timestamp is hhmmss.
