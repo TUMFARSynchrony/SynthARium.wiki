@@ -19,7 +19,7 @@ This page outlines what filters are and how you can implement a custom filter.
 
 # Filter Definition & Capabilities
 
-Filters are audio or video manipulators and / or analyzers. They extend the abstract Filter class and implement its `process` function, which receives every frame received from a client. Filters are initiated according to the [Filter](./Data-Types#filter) in [Participant Data](./Data-Types#participant).
+Filters are audio or video manipulators and / or analyzers. They extend the abstract Filter class and implement its `process` function, which receives each frame transmitted by a client. Filters are initiated according to the [Filter](./Data-Types#filter) in [Participant Data](./Data-Types#participant).
 
 ## Capabilities
 
@@ -37,7 +37,7 @@ A single filter can:
 
 ## Pipeline
 
-Each frame received by the frame is passed through the filter pipeline. The pipeline then executes the filters in order, so the next filter always receives the output frame from the previous filter. Therefore the order in which filters are configured can have an impact on the output. At the end the final output frame is returned and distributed to the clients.
+Each frame received by the participant is passed through the filter pipeline. The pipeline then executes the filters in order, so the next filter always receives the output frame from the previous filter. Therefore, the order in which filters are configured can have an impact on the output. Finally, the final output frame is returned and distributed to the clients.
 
 [Simplified Filter Pipeline](./images/FilterPipelineSimplified.svg)
 
@@ -55,7 +55,7 @@ In case the track is muted, only filters with the `run_if_muted` variable set to
 
 Each filter must extend the `Filter` class located in `backend/filters/filter.py`.
 
-This base class provides basic functionality, only the process function is to be implemented. However, some functions are intended to be overwritten for more extensive filters.
+This base class provides basic functionality, only the process and the name methods are to be implemented. However, some methods are intended to be overwritten for more extensive filters.
 
 The following list gives a short overview over important functions. Please take a look at the code documentation for more details.
 
@@ -64,7 +64,9 @@ The following list gives a short overview over important functions. Please take 
 -   `async set_config(config: FilterDict) -> None`: setter for config, called if a [SET_FILTERS](./Backend-API#setfilters) request updates an existing filter (same `id` and `type`). Can be overwritten in case the filter should react to config changes
 -   `async def complete_setup(self) -> None`: called after setup of all filters in the pipeline is complete. Can be used to access other filters (other filters may not be initialized when a filter is initialized itself) or complete asynchronous setup tasks
 -   `async def cleanup(self) -> None`: cleanup function called if a filter is no longer needed. If the filter created asyncio Tasks, they should be stopped and awaited in `cleanup`.
+- `@staticmethod def name() -> str`: provide name of filter class
 -   `async def process(self, original: VideoFrame | AudioFrame, ndarray: numpy.ndarray) -> numpy.ndarray`: process incoming audio or video frames, depending on the type. It receives the original input frame for reference and meta data and a parsed numpy ndarray. The TrackHandler parses the input frame into a ndarray for easy access in the filters and passes it through the pipeline.
+- `@staticmethod def validate_dict(data) -> TypeGuard[FilterDict]:` validate if data is of type `FilterDict`, or, in special cases, a subclass of `FilterDict`
 
 <br>
 
@@ -74,13 +76,14 @@ Please make sure to **always** test changes & additions. Both with multiprocessi
 
 ## Steps to Implement a Filter
 
-This section outlines how to implement a custom filter. Simple filters (as defined in [Simple Filter](#simple-filter)) may only need to follow the instructions in the [Adding the Filter](#adding-the-filter) section.
+This section outlines how to implement a custom filter. Simple filters (as defined in [Simple Filter](#simple-filter)) may only need to follow the instructions in the [Adding the Filter](#adding-the-filter) section. Some steps are added to ensure a good project structure.
 
 ### Adding the Filter
 
-1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples.
-2. Add the new filter type to `FILTER_TYPES` in `backend/custom_types/filter.py`. Make sure the new type is unique and not yet used by any other filter.
-3. Import the filter class implemented in step 1 in `backend/modules/track_handler.py` and add it to the match case statement in `_create_filter`. This makes sure the TrackHandler knows the new filter and initiates it correctly.
+0. Create a new module (folder with `__init__.py`) in `backend/filters` named after the purpose of the new filter. 
+1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples. For the name method, pick a name that is not yet being used by other filters.
+2. Import the filter class implemented in step 1 in `backent/filters/new_module/__init__.py`, e.g. `from .new_file_name import NewFilterClass`
+3. Import the filter class implemented in step 1 in `backend/filters/__init__.py`. Import the filter class in place where all other subclasses of filter are imported.
 
 ### Custom Config
 
@@ -89,10 +92,11 @@ If the filter required optional variables, it requires a custom config ([TypedDi
 Adding a custom config [TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict) with additional variables (based on the basic [Filter](./Data-Types#filter)
 dict):
 
-1.  Add a new TypedDict based on [Filter](./Data-Types#filter) to `backend/custom_types/filter.py`. Custom configs may not remove or modify variables in the base filter config.
-2.  Add the new TypedDict to the [Data Types Wiki](./Data-Types), possibly bellow the [Filter](./Data-Types#filter) section.
+1. Add a new file with a TypedDict based on [Filter](./Data-Types#filter) to `backend/filters/new_module`. Custom configs may not remove or modify variables in the base filter config.
+2. Add a `validate_dict(data) -> TypeGuard[NewTypedDict]:` to the previously implemented filter class that checks if the new dictionary is valid.
+2. Add the new TypedDict to the [Data Types Wiki](./Data-Types), possibly bellow the [Filter](./Data-Types#filter) section.
 
-For an example, take a look at the `DelayFilter` in `backend/filters/delay.py` and its config type `DelayFilterDict` in `backend/custom_types.filters.py`.
+For an example, take a look at the `DelayFilter` in `backend/filters/delay/delay_filter.py` and its config type `DelayFilterDict` in `backend/filters/delay/delay_filter_dict.py`.
 
 ### Additions to the Filter API
 
@@ -118,6 +122,10 @@ As an example, we will take at a filter adding a simple text to a video track us
 class SimpleExampleFilter(Filter):
     """A simple example filter printing `Hello World` on a video Track."""
 
+    @staticmethod
+    def name(self) -> str:
+        return "SIMPLE_FILTER"
+
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Parameters for cv2.putText
         origin = (50, 50)
@@ -132,7 +140,7 @@ class SimpleExampleFilter(Filter):
         return ndarray
 ```
 
-We could extend this filter by adding a variables to the filter config which specify the position, size and contents of the text.
+We could extend this filter by adding a variable to the filter config which specify the position, size and contents of the text.
 
 ## Accessing other Filters
 
@@ -153,6 +161,10 @@ class BufferFilter(Filter):
         self.frame_buffer = collections.deque(maxlen=60)
         # To run this filter in the muted state:
         self.run_if_muted = True
+
+    @staticmethod
+    def name(self) -> str:
+        return "BUFFER"
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Add frame to buffer:
@@ -177,6 +189,10 @@ class AnotherExampleFilter(Filter):
         buffer_filter_id = self._config["buffer_filter_id"]
         buffer_filter = self.video_track_handler.filters[buffer_filter_id]
         self._frame_buffer = buffer_filter.frame_buffer
+
+    @staticmethod
+    def name(self) -> str:
+        return "ANOTHER"
 
     async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
 
