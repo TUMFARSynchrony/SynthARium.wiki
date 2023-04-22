@@ -3,26 +3,25 @@
 Glad that you are here! Below you will find a little more about the motivation for the experimental-hub and it's vision. 
 
 ### What is the Experimental Hub?
-A self-hosted video conferencing tool with a researcher workflow for those investigating topics of interpersonal-synchrony, social adaptive UI's, WebAR fitlers, (and more) to conduct customizable online experiments with users. 
+A self-hosted video conferencing tool with a researcher workflow for those investigating topics of interpersonal-synchrony, social adaptive UI's, WebAR filters, (and more) to conduct customizable online experiments with users. 
 
 ### Why did we build this? 
-During covid, various labs began conducting remote experiments. Different labs had different solutions like using existing tools that weren't built for the researcher workflow or developing their own for their own experimental requirements. The potential opportunity to extend some of the ideas and aspects of the tools we were creating cumilated into the idea for the experimental-hub. 
+During covid, various labs began conducting remote experiments. Different labs had different solutions like using existing tools that weren't built for the researcher workflow or developing their own for their own experimental requirements. The potential opportunity to extend some of the ideas and aspects of the tools we were creating cumulated into the idea for the experimental-hub. 
 
 ### When did we make it?
-We started with the idea in 2022 and in little over a year, our student led initiatve has been able to get this far. Although still a work in progress or in *Alpha*, the main branch is always in a runnable state for you to try out. At the moment it requires a bit of technical setup. You can find [detailed setup instructions here]() or more general set up and running instructions for the [frontend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/frontend/README.md) and [backend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/README.md) seperately. We are working on making it more accessible to everyone to use and will not be providing the experimental-hub as a service.
+We started with the idea in 2022 and in little over a year, our student led initiative has been able to get this far. Although still a work in progress or in *Alpha*, the main branch is always in a runnable state for you to try out. At the moment it requires a bit of technical setup. You can find [detailed setup instructions here]() or more general set up and running instructions for the [frontend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/frontend/README.md) and [backend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/README.md) separately. We are working on making it more accessible to everyone to use and will not be providing the experimental-hub as a service.
 We are interested in how your [setup process](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help) went! 
 
 ### Who did we build this for? 
-Although the initial purpose was for online remote interpersonal synchorny research, our hub can potentially accomidate other HCI, computer vision, and psychology research investigations. So if you are a student or professor in a similar feild, we are also building it with you in mind. 
+Although the initial purpose was for online remote interpersonal synchrony research, our hub can potentially accommodate other HCI, computer vision, and psychology research investigations. So if you are a student or professor in a similar field, we are also building it with you in mind. 
 Each experiment you conduct in our platform is a template that can be shared and used in experiments across disciplines. Take a look at any .JSON in backend/sessions/, which has examples of an experimental template that you can share with colleagues by sharing that file. 
 
 
 
 ### Where can you use it? 
-The tool is opensource and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fullfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan on being able to accomidate OSX, Windows, and Linus OS's and so far most testing of the hub's frontend has been conducted on chrome browsers. 
+The tool is open-source and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fulfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan on being able to accommodate OSX, Windows, and Linus OS's and so far most testing of the hub's frontend has been conducted on chrome browsers. 
 
 # Table of Contents
-
 -   [Project Setup](./Project-Setup)
 -   [Usage](./Usage)
 -   [Privacy](./Privacy)
