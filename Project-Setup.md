@@ -33,12 +33,9 @@ For maintaining isolated environments across different python projects, it is re
 
 or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add windows link -->, setup your virtual environment for python dependencies, e.g. 
 
-    OSX/Linix: 
-`python3 -m venv exp-hub-venv`
+OSX/Linix: `python3 -m venv exp-hub-venv`
 
-    Windows: 
-
-`py -m venv exp-hub-venv`
+Windows: `py -m venv exp-hub-venv`
 
 Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv with 
  							
@@ -56,7 +53,6 @@ How to start a venv.
 Note: All the commands are to be run in the terminal or any other command line interface. Any text that is succeeding a ‘$’ is a terminal command.
 Installing python 3.10.x
 Our project uses python 3.10, you can install it from the official website or depending on your operating system								
-
 
 					
 Installing node and npm
@@ -131,6 +127,10 @@ Now start the server using :
 `$ python main.py`
 					
 (Note : You may need to use py/python/python3 depending on your installation and the PATH variable)
+
+You should now be able to see the following screen with the experimental sessions loaded:
+ 
+![Frontend Home Screen](./images/FrontendHome.png) 
 
 <!-- ### Run the Backend Server -->			
 <!-- #### Run the Frontend Server -->
