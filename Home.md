@@ -4,6 +4,7 @@ Glad that you are here! Below you will find a little more about the motivation f
 
 ## ![Quick Demo](./images/exp-quick-demo.gif)
 
+
 ### What is the Experimental Hub?
 A self-hosted video conferencing tool with a researcher workflow for those investigating topics of interpersonal-synchrony, social adaptive UI's, WebAR filters, (and more) to conduct customizable online experiments with users. 
 

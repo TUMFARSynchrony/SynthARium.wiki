@@ -9,6 +9,8 @@ The instructions for setting up the experimental-hub are divided into 4 parts an
 2) [Hosting](#hosting) 
 3) [Running an Experiment](#running-an-experiemnt)	
 
+We did our best to make instructions as beginner friedly as possible. If you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
+
 ## Setting up Tools
 If you do not have any of the below requirements already installed on your device, please first install or keep reading before proceeding further. If you already have them, skip ahead to [Installation and running](#installation-and-running).	
 
@@ -22,7 +24,7 @@ If you do not have any of the below requirements already installed on your devic
 
 ### Checking Requirement Versions		
 
-To check the version number of each of the above requirments, For python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively.
+To check the version number of each of the above requirments, for python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
 If you need to have multiple versions of a requirement, e.g. python, can use conda for example to manage them with conda e.g. `conda create -n synchrony_hub python=3.10.3`
 
 ### Creating a Virtual Environment
