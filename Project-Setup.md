@@ -3,29 +3,35 @@
 The instructions for setting up the experimental-hub are divided into 4 parts and build on top of each other: 
 
 0) [Setting up Tools](#setting-up-tools)
+    - [Checking Installed Versions](#checking-installed-versions)
+    - [Creating a Virtual Environment](#creating-a-virtual-environment)
+    - [Installing node and npm](#installing-node-and-npm)
+    - [](#)
 1) [Installation and running](#installation-and-running) 
-    - [Building and Running the Frontend](#build-run-frontend)
-    - [Building and Running the Backend](#build-run-backend)
+    - [Building and Running the Frontend](#building-and-running-the-frontend)
+    - [Building and Running the Backend](#building-and-running-the-backend)
 2) [Hosting](#hosting) 
 3) [Running an Experiment](#running-an-experiemnt)	
 
 We did our best to make instructions as beginner friedly as possible. If you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
 ## Setting up Tools
-If you do not have any of the below requirements already installed on your device, please first install or keep reading before proceeding further. If you already have them, skip ahead to [Installation and running](#installation-and-running).	
+If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running).	
 
-- python (between versions 3.10.3 and <=3.10.6)[1]+ pip
-- node (v19.4.0.), npm (npm@9.6.1)[2]
+- python (at least version 3.10.3)[1] + pip
+- node[2] and npm[3]
 - git
 
 [1]: current tested versions are 3.10.4, 3.10.6, 3.10.7 Earlier python versions, e.g. 3.10.1 + 3.10.2, do not work. 
 
-[2]: currently tested versions node: v16.17.1, v19.4.0, v19.6.0, and npm: 8.15.0, 9.4.0, 9.6.1 
+[2]: currently tested versions node are: v16.17.1, v19.4.0, v19.6.0, v19.7.0  
 
-### Checking Requirement Versions		
+[3]: currently tested versions of npm are: 8.15.0, 9.4.0, 9.5.0, 9.6.1 
+
+### Checking Installed Versions		
 
 To check the version number of each of the above requirments, for python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
-If you need to have multiple versions of a requirement, e.g. python, can use conda for example to manage them with conda e.g. `conda create -n synchrony_hub python=3.10.3`
+If you need to have multiple versions of a requirement, e.g. python, can use conda, for example, to manage them with conda e.g. `conda create -n synchrony_hub python=3.10.3`
 
 ### Creating a Virtual Environment
 
@@ -33,37 +39,25 @@ For maintaining isolated environments across different python projects, it is re
  							
 `$ pip install virtualenv`
 
-or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add windows link -->, setup your virtual environment for python dependencies, e.g. 
+or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add windows link -->. We recommend to create your venv in the root folder of the project code, e.g. within the cloned repo and you can setup your virtual environment for python dependencies using: 
 
 OSX/Linix: `python3 -m venv exp-hub-venv`
 
 Windows: `py -m venv exp-hub-venv`
 
-Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv with 
+Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv by running the following command in the same directory of your venv `source <name-of-venv>/bin/activate`	
  							
-Mention the folder where to create the new virtual env and replace <path/to/new/virtual/env> with it.
- 							
-`$ python3 -m venv <path/to/new/virtual/env>`
- 						 					
 (Note : the command maybe python or either python3 depending on your installation and the PATH variable) <!-- TODO, link to figure out python version-->
+				
+### Installing node and npm
 					
-3. Next, you can activate the virtual env so only this project related dependencies are installed here. Activate the environment when you download the project, and are ready to set up the backend.
+You can download and install the latest version of node and npm from its [official site](https://nodejs.org/en/download) for Windows, macOS and Linux. To verify the installation, run:
 					
-$ source <path/to/new/virtual/env>/bin/activate
+`$ node –version` `$ npm –version` 
 
-How to start a venv. 
-Note: All the commands are to be run in the terminal or any other command line interface. Any text that is succeeding a ‘$’ is a terminal command.
-Installing python 3.10.x
-Our project uses python 3.10, you can install it from the official website or depending on your operating system								
-
-					
-Installing node and npm
-					
-You can download and install the latest version of node and npm from its official site for Windows, macOS and Linux. To verify the installation, run:
-					
-`$ node –version` `$ npm –version` Installing git
+### Installing git
 			 							
-Git can be installed following the guide from its official downloads page. To confirm it is correctly installed, run:
+Git can be installed following the guide from its [official downloads page](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To confirm it is correctly installed, run:
  							
 `$ git –version`	
 		
@@ -82,10 +76,8 @@ You can use the README files to setup the [backend](https://github.com/TUMFARSyn
 <!-- TODO: Add instructions for Beginners? -->
  <!-- Cloning the Code Repository -->
 				 							
-Navigate to your desired directory and clone the GitHub repo `git clone https://github.com/TUMFARSynchrony/experimental-hub.git`
-	 							
-<!-- Ensure that you are running the main branch of the repository using the command - $ git branch -->
- 										 	
+Using the terminal, navigate to your desired directory on and clone the GitHub repo `git clone https://github.com/TUMFARSynchrony/experimental-hub.git`
+	 									 	
 ### Building and Running the Frontend
 
 In your terminal, navigate into the frontend directory : `$ cd experimental-hub/frontend`
