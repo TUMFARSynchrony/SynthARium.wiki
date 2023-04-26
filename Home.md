@@ -17,12 +17,12 @@ We are interested in how your [setup process](https://github.com/TUMFARSynchrony
 
 ### Who did we build this for? 
 Although the initial purpose was for online remote interpersonal synchrony research, our hub can potentially accommodate other HCI, computer vision, and psychology research investigations. So if you are a student or professor in a similar field, we are also building it with you in mind. 
-Each experiment you conduct in our platform is a template that can be shared and used in experiments across disciplines. Take a look at any .JSON in backend/sessions/, which has examples of an experimental template that you can share with colleagues by sharing that file. 
+Each experiment you conduct in our platform is a template that can be shared and used in experiments across disciplines. Take a look at any .JSON in [backend/sessions/](https://github.com/TUMFARSynchrony/experimental-hub/tree/main/backend/sessions), which has examples of an experimental template that you can share with colleagues by sharing that file. 
 
 
 
 ### Where can you use it? 
-The tool is open-source and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fulfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan on being able to accommodate OSX, Windows, and Linus OS's and so far most testing of the hub's frontend has been conducted on chrome browsers. 
+The tool is open-source and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fulfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan on being able to accommodate OSX, Windows, and Linus OS's and so far we are able to run on all 3 but most testing of the hub's frontend has been conducted on chrome browsers. 
 
 # Table of Contents
 -   [Project Setup](./Project-Setup)
