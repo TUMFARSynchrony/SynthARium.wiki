@@ -6,13 +6,13 @@ Glad that you are here! Below you will find a little more about the motivation f
 
 
 ### What is the Experimental Hub?
-A self-hosted video conferencing tool with a researcher workflow for those investigating topics of interpersonal-synchrony, social adaptive UI's, WebAR filters, (and more) to conduct customizable online experiments with users. 
+A self-hosted video conferencing tool with a researcher workflow for those investigating topics of interpersonal-synchrony, socially adaptive UI's, WebAR filters, (and more) to conduct customizable online experiments with users. 
 
 ### Why did we build this? 
-During covid, various labs began conducting remote experiments. Different labs had different solutions like using existing tools that weren't built for the researcher workflow or developing their own for their own experimental requirements. The potential opportunity to extend some of the ideas and aspects of the tools we were creating cumulated into the idea for the experimental-hub. 
+During covid, various labs began conducting remote experiments. Different labs had different solutions like using existing tools that weren't built for the researcher workflow or developing their own tools for their unique experimental requirements. The potential opportunity to extend some of these "one off protoype" ideas for remote experiments, and aspects of the tools we were creating, cumulated into the idea for the experimental-hub. 
 
 ### When did we make it?
-We started with the idea in 2022 and in little over a year, our student led initiative has been able to get this far. Although still a work in progress or in *Alpha*, the main branch is always in a runnable state for you to try out. At the moment it requires a bit of technical setup. You can find [detailed setup instructions here]() or more general set up and running instructions for the [frontend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/frontend/README.md) and [backend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/README.md) separately. We are working on making it more accessible to everyone to use and will not be providing the experimental-hub as a service.
+We started with the idea in 2022 and in little over a year, our student led initiative has been able to get this far. Although still a work in progress or in *Alpha*, the main branch is always in a runnable state for you to try out. At the moment it requires a bit of technical setup know-how. You can find [detailed setup instructions here]() or more general set up and running instructions for the [frontend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/frontend/README.md) and [backend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/README.md) separately. We are working on making it more accessible to everyone to use but will not be providing the experimental-hub as a service.
 We are interested in how your [setup process](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help) went! 
 
 ### Who did we build this for? 
