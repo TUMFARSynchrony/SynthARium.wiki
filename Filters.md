@@ -84,6 +84,7 @@ This section outlines how to implement a custom filter. Simple filters (as defin
 1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples. For the name method, pick a name that is not yet being used by other filters.
 2. Import the filter class implemented in step 1 in `backent/filters/new_module/__init__.py`, e.g. `from .new_file_name import NewFilterClass`
 3. Import the filter class implemented in step 1 in `backend/filters/__init__.py`. Import the filter class in place where all other subclasses of filter are imported.
+4. To add the filter to the frontend, import the filter in `frontend/filters.json` as well as in `frontend/ParticipantDataModel/ParticipantDataModal.js` in `handleFilterSelect`
 
 ### Custom Config
 
