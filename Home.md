@@ -22,7 +22,7 @@ Each experiment you conduct in our platform is a template that can be shared and
 
 
 ### Where can you use it? 
-The tool is open-source and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fulfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan to continue being able to accommodate OSX, Windows, and Linus OS's and so far, most testing of the hub's frontend has been conducted on chrome browsers. 
+The tool is open-source and under the GNU General Public License v3.0 license. You can use this tool anywhere or on any computer that is powerful enough to fulfil your experimental needs as most of the computational load from our architecture is designed to be server-side. We plan to continue being able to accommodate OSX, Windows, and Linux OS's and so far, most testing of the hub's frontend has been conducted on chrome browsers. 
 
 # Table of Contents
 -   [Project Setup](./Project-Setup)
