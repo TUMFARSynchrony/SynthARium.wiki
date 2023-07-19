@@ -189,7 +189,7 @@ class AnotherExampleFilter(Filter):
         # Get frame buffer
         buffer_filter_id = self._config["buffer_filter_id"]
         buffer_filter = self.video_track_handler.filters[buffer_filter_id]
-        self._frame_buffer = buffer_filter.frame_buffer
+        self._frame_buffer = buffer_filter
 
     @staticmethod
     def name(self) -> str:
