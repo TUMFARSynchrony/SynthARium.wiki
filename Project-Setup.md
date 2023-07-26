@@ -17,6 +17,12 @@ We did our best to make instructions as beginner friedly as possible. If you hav
 
 ## Requirements
 
+System minimal requirements [TODO] list performance stats on various computers. 
+For an up-to-date list of dependancies our backend relies on, please see our [requirements.txt](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/requirements.txt).
+For a list of our frontend requirments, please see.. 
+
+[TODO] for developer/ contributor requirements, and recommended workflows, please see link. 
+
 ---- 
 
 ## Setting up Tools
