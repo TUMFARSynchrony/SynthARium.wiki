@@ -2,28 +2,17 @@
 					
 The instructions for setting up the experimental-hub are divided into 4 parts and build on top of each other: 
 
-0) [Requirements](#requirements)
-1) [Setting up Tools](#setting-up-tools)
+0) [Setting up Tools](#setting-up-tools)
     - [Checking Installed Versions](#checking-installed-versions)
     - [Creating a Virtual Environment](#creating-a-virtual-environment)
     - [Installing node and npm](#installing-node-and-npm)
-2) [Installation and running](#installation-and-running) 
+1) [Installation and running](#installation-and-running) 
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
-3) [Hosting](#hosting) 
-4) [Running an Experiment](#running-an-experiemnt)	
+2) [Hosting](#hosting) 
+3) [Running an Experiment](#running-an-experiemnt)	
 
 We did our best to make instructions as beginner friedly as possible. If you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
-
-## Requirements
-
-System minimal requirements [TODO] list performance stats on various computers. 
-For an up-to-date list of dependancies our backend relies on, please see our [requirements.txt](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/requirements.txt).
-For a list of our frontend requirments, please see.. 
-
-[TODO] for developer/ contributor requirements, and recommended workflows, please see link. 
-
----- 
 
 ## Setting up Tools
 If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running).	
