@@ -102,6 +102,7 @@ The synchrony-hub will now be accessible via the browser on http://localhost:300
 You should be able to see the following screen:
  
 ![Frontend Home Screen](./images/FrontendHomeNoSessions.png) 
+![Quick Demo](./images/exp-quick-demo.gif)
 
 note how no sessions are "loaded" or visible. This is because the backend is not yet running which we will start in the next section. 
 
