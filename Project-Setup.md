@@ -81,19 +81,19 @@ Using the terminal, navigate to your desired directory on and clone the GitHub r
 
 In your terminal, navigate into the frontend directory : `$ cd experimental-hub/frontend`
 	
-Install dependencies using : 
+Install dependencies using: 
 
 `$ npm install`
 
-And then build the frontend : 
+And then build the frontend: 
 
 `$ npm run build`
 
-Finally, to startg the front end server go back to the terminal where the frontend directory was open or open it using :
+Finally, to startg the frontend server go back to frontend directory in terminal:
 					
 `$ cd experimental-hub/frontend`
 
-Start the frontend server using :
+and start the frontend server using:
 
 `$ npm start`
 					
@@ -134,7 +134,8 @@ You should now be able to see the following screen with the experimental session
 
 Cloudflare is used to connect services to the Internet securely and make them highly available. We will be using Cloudflare to host our hub on the local network for testing purposes only.
 					
-1. Install Cloudflare from its official downloads page depending on your OS - Linux, macOS or Windows. 2. Expose the backend server by creating a tunnel. But before running the below command, check that the
+1. Install Cloudflare from its official downloads page depending on your OS - Linux, macOS or Windows. 
+2. Expose the backend server by creating a tunnel. But before running the below command, check that the
 					
 backend server is up.
  $ cloudflared tunnel --url http://localhost:8080
