@@ -24,7 +24,7 @@ FORMAT:
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
 -   [Filter](#filter)
--   [RotationFilter](#rotation-filter-as-example)
+-   [RotationFilter](#rotationfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
 -   [KickRequest](#kickrequest)
 -   [KickNotification](#kicknotification)
@@ -412,7 +412,7 @@ FilterConfigArray = {
 
 <br>
 
-## Rotation Filter as Example
+## RotationFilter
 
 Extends [Filter](#filter). 
 This filter needs two variables as input (direction, angle). Direction can be either `clockwise` or `anti-clockwise`. Angle needs a number as input between 1 and 180. 
