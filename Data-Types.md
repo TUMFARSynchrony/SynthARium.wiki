@@ -24,7 +24,7 @@ FORMAT:
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
 -   [Filter](#filter)
--   [DelayFilter](#delayfilter)
+-   [RotationFilter](#rotation-filter-as-example)
 -   [SetFiltersRequest](#setfiltersrequest)
 -   [KickRequest](#kickrequest)
 -   [KickNotification](#kicknotification)
@@ -362,14 +362,42 @@ Message format for sending messages between users.
 ```
 {
 	id: string,
-	type: string
+	name: string,
+	channel: string,
+	groupFilter: boolean,
+	config: FilterConfig
+}
+
+FilterConfig
+{
+  [key: string]: FilterConfigArray | FilterConfigNumber;
+}
+
+FilterConfigNumber = {
+	min: number;
+	max: number;
+	step: number;
+	value: number;
+	defaultValue: number;
+}
+
+FilterConfigArray = {
+	value: string;
+	defaultValue: string[];
+	requiresOtherFilter: boolean;
 }
 ```
 
 ## Variables
 
 -   `id`: filter id, can be used to access this filter from another filter
--   `type`: filter type (unique identifier)
+-   `name`: filter name (unique identifier)
+-   `channel`: filter channel, describes if the filter is either a "video", "audio" or "both"
+-   `groupFilter`: If true, the filter is a groupFilter
+-   `config`: Filter configuration. Contains all variables of the filter that need to be configured upon experiment start. Necessary for dynamic filters
+	- each config has a unique key with either
+		- a FilterConfigNumber or
+		- a FilterConfigArray
 
 ### Filter Types
 
@@ -379,26 +407,39 @@ Message format for sending messages between users.
 -   `ROTATION`
 -   `EDGE_OUTLINE`
 -   `FILTER_API_TEST`
+-   `SPEAKING_TIME`
+-   `GLASESS_DETECTION`
 
 <br>
 
-# DelayFilter
+## Rotation Filter as Example
 
-Extends [Filter](#filter).
+Extends [Filter](#filter). 
+This filter needs two variables as input (direction, angle). Direction can be either `clockwise` or `anti-clockwise`. Angle needs a number as input between 1 and 180. 
+The filter config then looks like:
 
 ```
 {
-	id: string,
-	type: string,
-	size: number
+	"name": name,
+	"id": id,
+	"channel": "video",
+	"groupFilter": False,
+	"config": {
+		"direction": {
+			"defaultValue": ["clockwise", "anti-clockwise"],
+			"value": "clockwise",
+			"requiresOtherFilter": "false",
+		},
+		"angle": {
+			"min": 1,
+			"max": 180,
+			"step": 1,
+			"value": 45,
+			"defaultValue": 45,
+		},
+	},
 }
 ```
-
-## Variables
-
--   `id`: see [Filter](#filter)
--   `type`: see [Filter](#filter)
--   `size`: buffer size, determines the amount of frames that are being delayed
 
 <br>
 
