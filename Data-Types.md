@@ -34,6 +34,10 @@ FORMAT:
 -   [ConnectionOffer](#connectionoffer)
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
+-   [GetFiltersDataRequest](#getfiltersdatarequest)
+-   [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)
+-   [FiltersData](#filtersdata)
+-   [FilterData](#filterdata)
 
 <br>
 
@@ -100,6 +104,10 @@ For API details, see [Backend API](./Backend-API).
 | `BAN_NOTIFICATION`    | [KickNotification](#kicknotification)           | Client                                 |
 | `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
 | `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
+| `GET_FILTERS_DATA`         | [GetFiltersDataRequest](#getfiltersdatarequest)         | Server                                 |
+| `FILTERS_DATA`         | dict \[participant_id, [FiltersData](#filtersdata)\]          | Client                                 |
+| `GET_FILTERS_TEST_STATUS`         | [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)         | Server                                 |
+| `FILTERS_TEST_STATUS`         | dict \[participant_id, [FiltersData](#filtersdata)\]        | Client                                 |
 
 <br>
 
@@ -520,6 +528,88 @@ The filter config then looks like:
 -   `participant_id`: Participant ID for the requested endpoint
 -   `mute_video`: Whether the participants video should be muted
 -   `mute_audio`: Whether the participants audio should be muted
+
+<br>
+
+# GetFiltersDataRequest
+
+```
+{
+	filter_name: string
+	filter_channel: string
+	filter_id: string
+}
+```
+
+## Variables
+
+-   `filter_name`: Name of the requested filter.
+-   `filter_id`: Filter ID of the requested filter. Can be either the id or 'all' for all filters with this name.
+-    `filter_channel`: Filter channel of the requested filter. Can be either 'audio', 'video' or 'both'.
+ 
+<br>
+
+
+# GetFiltersTestStatusRequest
+
+```
+{
+	participant_id: string
+	filter_name: string
+	filter_channel: string
+	filter_id: string
+}
+```
+
+## Variables
+
+-   `participant_id`: Participant ID for the requested endpoint. Can be either id of one participant
+        or 'all' for all participants.
+-   `filter_name`: Name of the requested filter.
+-   `filter_id`: Filter ID of the requested filter. Can be either the id or 'all' for all filters with this name.
+-    `filter_channel`: Filter channel of the requested filter. Can be either 'audio', 'video' or 'both'.
+
+<br>
+
+
+# FiltersData
+
+```
+{
+	video: List[ FilterData ]
+    audio: List[ FilterData ]
+}
+```
+
+## Variables
+
+-   `video`: list of video filter data.
+-   `audio`: list of audio filter data.
+
+<br>
+
+# FilterData
+
+```
+{
+	id : string
+    data : any
+}
+```
+
+## Variables
+
+-   `id`: filter id
+-   `data`: filter data. Contains the data to be sent.
+
+## FilterData Example
+
+```
+{
+	id: '9b977403-639b-44d0-995a-f061a52c6170',
+    data: {"Glasses Detected": True}
+}
+```
 
 <br>
 
