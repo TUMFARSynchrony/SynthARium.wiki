@@ -387,6 +387,7 @@ A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experiment
 | `SESSION_CHANGE` | [Session](./Data-Types#session) JSON |
 
 <br>
+
 ## GET_FILTERS_TEST_STATUS
 
 ### Description
