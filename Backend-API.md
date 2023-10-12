@@ -2,6 +2,8 @@
 
 -   [General](#general)
 -   [All Users](#all-users)
+    -   [PING](#ping)
+    -   [GET_FILTERS_DATA](#get_filters_data)
 -   [Experimenter](#experimenter)
     -   [GET_SESSION_LIST](#get_session_list)
     -   [SAVE_SESSION](#save_session)
@@ -17,6 +19,7 @@
     -   [BAN_PARTICIPANT](#ban_participant)
     -   [MUTE](#mute)
     -   [SET_FILTERS](#set_filters)
+    -   [GET_FILTERS_TEST_STATUS](#get_filters_test_status)
 -   [Participant](#participant)
     -   [CHAT](#chat-1)
 
@@ -51,6 +54,27 @@ Send a echo request / ping message. Server will respond with a pong message incl
 | Type    | Data                           |
 | ------- | ------------------------------ |
 | `´PONG` | [Pong](./Data-Types#pong) JSON |
+
+<br>
+
+## GET_FILTERS_DATA
+
+### Description
+
+Get all data for requested filter for all participants or only specific (if request is made from Participant). Server will respond with all data of filter that match filter name, channel and id.
+BE CAUTIOUS: call from participant does not work (look at issues)
+
+### Request
+
+| Type   | Data                             |
+| ------ | -------------------------------- |
+| `GET_FILTERS_DATA` | [GetFiltersDataRequest](./Data-Types#getfiltersdatarequest) JSON |
+
+### Response
+
+| Type    | Data                           |
+| ------- | ------------------------------ |
+| `FILTERS_DATA` | dict of \[str, [FiltersData](./Data-Types#filtersdata)\] JSON |
 
 <br>
 
@@ -361,6 +385,25 @@ A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experiment
 | ---------------- | ------------------------------------ |
 | `SET_FILTERS`    | [Success](./Data-Types#success) JSON |
 | `SESSION_CHANGE` | [Session](./Data-Types#session) JSON |
+
+<br>
+## GET_FILTERS_TEST_STATUS
+
+### Description
+
+Get all test status for requested filter for all participants or only specific. Server will respond with status of all filters that match filter name, channel and id.
+
+### Request
+
+| Type   | Data                             |
+| ------ | -------------------------------- |
+| `GET_FILTERS_TEST_STATUS` | [GetFiltersTestStatusRequest](./Data-Types#getfiltersteststatusrequest) JSON |
+
+### Response
+
+| Type    | Data                           |
+| ------- | ------------------------------ |
+| `FILTERS_TEST_STATUS` | dict of \[str, [FiltersData](./Data-Types#filtersdata)\] JSON |
 
 <br>
 
