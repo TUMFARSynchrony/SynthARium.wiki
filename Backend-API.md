@@ -62,7 +62,7 @@ Send a echo request / ping message. Server will respond with a pong message incl
 ### Description
 
 Get all data for requested filter for all participants or only specific (if request is made from Participant). Server will respond with all data of filter that match filter name, channel and id.
-BE CAUTIOUS: call from participant does not work (look at issues)
+BE CAUTIOUS: call from participant does not work (look at [issue 154](https://github.com/TUMFARSynchrony/experimental-hub/issues/154))
 
 ### Request
 
