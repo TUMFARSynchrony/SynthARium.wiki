@@ -35,7 +35,7 @@ FORMAT:
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
 -   [GetFiltersDataRequest](#getfiltersdatarequest)
--   [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipant)
+-   [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipantrequest)
 -   [FiltersData](#filtersdata)
 -   [FilterData](#filterdata)
 -   [FilterConfig](#filterconfig)
@@ -106,7 +106,7 @@ For API details, see [Backend API](./Backend-API).
 | `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
 | `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
 | `GET_FILTERS_DATA`    | [GetFiltersDataRequest](#getfiltersdatarequest) | Server                                 |
-| `GET_FILTERS_DATA_SEND_TO_PARTICIPANT`| [GetFiltersDataSenToParticipantRequest](#getfiltersdatasendtoparticipant)| Server                   |
+| `GET_FILTERS_DATA_SEND_TO_PARTICIPANT`| [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipantrequest)| Server                   |
 | `FILTERS_DATA`        | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
 | `GET_FILTERS_CONFIG`  | `{}`                                            | Server                                 |
 | `FILTERS_TEST_STATUS` | [FilterConfig](#filterconfig)                   | Client                                 |
