@@ -35,7 +35,7 @@ FORMAT:
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
 -   [GetFiltersDataRequest](#getfiltersdatarequest)
--   [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)
+-   [GetFiltersDataSenToParticipantRequest](#getfiltersdatasendtoparticipant)
 -   [FiltersData](#filtersdata)
 -   [FilterData](#filterdata)
 -   [FilterConfig](#filterconfig)
@@ -106,9 +106,8 @@ For API details, see [Backend API](./Backend-API).
 | `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
 | `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
 | `GET_FILTERS_DATA`    | [GetFiltersDataRequest](#getfiltersdatarequest) | Server                                 |
+| `GET_FILTERS_DATA_SEND_TO_PARTICIPANT`| [GetFiltersDataSenToParticipantRequest](#getfiltersdatasendtoparticipant)| Server                   |
 | `FILTERS_DATA`        | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
-| `GET_FILTERS_TEST_STATUS`| [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)| Server                   |
-| `FILTERS_TEST_STATUS` | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
 | `GET_FILTERS_CONFIG`  | `{}`                                            | Server                                 |
 | `FILTERS_TEST_STATUS` | [FilterConfig](#filterconfig)                   | Client                                 |
 
@@ -553,7 +552,7 @@ The filter config then looks like:
 <br>
 
 
-# GetFiltersTestStatusRequest
+# GetFiltersDataSenToParticipantRequest
 
 ```
 {
