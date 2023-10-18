@@ -20,6 +20,7 @@
     -   [MUTE](#mute)
     -   [SET_FILTERS](#set_filters)
     -   [GET_FILTERS_TEST_STATUS](#get_filters_test_status)
+    -   [GET_FILTERS_CONFIG](#get_filters_config)
 -   [Participant](#participant)
     -   [CHAT](#chat-1)
 
@@ -405,6 +406,26 @@ Sends a message to the participants or only a specific participant. The server c
 | Type    | Data                           |
 | ------- | ------------------------------ |
 | `FILTERS_TEST_STATUS` | dict of \[str, [FiltersData](./Data-Types#filtersdata)\] JSON |
+
+<br>
+
+## GET_FILTERS_CONFIG
+
+### Description
+
+This API call gets all the filters configurations which means how dynamic filters are implemented in frontend. It retuns an object of Filter arrays
+
+### Request
+
+| Type   | Data                             |
+| ------ | -------------------------------- |
+| `GET_FILTERS_CONFIG` | {} |
+
+### Response
+
+| Type    | Data                           |
+| ------- | ------------------------------ |
+| `FILTERS_CONFIG` | [FilterConfigDict](./Data-Types#filterconfig) |
 
 <br>
 
