@@ -105,10 +105,12 @@ For API details, see [Backend API](./Backend-API).
 | `BAN_NOTIFICATION`    | [KickNotification](#kicknotification)           | Client                                 |
 | `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
 | `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
-| `GET_FILTERS_DATA`         | [GetFiltersDataRequest](#getfiltersdatarequest)         | Server                                 |
-| `FILTERS_DATA`         | dict \[participant_id, [FiltersData](#filtersdata)\]          | Client                                 |
-| `GET_FILTERS_TEST_STATUS`         | [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)         | Server                                 |
-| `FILTERS_TEST_STATUS`         | dict \[participant_id, [FiltersData](#filtersdata)\]        | Client                                 |
+| `GET_FILTERS_DATA`    | [GetFiltersDataRequest](#getfiltersdatarequest) | Server                                 |
+| `FILTERS_DATA`        | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
+| `GET_FILTERS_TEST_STATUS`| [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)| Server                   |
+| `FILTERS_TEST_STATUS` | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
+| `GET_FILTERS_CONFIG`  | `{}`                                            | Server                                 |
+| `FILTERS_TEST_STATUS` | [FilterConfig](#filterconfig)                   | Client                                 |
 
 <br>
 
