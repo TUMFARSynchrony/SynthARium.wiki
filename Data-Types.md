@@ -38,6 +38,7 @@ FORMAT:
 -   [GetFiltersTestStatusRequest](#getfiltersteststatusrequest)
 -   [FiltersData](#filtersdata)
 -   [FilterData](#filterdata)
+-   [FilterConfig](#filterconfig)
 
 <br>
 
@@ -610,6 +611,22 @@ The filter config then looks like:
     data: {"Glasses Detected": True}
 }
 ```
+
+<br>
+
+# FilterConfig
+
+```
+{
+	TEST: Filter[],
+	SESSION: Filter[]
+}
+```
+
+## Variables
+
+-   `TEST`: includes all filter configs for Testing
+-   `SESSION`: includes all filter configs for the Session
 
 <br>
 
