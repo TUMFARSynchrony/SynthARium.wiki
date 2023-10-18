@@ -61,7 +61,7 @@ Send a echo request / ping message. Server will respond with a pong message incl
 
 ### Description
 
-Get all data for requested filter for all participants or only specific (if request is made from Participant). Server will respond with all data of filter that match filter name, channel and id.
+Get all data for a requested filter (match filter name, channel and id) for all participants or only a specific (if request is made from Participant side). Server will respond with a message that contains all data of a filter.
 BE CAUTIOUS: call from participant does not work (look at [issue 154](https://github.com/TUMFARSynchrony/experimental-hub/issues/154))
 
 ### Request
@@ -392,7 +392,7 @@ A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experiment
 
 ### Description
 
-Get all test status for requested filter for all participants or only specific. Server will respond with status of all filters that match filter name, channel and id.
+Sends a message to the participants or only a specific participant. The server collects all statuses for the requested filter (match filter name, channel and id)
 
 ### Request
 
