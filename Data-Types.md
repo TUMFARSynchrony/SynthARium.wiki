@@ -35,7 +35,7 @@ FORMAT:
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
 -   [GetFiltersDataRequest](#getfiltersdatarequest)
--   [GetFiltersDataSenToParticipantRequest](#getfiltersdatasendtoparticipant)
+-   [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipant)
 -   [FiltersData](#filtersdata)
 -   [FilterData](#filterdata)
 -   [FilterConfig](#filterconfig)
@@ -552,7 +552,7 @@ The filter config then looks like:
 <br>
 
 
-# GetFiltersDataSenToParticipantRequest
+# GetFiltersDataSendToParticipantRequest
 
 ```
 {
