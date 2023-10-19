@@ -19,7 +19,7 @@
     -   [BAN_PARTICIPANT](#ban_participant)
     -   [MUTE](#mute)
     -   [SET_FILTERS](#set_filters)
-    -   [GET_FILTERS_TEST_STATUS](#get_filters_test_status)
+    -   [GET_FILTERS_DATA_SEND_TO_PARTICIPANT](#get_filters_data_send_to_participant)
     -   [GET_FILTERS_CONFIG](#get_filters_config)
 -   [Participant](#participant)
     -   [CHAT](#chat-1)
@@ -389,7 +389,7 @@ A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experiment
 
 <br>
 
-## GET_FILTERS_TEST_STATUS
+## GET_FILTERS_DATA_SEND_TO_PARTICIPANT
 
 ### Description
 
@@ -399,13 +399,13 @@ Sends a message to the participants or only a specific participant. The server c
 
 | Type   | Data                             |
 | ------ | -------------------------------- |
-| `GET_FILTERS_TEST_STATUS` | [GetFiltersTestStatusRequest](./Data-Types#getfiltersteststatusrequest) JSON |
+| `GET_FILTERS_DATA_SEND_TO_PARTICIPANT` | [GetFiltersDataSendToParticipantRequest](./Data-Types#getfiltersdatasendtoparticipantrequest) JSON |
 
 ### Response
 
 | Type    | Data                           |
 | ------- | ------------------------------ |
-| `FILTERS_TEST_STATUS` | dict of \[str, [FiltersData](./Data-Types#filtersdata)\] JSON |
+| `FILTERS_DATA` | dict of \[str, [FiltersData](./Data-Types#filtersdata)\] JSON |
 
 <br>
 
