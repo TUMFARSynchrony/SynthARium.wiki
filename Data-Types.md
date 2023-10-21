@@ -23,7 +23,7 @@ FORMAT:
 -   [ParticipantSummary](#participantsummary)
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
--   [ChatMessage](#canvaselement)
+-   [CanvasElement](#canvaselement)
 -   [Filter](#filter)
 -   [RotationFilter](#rotationfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
