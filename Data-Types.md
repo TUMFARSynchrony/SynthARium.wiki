@@ -367,6 +367,35 @@ Message format for sending messages between users.
 
 <br>
 
+# CanvasElement
+
+Object that contains the information of one video stream on a canvas
+
+```
+{
+	id: string,
+	participant_name: string,
+	size: {
+		width: number,
+		height: number
+	},
+	position: {
+		x: number,
+		y: number,
+		z: number,
+	},
+}
+```
+
+## Variables
+
+-   `id`: id of the participant
+-   `participant_name`: name of the participant
+-   `size`: width and height of the participant's video feed on the canvas
+-   `position`: x, y, z coordinates of the participant's video feed on the canvas
+
+<br>
+
 # Filter
 
 ```
