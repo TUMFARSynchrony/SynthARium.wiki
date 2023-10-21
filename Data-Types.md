@@ -23,6 +23,7 @@ FORMAT:
 -   [ParticipantSummary](#participantsummary)
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
+-   [ChatMessage](#canvaselement)
 -   [Filter](#filter)
 -   [RotationFilter](#rotationfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
@@ -277,6 +278,7 @@ For API details, see [Backend API](./Backend-API).
 	},
 	chat: [ ChatMessage ],
 	banned: boolean
+	view: [ CanvasElement ],
 }
 ```
 
@@ -293,6 +295,7 @@ For API details, see [Backend API](./Backend-API).
 -   `size`: width and height of the participant's video feed on the canvas
 -   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
 -   `banned`: whether the participant is banned from the experiment
+-   `view`: the asymmetric view that the participant sees in a session. See [CanvasElement](#canvaselement)
 
 <br>
 
