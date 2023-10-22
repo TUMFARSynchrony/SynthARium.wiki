@@ -110,7 +110,7 @@ For API details, see [Backend API](./Backend-API).
 | `GET_FILTERS_DATA_SEND_TO_PARTICIPANT`| [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipantrequest)| Server                   |
 | `FILTERS_DATA`        | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
 | `GET_FILTERS_CONFIG`  | `{}`                                            | Server                                 |
-| `FILTERS_TEST_STATUS` | [FilterConfig](#filterconfig)                   | Client                                 |
+| `FILTERS_CONFIG` | [FilterConfig](#filterconfig)                   | Client                                 |
 
 <br>
 
@@ -611,7 +611,7 @@ The filter config then looks like:
 ```
 {
 	video: List[ FilterData ]
-    audio: List[ FilterData ]
+        audio: List[ FilterData ]
 }
 ```
 
@@ -627,7 +627,7 @@ The filter config then looks like:
 ```
 {
 	id : string
-    data : any
+        data : any
 }
 ```
 
@@ -641,7 +641,7 @@ The filter config then looks like:
 ```
 {
 	id: '9b977403-639b-44d0-995a-f061a52c6170',
-    data: {"Glasses Detected": True}
+        data: {"Glasses Detected": True}
 }
 ```
 
