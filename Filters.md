@@ -68,10 +68,10 @@ The following list gives a short overview over important functions. Please take 
 - `@staticmethod def name() -> str`: provide name of filter class
 - `@staticmethod def id() -> str`: provide id of filter
 - `@staticmethod def filter_type() -> str`: provide type of the filter (e.g. TEST or SESSION)
+- `@staticmethod def channel() -> str`: provide channel of filter (video, audio or both)
+- `@staticmethod def default_config() -> dict`: provide the default config (by default: empty dictionary)
 -   `async def process(self, original: VideoFrame | AudioFrame, ndarray: numpy.ndarray) -> numpy.ndarray`: process incoming audio or video frames, depending on the type. It receives the original input frame for reference and meta data and a parsed numpy ndarray. The TrackHandler parses the input frame into a ndarray for easy access in the filters and passes it through the pipeline.
 - `@staticmethod def validate_dict(data) -> TypeGuard[FilterDict]:` validate if data is of type `FilterDict`, or, in special cases, a subclass of `FilterDict`
-- `@staticmethod @abstractmethod def get_filter_json(self) -> dict[str, Any]`: called from the hub when the backend is started. Creates the filter_data.json in the frotend. Each filter returns its own data_json.
-- `def validate_filter_json(filter_json) -> bool`: checks if the data object from the previous method was correct. Please check (TODO: insert correct forwarding)
 
 <br>
 
@@ -79,19 +79,23 @@ The following list gives a short overview over important functions. Please take 
 
 Please make sure to add all required functions to a Filter Class as described in [Implementing a Filter](#Implementing-a-Filter).
 
-When the Backend is started, all filters are assembled to one JSON file and saved in the frontend folder. This is done by the following steps:
+The filters configurations are automatically fetched and stored in a JSON object. The frotend can request the JSON via an API call [GET_FILTERS_CONFIG](./Backend-API#get_filters_config). The steps are as following:
 
-1. Backend starts
-2. It creates the filter_data JSON with two sub-fields (SESSION and TEST)
-3. It loops over all Filter Subclasses
+It will return When the Backend is started, all filters are assembled to one JSON file and saved in the frontend folder. This is done by the following steps:
+
+1. Start Backend
+2. Create new experiment
+3. Filter Data is fetched via API
+4. In backend: It creates the filter_data JSON with two sub-fields (SESSION and TEST) and returns the data
+5. In detail: It loops over all Filter Subclasses
 	1. checks of what type the filter is -> SESSION, TEST or NONE
-		1. NONE -> ignores
+		1. NONE -> ignored
 		2. TEST/SESSION -> adds filter to specific field
-	2. gets the filter_json of each filter
+	2. gets the filter_json of each filter by collecting the required values from each filter
 	3. validates if filter_json is correct
-4. Saves filter_data JSON in frontend folder in src/filters_data.json
+5. Experimenter can add new participants with dynamic filters
 
-The filter_data JSON then looks like:
+The filter_data JSON looks like:
 ```JSON
 {
   "TEST": [],
@@ -135,7 +139,7 @@ This section outlines how to implement a custom filter. Simple filters (as defin
 ### Adding the Filter
 
 0. Create a new module (folder with `__init__.py`) in `backend/filters` named after the purpose of the new filter. 
-1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples. For the name method, pick a name that is not yet being used by other filters.
+1. Extend `Filter` to implement custom Filter. Filters should be in the filters package. See sections bellow for examples. For the name method, pick a name that is not yet being used by other filters. Required functions are: `name`, `filter_type`, `channel` and `process`. In some cases you might need `__init__` as well, if you want to initialize variables.
 2. Import the filter class implemented in step 1 in `backent/filters/new_module/__init__.py`, e.g. `from .new_file_name import NewFilterClass`
 3. Import the filter class implemented in step 1 in `backend/filters/__init__.py`. Import the filter class in place where all other subclasses of filter are imported.
 4. To add the filter to the frontend, please start the backend
@@ -146,7 +150,7 @@ If the experimenter wants to dynamically change values of a filter, the filter r
 
 Adding dynamic variables:
 
-In the `get_filter_json` method edit the config part of the filter. There are two option of dynamic values:
+In the `default_config` method edit the config part of the filter. There are two option of dynamic values:
 - Dropdown List: this includes several pre-determined values in an array. This type needs a defaultValue (an array of options), a value (one value of defaultValue array) and requiresOtherFilter (boolean, required to handle filter dependencies)
 - Number Input: a number requires a min and max value, the number step (can be also decimal), value and a defaultValue (the values need to be a number)
 
@@ -182,22 +186,13 @@ class SimpleExampleFilter(Filter):
     def name(self) -> str:
         return "SIMPLE_FILTER"
 
-	@staticmethod
+    @staticmethod
     def filter_type(self) -> str:
         return "NONE"
 
-	@staticmethod
-    def get_filter_json(self) -> object:
-        name = self.name(self)
-        id = name.lower()
-        id = id.replace("_", "-")
-        return {
-            "name": name,
-            "id": id,
-            "channel": "video",
-            "groupFilter": False,
-            "config": {},
-        }
+    @staticmethod
+    def channel(self) -> str:
+        return "video"
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Parameters for cv2.putText
@@ -239,22 +234,13 @@ class BufferFilter(Filter):
     def name(self) -> str:
         return "BUFFER"
 
-	@staticmethod
+    @staticmethod
     def filter_type(self) -> str:
         return "SESSION"
 
-	@staticmethod
-    def get_filter_json(self) -> object:
-        name = self.name(self)
-        id = name.lower()
-        id = id.replace("_", "-")
-        return {
-            "name": name,
-            "id": id,
-            "channel": "video",
-            "groupFilter": False,
-            "config": {},
-        }
+    @staticmethod
+    def channel(self) -> str:
+        return "audio"
 
     async def process(self, _, ndarray: numpy.ndarray) -> numpy.ndarray:
         # Add frame to buffer:
@@ -263,7 +249,7 @@ class BufferFilter(Filter):
         return ndarray
 ```
 
-To access this buffer filter, the second filter needs to know its id. Therefore we need to add a variable to its config, lets call it `buffer_filter_id`.
+To access this buffer filter, the second filter needs to know its id. Therefore we need to add a variable to its config, lets call it `buffer`.
 For this example we will assume that the buffer is a video buffer and neglect error handling.
 
 ```python
@@ -284,31 +270,26 @@ class AnotherExampleFilter(Filter):
     def name(self) -> str:
         return "ANOTHER"
 
-	@staticmethod
+    @staticmethod
     def filter_type(self) -> str:
         return "SESSION"
 
-	@staticmethod
-    def get_filter_json(self) -> object:
-        name = self.name(self)
-        id = name.lower()
-        id = id.replace("_", "-")
+    @staticmethod
+    def channel(self) -> str:
+        return "video"
+
+    @staticmethod
+    def default_config(self) -> dict:
         return {
-            "name": name,
-            "id": id,
-            "channel": "video",
-            "groupFilter": False,
-            "config": {
-                "filterId": {
-                    "defaultValue": ["buffer"],
-                    "value": "buffer", # <-- this will be later replaced by the frontend with the correct id
-                    "requiresOtherFilter": True
-                },
-            },
+             "filterId": {
+                 "defaultValue": ["buffer"],
+                 "value": "buffer", # <-- this will be later replaced by the frontend with the correct id
+                 "requiresOtherFilter": True
+             },
+          },
         }
 
     async def process(self, original: VideoFrame, ndarray: numpy.ndarray) -> numpy.ndarray:
-
         # Execute algorithm that requires the data from the other filter using
         foo(frame_buffer=self._frame_buffer)
 
@@ -324,5 +305,5 @@ Further examples can be found in the filters module. These include:
 -   `DelayFilter`: Artificially delays audio or video frames by a set amount. The delay can be set in the filter config.
 -   `FilterAPITestFilter`: Filter intended to test the FilterAPI. Currently sends messages to the client every 300 frames (about 10 seconds, assuming 30fps)
 -   `Mute Filters`: Muting users is done using classes extending Filter. They are not used inside the filter pipeline (for performance reasons), but could be.
-- `AudioSpeakingTimeFilter`: counts the seconds a participant has spoken. In connection with `DisplaySpeakingTimeFilter` the seconds can be displayed on the canvas.
+- `SpeakingTimeFilter`: counts the seconds a participant has spoken. Can be accessed via API
 - `SimpleGlassesDetectionFilter`: detects if a participant wears glasses through computer vision. This runs only in the first 30 seconds, since it adds a huge coputational overhead
