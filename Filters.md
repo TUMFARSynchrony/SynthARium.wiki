@@ -81,8 +81,6 @@ Please make sure to add all required functions to a Filter Class as described in
 
 The filters configurations are automatically fetched and stored in a JSON object. The frotend can request the JSON via an API call [GET_FILTERS_CONFIG](./Backend-API#get_filters_config). The steps are as following:
 
-It will return When the Backend is started, all filters are assembled to one JSON file and saved in the frontend folder. This is done by the following steps:
-
 1. Start Backend
 2. Create new experiment
 3. Filter Data is fetched via API
