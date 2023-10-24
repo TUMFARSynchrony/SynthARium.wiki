@@ -12,6 +12,7 @@ This page outlines what filters are and how you can implement a custom filter.
         -   [Custom Config](#custom-config)
         -   [Additions to the Filter API](#additions-to-the-filter-api)
     -   [Simple Filter](#simple-filter)
+    -   [Group Filter](#group-filter)
     -   [Accessing other Filters](#accessing-other-filters)
     -   [Further Examples](#further-examples)
 
@@ -293,6 +294,7 @@ class AnotherExampleFilter(Filter):
 
         return ndarray
 ```
+## Group Filter
 
 ## Further Examples
 
