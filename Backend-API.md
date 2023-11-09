@@ -54,7 +54,7 @@ Send a echo request / ping message. Server will respond with a pong message incl
 
 | Type    | Data                           |
 | ------- | ------------------------------ |
-| `´PONG` | [Pong](./Data-Types#pong) JSON |
+| `PONG` | [Pong](./Data-Types#pong) JSON |
 
 <br>
 
