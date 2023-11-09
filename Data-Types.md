@@ -79,6 +79,7 @@ For API details, see [Backend API](./Backend-API).
 | --------------------- | ----------------------------------------------- | -------------------------------------- |
 | `SUCCESS`             | [Success](#success)                             | Client                                 |
 | `ERROR`               | [Error](#error)                                 | Client                                 |
+| `PING`                | `{ ...optional arbitrary data }`                | Either                                 |
 | `SESSION_DESCRIPTION` | [RTCSessionDescription](#rtcsessiondescription) | Client (Used internally by Connection) |
 | `CONNECTION_PROPOSAL` | [CONNECTION_PROPOSAL](#connectionproposal)      | Client (Used internally by Connection) |
 | `CONNECTION_OFFER`    | [CONNECTION_OFFER](#connectionoffer)            | Server (Used internally by Connection) |
