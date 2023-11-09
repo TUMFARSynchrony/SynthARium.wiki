@@ -157,14 +157,14 @@ For API details, see [Backend API](./Backend-API).
 
 ```
 {
-	server_time: number
+	handled_time: number
 	ping_data: any
 }
 ```
 
 ## Variables
 
--   `server_time`: time the server handled the `PING` message that triggered the `PONG` message.
+-   `handled_time`: time the `PING` message was handled which triggered the sending of this `PONG` message.
 -   `ping_data`: data from a `PING` message.
 
 <br>
