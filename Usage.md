@@ -1,5 +1,7 @@
 (This wiki page is under construction and to be updated by Jan 2024)
 
+This page gives you a detailed overview of the various workflows and use cases of which we have 3: Experimenter, Participant, and Developer workflows. Here we outline what you can do with the experimental hub as an experimenter, how your participants will experience the platform, and if you want to make modifications to the code, some guidance on how you can do so. 
+
 -   [Experimenter Workflow](#experimenter-workflow)
     -   [Seting up and Hosting](#setting-up-and-hosting)
     -   [Creating an Experiment](#creating-an-experiment)
