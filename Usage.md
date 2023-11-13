@@ -13,24 +13,24 @@ This page gives you a detailed overview of the various workflows and use cases o
 -   [Participant Workflow](#participant-workflow)
     -   [External Tools](#external-tools)
 
-## Experimenter Workflow
+# Experimenter Workflow
 Want to conduct an online study using our experimental-hub, here are some steps you could follow when you already have the hub running and configured to your networking needs:
 1. Create a new experiment. An experiment is the equivalent of one trail or user study. For each set of participants, it is suggested to duplicate and create Fill out the required fields duration, record, and participants' info. Rearranging the participants' video location on the screen is also done in this step.
 2. Join the experiment page. Wait for all participants to join and start the experiment.
 3. End the experiment.  If recorded, the video and audio data can be accessed in the folder `backend/sessions/{session_id}`. Each file is saved as `participantID_date_timestamp.mp3/mp4`, the participantID can be looked up in the `backend/sessions` folder and the respective `{session_id}.json`. The filename format for the date is `yyyymmdd` and the timestamp is `hhmmss`.
 
-### Seting up and Hosting
+## Seting up and Hosting
 
-### Creating an Experiment
+## Creating an Experiment
 
-### Running an Experiment
+## Running an Experiment
 
-### Post-processing 
+## Post-processing 
 
-## Developer Workflow 
+# Developer Workflow 
 A part of the vision of the experimental-hub is to behave as an experimental sandbox to new WebAR filters and a testbed for evaluating various filter pipelines. If you want to use the hub in this way, you can develop your own filter to be use in an experiment or add your own frontend feature. Here are some potential steps to follow divided into frontend and filter changes:
 
-### Extending Filters
+## Extending Filters
 Filters are explained in more detail here: First, here is some basic background regarding filters: In the experimental-hub, each participant has an audio and/or a video stream. You can have filters for each of these different channels. In our terminology throughout our project, a filter can either be an analysis or manipulation filter or both. [TODO: add image]
 - An **analysis** filter is a filter that processes the data but makes no changes to the output stream. Other filters can depend on the result of an analysis filter to perform their manipulation. 
 - A **manipulation** filer is a filter that, independent of any analysis from data of the stream, performs a visual or audio change to the stream (e.g. edge detection or audio delay filters). 
@@ -42,15 +42,15 @@ Filters can be chained (either in the frontend interface or by creating a separa
 2. ()
 <!-- and even filters that might  depend on one another (e.g. a filter where if someone talks, something shows up visually)-->
 
-### Frontend changes
+## Frontend changes
 (In Progress) We are currently working on making instructions for changes to the frontend and defining best practices for it.  
 
-#### Extending Session Creation
-#### Extending Realtime Filter Feeback
-#### Extending Post Processing
+### Extending Session Creation
+### Extending Realtime Filter Feeback
+### Extending Post Processing
 
 
-## Participant Workflow
+# Participant Workflow
 Have you been invited to take part in an experiment and would like to know more about the experimental hub or are trying to trouble shoot with the researcher you are coordinating with? Here are some steps to help guide you:
 1. Visit the link provided by the experimenter. If you have joined the link early and the experimenter is having trouble seeing that you have joined the call, it might be because the call hadn't started yet. Simply refresh the webpage and join again and you will be prompted for your consent once again.
 2. Once accepting consent, you will be in the Lobby. The experiment will not have officially started yet, you will be prompted when it does and your screen might change to see other participants or whatever the experiment you are taking part in requires. Take some time to familiarize yourself with the experimenters instructions and make sure your set up is appropriate and make any necessary changes the experimenter contacts you about. If you disconnect for some reason, you can rejoin the call by revisiting the same link provided to you again. 
