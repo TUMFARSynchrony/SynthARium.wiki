@@ -1,8 +1,29 @@
+(This wiki page is under construction and to be updated by Jan 2024)
+
+-   [Experimenter Workflow](#experimenter-workflow)
+    -   [Seting up and Hosting](#setting-up-and-hosting)
+    -   [Creating an Experiment](#creating-an-experiment)
+    -   [Running an Experiment](#running-an-experiment)
+    -   [Post Processing](#post-processing)
+-   [Developer Workflow](#developer-workflow)
+    -   [Extending Filters](#extending-filters)
+    -   [Frontend Changes](#frontend-changes)
+-   [Participant Workflow](#participant-workflow)
+    -   [External Tools](#external-tools)
+
 ## Experimenter Workflow
 Want to conduct an online study using our experimental-hub, here are some steps you could follow when you already have the hub running and configured to your networking needs:
 1. Create a new experiment. An experiment is the equivalent of one trail or user study. For each set of participants, it is suggested to duplicate and create Fill out the required fields duration, record, and participants' info. Rearranging the participants' video location on the screen is also done in this step.
 2. Join the experiment page. Wait for all participants to join and start the experiment.
 3. End the experiment.  If recorded, the video and audio data can be accessed in the folder `backend/sessions/{session_id}`. Each file is saved as `participantID_date_timestamp.mp3/mp4`, the participantID can be looked up in the `backend/sessions` folder and the respective `{session_id}.json`. The filename format for the date is `yyyymmdd` and the timestamp is `hhmmss`.
+
+### Seting up and Hosting
+
+### Creating an Experiment
+
+### Running an Experiment
+
+### Post-processing 
 
 ## Developer Workflow 
 A part of the vision of the experimental-hub is to behave as an experimental sandbox to new WebAR filters and a testbed for evaluating various filter pipelines. If you want to use the hub in this way, you can develop your own filter to be use in an experiment or add your own frontend feature. Here are some potential steps to follow divided into frontend and filter changes:
@@ -21,6 +42,11 @@ Filters can be chained (either in the frontend interface or by creating a separa
 
 ### Frontend changes
 (In Progress) We are currently working on making instructions for changes to the frontend and defining best practices for it.  
+
+#### Extending Session Creation
+#### Extending Realtime Filter Feeback
+#### Extending Post Processing
+
 
 ## Participant Workflow
 Have you been invited to take part in an experiment and would like to know more about the experimental hub or are trying to trouble shoot with the researcher you are coordinating with? Here are some steps to help guide you:
