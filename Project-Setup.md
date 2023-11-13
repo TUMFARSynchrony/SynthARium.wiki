@@ -12,7 +12,7 @@ The instructions for setting up the experimental-hub are divided into 4 parts an
 2) [Hosting](#hosting) 
 3) [Running an Experiment](#running-an-experiemnt)	
 
-We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here]((https://dl.acm.org/doi/abs/10.1145/3594739.3610686)). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
+We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
 ## Setting up Tools
 If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running).	
