@@ -35,6 +35,8 @@ FORMAT:
 -   [ConnectionOffer](#connectionoffer)
 -   [ConnectionAnswer](#connectionanswer)
 -   [RTCSessionDescription](#rtcsessiondescription)
+-   [AddIceCandidate](#addicecandidate)
+-   [RTCIceCandidate](#rtcicecandidate)
 -   [GetFiltersDataRequest](#getfiltersdatarequest)
 -   [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipantrequest)
 -   [FiltersData](#filtersdata)
@@ -84,6 +86,7 @@ For API details, see [Backend API](./Backend-API).
 | `CONNECTION_PROPOSAL` | [CONNECTION_PROPOSAL](#connectionproposal)      | Client (Used internally by Connection) |
 | `CONNECTION_OFFER`    | [CONNECTION_OFFER](#connectionoffer)            | Server (Used internally by Connection) |
 | `CONNECTION_ANSWER`   | [CONNECTION_ANSWER](#connectionanswer)          | Client (Used internally by Connection) |
+| `ADD_ICE_CANDIDATE`   | [ADD_ICE_CANDIDATE](#addicecandidate)           | Server (Used internally by Connection) |
 | `SAVE_SESSION`        | [Session](#session)                             | Server                                 |
 | `SAVED_SESSION`       | [Session](#session)                             | Client                                 |
 | `SESSION_CHANGE`      | [Session](#session)                             | Client                                 |
@@ -198,6 +201,7 @@ For API details, see [Backend API](./Backend-API).
 | `KICK_PARTICIPANT` | Send after successful [KICK_PARTICIPANT](./Backend-API.md#kickparticipant) request |
 | `BAN_PARTICIPANT`  | Send after successful [BAN_PARTICIPANT](./Backend-API.md#banparticipant) request   |
 | `MUTE`             | Send after successful [MUTE](./Backend-API.md#mute) request                        |
+| `ADD_ICE_CANDIDATE`| Send after successful [ADD_ICE_CANDIDATE](#addicecandidate) request                |
 
 <br>
 
@@ -728,3 +732,36 @@ The filter config then looks like:
 -   `type`: Type of the session description
 
 <br>
+
+# AddIceCandidate
+```
+{
+	id: string,
+	candidate: RTCIceCandidate
+}
+```
+
+## Variables
+
+-   `id`: ID of the sub-connection which is associated with the candidate
+-   `candidate`: candidate sent by client, see [RTCIceCandidate](#rtcicecandidate)
+
+<br>
+
+# RTCIceCandidate
+```
+{
+	candidate: string,
+	sdpMid: string,
+ 	sdpLineIndex: integer,
+	usernameFragment: string
+}
+```
+
+## Variables
+-   `candidate`: A string describing the properties of the candidate
+-   `sdpMid`: A string containing the identification tag of the media stream with which the candidate is associated,
+-   `sdpLineIndex`: A number property containing the zero-based index of the m-line with which the candidate is associated, within the SDP of the media description,
+-   `usernameFragment`: A string containing the username fragment
+
+See [MDN docs](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addIceCandidate#parameters) for more details.
