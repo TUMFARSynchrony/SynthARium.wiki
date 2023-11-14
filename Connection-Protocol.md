@@ -20,6 +20,10 @@ In case you are unfamiliar with WebRTC, a good entry point to get a basic unders
 -   [WebRTC.org](https://webrtc.org/getting-started/overview): _Getting started with WebRTC_ - a good overview over a typical WebRTC application flow
 -   [WebRTC on mdn](https://developer.mozilla.org/en-US/docs/Glossary/WebRTC): WebRTC documentation on mdn
 
+We're using (half-)trickle ICE to speed up the connection process. You can read up on it here:
+
+-   [Trickle ICE](https://bloggeek.me/webrtcglossary/trickle-ice/)
+
 <br>
 
 # Approach
@@ -51,6 +55,7 @@ The initial connection provides the following features:
     - Add a data channel
     - Add local (audio and video) tracks
     - Add required [event handlers](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection#events) to RTCPeerConnection here
+    - Generate uuid for connection
 
 2. **[Client]** Create offer and send request to Server
 
@@ -60,6 +65,7 @@ The initial connection provides the following features:
         - `sdp`: Session Description Protocol [(SDP)](https://developer.mozilla.org/en-US/docs/Glossary/SDP) of offer created in previous step
         - `type`: type of the offer created in previous step
         - `user_type`: "participant" or "experimenter"
+        - `connection_id`: uuid generated in step 1
         - If `user_type` is `participant`
             - `participant_id`
             - `session_id`
@@ -70,7 +76,18 @@ The initial connection provides the following features:
         - Method: `POST`
         - Mode: If Environment is DEVELOPMENT, `CORS`.
 
-3. **[Server]** Handle offer and respond with answer
+3. **[Client]** Send ICE candidates
+
+   - Everytime a new ice candidate is gathered:
+       - Pack candidate and id into request object:
+           - `id`: uuid created in step 1
+           - `candidate`
+       - Send request object to `<server address>/addIceCandidate`
+           - Body: stringified request object
+           - Method: `POST`
+           - Mode: If Environment is DEVELOPMENT, `CORS`.
+
+4. **[Server]** Handle offer and respond with answer
 
     - Ensure that contents of offer comply with the above definitions
     - Additional checks, e.g. if `session_id` exists or if `participant_id` is part of `session_id`.
@@ -86,19 +103,28 @@ The initial connection provides the following features:
             - `type`: type of the answer
             - Optional: `participant_summary`: [Participant Summary](./Data-Types#participantsummary) object
 
-4. **[Client]** Handle response
+5. **[Server]** Handle ice candidates
+
+    - Ensure that ice candidates comply with the above definitions
+    - Associate candidate with corresponding connection using uuid
+    - Add ice candidate to RTCPeerConnection
+    - Send response to client: 
+        - _On Error_: [Message](./Data-Types#message) containing [Error](./Data-Types#error)
+        - _On Success_: [Message](./Data-Types#message) containing [Success](./Data-Types#success)
+
+6. **[Client]** Handle response
 
     - _On Error_: abort connection establishment -> connection failed
     - _On Success_: Set remote description to answer in response
         - The connection is now established
 
-5. **[Server]** Handle incoming datachannel & tracks
+7. **[Server]** Handle incoming datachannel & tracks
 
-    - This step refers to event handlers that should be set in step 3, after the RTCPeerConnection is initialized in the Server
+    - This step refers to event handlers that should be set in step 4, after the RTCPeerConnection is initialized in the Server
     - Handle incoming datachannel
     - Handle incoming tracks and send them back to the client
 
-6. **[Client]** Handle incoming tracks
+8. **[Client]** Handle incoming tracks
 
     - This step refers to event handlers that should be set in step 1, after the RTCPeerConnection is initialized in the Client
     - Tracks send to the backend should be send back now. Handlers for the `track` event set in step 1 will be called now
@@ -138,7 +164,13 @@ Sub connections should not include a datachannel, the initial connection is used
     - Create [ConnectionOffer](./Data-Types#connectionoffer) [Message](./Data-Types#message) and send it to the server
         - Endpoint / message type: `CONNECTION_OFFER`
 
-3. **[Server]** Respond with `CONNECTION_ANSWER`
+3. **[Client]** Send ICE Candidates
+    
+    - Everytime a new ice candidate is gathered:
+       - Create [AddIceCandidate](./Data-Types#addicecandidate) [Message](./Data-Types#message) and send it to the server
+           - Endpoint / message type: `ADD_ICE_CANDIDATE`
+
+4. **[Server]** Respond with `CONNECTION_ANSWER`
 
     - Handle offer in RTCPeerConnection created in step 1.
     - Create answer
@@ -146,7 +178,16 @@ Sub connections should not include a datachannel, the initial connection is used
     - Create [ConnectionAnswer](./Data-Types#connectionanswer) [Message](./Data-Types#message) and send it to the client
         - Endpoint / message type: `CONNECTION_ANSWER`
 
-4. **[Client]** Handle answer
+5. **[Server]** Handle ICE candidates
+
+    - Ensure that ice candidates comply with the above definitions
+    - Associate candidate with corresponding sub connection using subconnection id
+    - Add ice candidate to RTCPeerConnection
+    - Send response to client: 
+        - _On Error_: [Message](./Data-Types#message) containing [Error](./Data-Types#error)
+        - _On Success_: [Message](./Data-Types#message) containing [Success](./Data-Types#success)
+
+6. **[Client]** Handle answer
 
     - Set remote description to answer
 
