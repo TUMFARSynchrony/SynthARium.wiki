@@ -1,13 +1,14 @@
 # Contents
 
--   [Introduction](#introduction)
--   [Approach](#approach)
--   [Establishing an Initial Connection](#establishing-an-initial-connection)
-    -   [Description](#description)
-    -   [Protocol](#protocol)
--   [Adding a Sub Connection](#adding-a-sub-connection)
-    -   [Description](#description-1)
-    -   [Protocol](#protocol-1)
+- [Contents](#contents)
+- [Introduction](#introduction)
+- [Approach](#approach)
+- [Establishing an Initial Connection](#establishing-an-initial-connection)
+  - [Description](#description)
+  - [Protocol](#protocol)
+- [Adding a Sub Connection](#adding-a-sub-connection)
+  - [Description](#description-1)
+  - [Protocol](#protocol-1)
 
 <br>
 
@@ -112,11 +113,10 @@ The initial connection provides the following features:
         - _On Error_: [Message](./Data-Types#message) containing [Error](./Data-Types#error)
         - _On Success_: [Message](./Data-Types#message) containing [Success](./Data-Types#success)
 
-6. **[Client]** Handle response
+6. **[Client]** Handle answer
 
     - _On Error_: abort connection establishment -> connection failed
     - _On Success_: Set remote description to answer in response
-        - The connection is now established
 
 7. **[Server]** Handle incoming datachannel & tracks
 
@@ -129,9 +129,11 @@ The initial connection provides the following features:
     - This step refers to event handlers that should be set in step 1, after the RTCPeerConnection is initialized in the Client
     - Tracks send to the backend should be send back now. Handlers for the `track` event set in step 1 will be called now
 
-[Initial Connection Sequence Diagram](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/MainConnection.svg)
+**Note:** Steps 2,4 and 3,5 happen at the same time and the order is not fixed.
 
-![Initial Connection Sequence Diagram](./images/MainConnection.svg)
+[Initial Connection Sequence Diagram Example](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/MainConnection.svg)
+
+![Initial Connection Sequence Diagram Example](./images/MainConnection.svg)
 
 <br>
 
@@ -191,8 +193,10 @@ Sub connections should not include a datachannel, the initial connection is used
 
     - Set remote description to answer
 
-Step 1 / the `CONNECTION_PROPOSAL` ensures that the client always initiates the connection. This can help with ICE.
+**Notes**
+- Step 1 / the `CONNECTION_PROPOSAL` ensures that the client always initiates the connection. This can help with ICE.
+- Steps 2,4 and 3,5 happen at the same time and the order is not fixed.
 
-[SubConnection Sequence Diagram](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/SubConnection.svg)
+[SubConnection Sequence Diagram Example](https://raw.githubusercontent.com/wiki/TUMFARSynchorny/experimental-hub/images/SubConnection.svg)
 
-![SubConnection Sequence Diagram](./images/SubConnection.svg)
+![SubConnection Sequence Diagram Example](./images/SubConnection.svg)
