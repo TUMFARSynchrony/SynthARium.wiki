@@ -1,5 +1,3 @@
-This page outlines what filters are and how you can implement a custom filter.
-
 # Contents
 
 This page gives an overview of the concept of what we refer to as Filters in our platform, some technical overview of their implementation, and how to implement your own. 
