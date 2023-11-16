@@ -16,7 +16,7 @@ A template filter is included in the filter folder. This is a basic filter which
 
 This section outlines 7 steps for how to implement a custom filter depending on your intended filter functionality. Some steps are added to ensure a good project structure.
 
-0. In `backend/filters`, copy and paste the template folder to create a new filter module (folder with `__init__.py`). Choose a descriptive and unique name for your filter, not yet being used by other filters. Rename the folder to this name, the name convention should be lowercase and underscore separated if multiple words. 
+1. In `backend/filters`, copy and paste the template folder to create a new filter module (folder with `__init__.py`). Choose a descriptive and unique name for your filter, not yet being used by other filters. Rename the folder to this name, the name convention should be lowercase and underscore separated if multiple words. 
 Note: If not using the template to create a new folder, make sure to extend `Filter` to implement a custom Filter (i.e. from filters import Filter).
 
 ## Naming your Filter
@@ -34,7 +34,7 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 &emsp; `channel`: change the `channel` attribute to either “video”, “audio”, or “both” depending on which channel (or trackhandler) your filter will be processing to analyze/manipulate the stream of. <br>
 &emsp; `default_config`: If your filter needs to have some parameters/options/or inputs when applying it to a participant, you have the option of creating input fields through this config. Currently we offer a drop down selection of strings and a number/integer text input. After linking and defining the default configs here, the font end elements will automatically be created. This function is also responsible for sending the whole filter structure (i.e. name, type, groupFilter, channel, config) to be displayed and included in the front end. <br>  
 
-6. Import the filter class implemented in step 1 in `backend/filters/__init__.py` e.g. place `from .new_file_name import NewFilterClass`  after where all other subclasses of filter are imported in this __init__.py file.
+6. Import the filter class implemented in step 2 in `backend/filters/__init__.py` e.g. place `from .new_file_name import NewFilterClass`  after where all other subclasses of filter are imported in this __init__.py file.
 7. Celebrate! You have just added a filter you can use in experiments to the experimental-hub! Don’t see your filter in the frontend? Please see the troubleshooting FAQ below. Would you like to make a contribution of your filter to the main branch, please see our guidelines.
 
  To add the filter to the frontend, please start/restart the backend
