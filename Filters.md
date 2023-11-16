@@ -6,7 +6,7 @@ This page outlines what filters are and how you can implement a custom filter.
     -   [Capabilities](#capabilities)
     -   [Pipeline](#pipeline)
 -   [Filter Class](#filter-class)
--   [Implementing a Filter](#implementing-a-filter)
+-   [Implementing a Filter](./implementing-a-filter)
     -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
         -   [Adding the Filter](#adding-the-filter)
         -   [Custom Config](#custom-config)
