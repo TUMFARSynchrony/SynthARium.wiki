@@ -1,6 +1,8 @@
 # Implementing a Filter
 -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
-    -   [Adding the Filter](#adding-the-filter)
+    -   [Namine your Filter](#naming-your-filter)
+    -   [Filter Configuration](#filter-configuration)
+    -   [Troubleshooting FAQ](#troubleshooting-faq)
     -   [Custom Config](#custom-config)
     -   [Additions to the Filter API](#additions-to-the-filter-api)
 -   [Simple Filter](#simple-filter)
@@ -19,7 +21,7 @@ This section outlines 7 steps for how to implement a custom filter depending on 
 1. In `backend/filters`, copy and paste the template folder to create a new filter module (folder with `__init__.py`). Choose a descriptive and unique name for your filter, not yet being used by other filters. Rename the folder to this name, the name convention should be lowercase and underscore separated if multiple words. 
 Note: If not using the template to create a new folder, make sure to extend `Filter` to implement a custom Filter (i.e. from filters import Filter).
 
-## Naming your Filter
+### Naming your Filter
 
 2. Rename the .py file to what you intend your filter to do. The naming convention is that it describes ‘*process*_*channel*_filter.py’ where: <br>
 &emsp; `process`: is the task the filter is supposed to perform. <br>
@@ -27,7 +29,7 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 3. Change the filter class name to your filter name in camel case (i.e. TemplateFilter - no spaces and the first letter of each word is capitalized). Filters should be in the filters directory. 
 4. Import the filter class implemented in step 0 in `backend/filters/*new_module*/__init__.py`, e.g. `from .new_file_name import NewFilterClass`
 
-## Filter Configuration
+### Filter Configuration
 5. Before implementing your filter in ‘process’,   some required changes are needed in the `name`, `type`, `channel`, and `default_config` static functions. <br>
 &emsp; `name`: change this function to return a unique name of your filter as it will appear in the frontend. The name needs to be unique as it is used to identify the filter in the backend. The naming convention is to have it be all caps without spaces. <br>
 &emsp; `type` : change this to either SESSION or TEST or NONE. A SESSION filter enables the filter both during the lobby room and the main experiment page once the experiment is started. (most likely you are implementing a SESSION filter). A TEST filter is a filter that only runs during the lobby page (i.e. if you want to implement a pre-experiment filter that detects if the participant is wearing glasses or not - this feature can be extended from the glasses_detection_filter as shown in the demo in the development branch).
@@ -39,7 +41,7 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 
  To add the filter to the frontend, please start/restart the backend
 
-## Troubleshooting FAQ
+### Troubleshooting FAQ
 
 Q: My filter didn’t show up in the drop down when I went to add it to a participant!
 
