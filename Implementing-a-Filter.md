@@ -1,4 +1,12 @@
 # Implementing a Filter
+    -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
+        -   [Adding the Filter](#adding-the-filter)
+        -   [Custom Config](#custom-config)
+        -   [Additions to the Filter API](#additions-to-the-filter-api)
+    -   [Simple Filter](#simple-filter)
+    -   [Group Filter](#group-filter)
+    -   [Accessing other Filters](#accessing-other-filters)
+    -   [Further Examples](#further-examples)
 
 Please make sure to **always** test changes & additions. Both with multiprocessing enabled and disabled, as filters are potentially executed on a subprocess.
 
