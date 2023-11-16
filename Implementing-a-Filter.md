@@ -35,7 +35,7 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 &emsp; `default_config`: If your filter needs to have some parameters/options/or inputs when applying it to a participant, you have the option of creating input fields through this config. Currently we offer a drop down selection of strings and a number/integer text input. After linking and defining the default configs here, the font end elements will automatically be created. This function is also responsible for sending the whole filter structure (i.e. name, type, groupFilter, channel, config) to be displayed and included in the front end. <br>  
 
 6. Import the filter class implemented in step 2 in `backend/filters/__init__.py` e.g. place `from .new_file_name import NewFilterClass`  after where all other subclasses of filter are imported in this __init__.py file.
-7. Celebrate! You have just added a filter you can use in experiments to the experimental-hub! Don’t see your filter in the frontend? Please see the troubleshooting FAQ below. Would you like to make a contribution of your filter to the main branch, please see our guidelines.
+7. Celebrate! You have just added a filter you can use in experiments to the experimental-hub! You can now implement your filters logic in the process which modifies or analyzes the ndarray. Don’t see your filter in the frontend? Please see the troubleshooting FAQ below. Would you like to make a contribution of your filter to the main branch, please see our [guidelines](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/CONTRIBUTING.md).
 
  To add the filter to the frontend, please start/restart the backend
 
