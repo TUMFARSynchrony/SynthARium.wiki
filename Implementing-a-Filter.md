@@ -21,17 +21,16 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 
 ## Naming your Filter
 
-2. Rename the .py file to what you intend your filter to do. The naming convention is that it describes ‘*process*_*channel*_filter.py’ where:
-`process`: is the task the filter is supposed to perform
-*channel*:  is if it performs the task on audio, video, or both channels. 
-If a filter does more than one task, chain the various processes it performs. For example: “display_speaking_time_audio_filter.py”. In this case, even if the objective of the filter is to display the speaking time, the main way speaking time is derived is from the audio and not the video so *audio* is specified.
+2. Rename the .py file to what you intend your filter to do. The naming convention is that it describes ‘*process*_*channel*_filter.py’ where: <br>
+&emsp; `process`: is the task the filter is supposed to perform. <br>
+&emsp; `channel`:  is if it performs the task on audio, video, or both channels. If a filter does more than one task, chain the various processes it performs. For example: “display_speaking_time_audio_filter.py”. In this case, even if the objective of the filter is to display the speaking time, the main way speaking time is derived is from the audio and not the video so *audio* is specified. <br>
 3. Change the filter class name to your filter name in camel case (i.e. TemplateFilter - no spaces and the first letter of each word is capitalized). Filters should be in the filters directory. 
 4. Import the filter class implemented in step 0 in `backend/filters/*new_module*/__init__.py`, e.g. `from .new_file_name import NewFilterClass`
 
 ## Filter Configuration
 5. Before implementing your filter in ‘process’,   some required changes are needed in the `name`, `type`, `channel`, and `default_config` static functions. 
-	`name`: change this function to return a unique name of your filter as it will appear in the frontend. The name needs to be unique as it is used to identify the filter in the backend. The naming convention is to have it be all caps without spaces. 
-	`type` : change this to either SESSION or TEST or NONE. A SESSION filter enables the filter both during the lobby room and the main experiment page once the experiment is started. (most likely you are implementing a SESSION filter). A TEST filter is a filter that only runs during the lobby page (i.e. if you want to implement a pre-experiment filter that detects if the participant is wearing glasses or not - this feature can be extended from the glasses_detection_filter as shown in the demo in the development branch).
+&emsp; `name`: change this function to return a unique name of your filter as it will appear in the frontend. The name needs to be unique as it is used to identify the filter in the backend. The naming convention is to have it be all caps without spaces. <br>
+&emsp; `type` : change this to either SESSION or TEST or NONE. A SESSION filter enables the filter both during the lobby room and the main experiment page once the experiment is started. (most likely you are implementing a SESSION filter). A TEST filter is a filter that only runs during the lobby page (i.e. if you want to implement a pre-experiment filter that detects if the participant is wearing glasses or not - this feature can be extended from the glasses_detection_filter as shown in the demo in the development branch).
 	`channel`: change the `channel` attribute to either “video”, “audio”, or “both” depending on which channel (or trackhandler) your filter will be processing to analyze/manipulate the stream of. 
 `default_config`: If your filter needs to have some parameters/options/or inputs when applying it to a participant, you have the option of creating input fields through this config. Currently we offer a drop down selection of strings and a number/integer text input. After linking and defining the default configs here, the font end elements will automatically be created. This function is also responsible for sending the whole filter structure (i.e. name, type, groupFilter, channel, config) to be displayed and included in the front end.  
 
