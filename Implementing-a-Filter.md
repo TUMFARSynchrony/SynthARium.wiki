@@ -1,4 +1,3 @@
-# Implementing a Filter
 -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
     -   [Namine your Filter](#naming-your-filter)
     -   [Filter Configuration](#filter-configuration)
