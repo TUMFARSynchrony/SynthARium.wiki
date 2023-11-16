@@ -2,19 +2,13 @@ This page outlines what filters are and how you can implement a custom filter.
 
 # Contents
 
+This page gives an overview of the concept of what we refer to as Filters in our platform, some technical overview of their implementation, and how to implement your own. 
+
 -   [Filter Definition & Capabilities](#filter-definition--capabilities)
     -   [Capabilities](#capabilities)
     -   [Pipeline](#pipeline)
 -   [Filter Class](#filter-class)
 -   [Implementing a Filter](./implementing-a-filter)
-    -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
-        -   [Adding the Filter](#adding-the-filter)
-        -   [Custom Config](#custom-config)
-        -   [Additions to the Filter API](#additions-to-the-filter-api)
-    -   [Simple Filter](#simple-filter)
-    -   [Group Filter](#group-filter)
-    -   [Accessing other Filters](#accessing-other-filters)
-    -   [Further Examples](#further-examples)
 
 <br>
 
