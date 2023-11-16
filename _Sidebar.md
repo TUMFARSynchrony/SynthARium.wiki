@@ -1,7 +1,6 @@
 -   [Home](./)
 -   [Project Setup](./Project-Setup)
 -   [Usage](./Usage)
--   [Privacy](./Privacy)
 -   [Technical Documentation](./Technical-Documentation)
     -   [Backend Architecture](./Backend-Architecture)
     -   [Data Types](./Data-Types)
@@ -11,4 +10,5 @@
 -   [Testing Tools](./Testing-Tools)
 -   [Contributing](./Contributing)
 -   [Acknowledgements](./Acknowledgements)
+-   [Privacy](./Privacy)
 -   [License](./License)
