@@ -14,17 +14,15 @@ A template filter is included in the filter folder. This is a basic filter which
 
 ## Steps to Implement a Filter
 
-This section outlines how to implement a custom filter. Simple filters (as defined in [Simple Filter](#simple-filter)) may only need to follow the instructions in the [Adding the Filter](#adding-the-filter) section. Some steps are added to ensure a good project structure.
+This section outlines 7 steps for how to implement a custom filter depending on your intended filter functionality. Some steps are added to ensure a good project structure.
 
-### Adding the Filter
-
-0. Copy and paste the template folder to create a new filter module (folder with `__init__.py`) in `backend/filters`. Choose a descriptive and unique name for your filter not yet being used by other filters. Rename the folder, the name convention should be lowercase and underscore separated if multiple words. 
-Note: If not using the template to create a new folder, make sure to extend `Filter` to implement a custom Filter (i.e. from filters import Filter)
+0. In `backend/filters`, copy and paste the template folder to create a new filter module (folder with `__init__.py`). Choose a descriptive and unique name for your filter, not yet being used by other filters. Rename the folder to this name, the name convention should be lowercase and underscore separated if multiple words. 
+Note: If not using the template to create a new folder, make sure to extend `Filter` to implement a custom Filter (i.e. from filters import Filter).
 
 ## Naming your Filter
 
-2. Rename the .py file to what you intend your filter to do . The naming convention is that it describes ‘*process*_*channel*_filter.py’ where:
-*process*: is the task the filter is supposed to perform
+2. Rename the .py file to what you intend your filter to do. The naming convention is that it describes ‘*process*_*channel*_filter.py’ where:
+`process`: is the task the filter is supposed to perform
 *channel*:  is if it performs the task on audio, video, or both channels. 
 If a filter does more than one task, chain the various processes it performs. For example: “display_speaking_time_audio_filter.py”. In this case, even if the objective of the filter is to display the speaking time, the main way speaking time is derived is from the audio and not the video so *audio* is specified.
 3. Change the filter class name to your filter name in camel case (i.e. TemplateFilter - no spaces and the first letter of each word is capitalized). Filters should be in the filters directory. 
