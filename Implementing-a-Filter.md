@@ -2,13 +2,14 @@
 -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
     -   [Namine your Filter](#naming-your-filter)
     -   [Filter Configuration](#filter-configuration)
-    -   [Troubleshooting FAQ](#troubleshooting-faq)
     -   [Custom Config](#custom-config)
     -   [Additions to the Filter API](#additions-to-the-filter-api)
--   [Simple Filter](#simple-filter)
--   [Group Filter](#group-filter)
--   [Accessing other Filters](#accessing-other-filters)
--   [Further Examples](#further-examples)
+-   [Troubleshooting FAQ](#troubleshooting-faq)
+-   [Examples](#examples)
+    -   [Simple Filter](#simple-filter)
+    -   [Group Filter](#group-filter)
+    -   [Accessing other Filters](#accessing-other-filters)
+    -   [Further Examples](#further-examples)
 
 Please make sure to **always** test changes & additions. Both with multiprocessing enabled and disabled, as filters are potentially executed on a subprocess.
 
@@ -39,22 +40,6 @@ Note: If not using the template to create a new folder, make sure to extend `Fil
 6. Import the filter class implemented in step 2 in `backend/filters/__init__.py` e.g. place `from .new_file_name import NewFilterClass`  after where all other subclasses of filter are imported in this __init__.py file.
 7. Celebrate! You have just added a filter you can use in experiments to the experimental-hub! You can now implement your filters logic in the process which modifies or analyzes the ndarray. Don’t see your filter in the frontend? Please see the troubleshooting FAQ below. Would you like to make a contribution of your filter to the main branch, please see our [guidelines](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/CONTRIBUTING.md).
 
- To add the filter to the frontend, please start/restart the backend
-
-### Troubleshooting FAQ
-
-Q: My filter didn’t show up in the drop down when I went to add it to a participant!
-
-A: 
-
-Q: Adding my filter crashes/freezes the participant stream.
-
-A: Unfortunately there is some error in the newly implemented filter logic. If you would like some help debugging your filter, you can use the logging library to confirm the code is working as expected. To print to the console, you can add self._logger.info(“PRINT ME!”) to your code. 
-
-Q: My filter runs with too much latency! What can I do about it?
-
-A: Everything that runs in the asynchronous process() method gets executed for every frame/ndarray. Reducing unnecessary variable instantiations, print functions to the console, or to the image, are a few simple ways you can try and optimize your code and minimize lag. However, some filters simply demand high computational load, especially if required to send frames back and to another program through either ZMQ (like for our adapted OpenFace filter) or Spout (Like to communicate to Touch Designer or Unity on Windows). Other than the obvious of using a more powerful computer, we will link some reports about methods we used that could potentially inspire a solution for your needs (todo: link Norma’s and Aykut’s thesis). 
-
 ### Custom Config
 
 If the experimenter wants to dynamically change values of a filter from the frontend when applying a filter to a participant, optional variables can be set in the `default_config`to dynamically add a string dropdown or integer text field. If no inputs are required for your filter, skip this section.
@@ -81,6 +66,21 @@ The filter API is also required if a filter wants to access filters from other t
     - `FilterSubprocessAPI` sends the requests to the main process, where a `FilterSubprocessReceiver` must handle the requests. So also handle the command in `FilterSubprocessReceiver` at `backend/modules/filter_subprocess_receiver.py`.
     - Please take a look at the code documentation and the [Backend Architecture](./Backend-Architecture.md) before
 
+## Troubleshooting FAQ
+
+Q: My filter didn’t show up in the drop down when I went to add it to a participant!
+
+A: 
+
+Q: Adding my filter crashes/freezes the participant stream.
+
+A: Unfortunately there is some error in the newly implemented filter logic. If you would like some help debugging your filter, you can use the logging library to confirm the code is working as expected. To print to the console, you can add self._logger.info(“PRINT ME!”) to your code. 
+
+Q: My filter runs with too much latency! What can I do about it?
+
+A: Everything that runs in the asynchronous process() method gets executed for every frame/ndarray. Reducing unnecessary variable instantiations, print functions to the console, or to the image, are a few simple ways you can try and optimize your code and minimize lag. However, some filters simply demand high computational load, especially if required to send frames back and to another program through either ZMQ (like for our adapted OpenFace filter) or Spout (Like to communicate to Touch Designer or Unity on Windows). Other than the obvious of using a more powerful computer, we will link some reports about methods we used that could potentially inspire a solution for your needs (todo: link Norma’s and Aykut’s thesis). 
+
+# Examples
 ## Simple Filter
 
 A simple filter does not need to access outside data, including other filters. It simply processes the frames it receives without additional data.
