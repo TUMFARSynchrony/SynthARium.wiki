@@ -21,7 +21,7 @@ If you do not have any of the below requirements already installed, please first
 - node[2] and npm[3]
 - git
 
-[1]: current tested versions are 3.10.4, 3.10.6, 3.10.7 Earlier python versions, e.g. 3.10.1 + 3.10.2, do not work. 
+[1]: current tested versions are 3.10.4, 3.10.6, 3.10.7 Earlier python versions, e.g. 3.10.1 + 3.10.2, do not work. python version 3.12.00 will not work until some packages (i.e. av) have been updated to be used with it.
 
 [2]: currently tested versions node are: v16.17.1, v19.4.0, v19.6.0, v19.7.0  
 
