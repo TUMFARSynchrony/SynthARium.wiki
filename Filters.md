@@ -9,6 +9,7 @@ This page gives an overview of the concept of what we refer to as Filters in our
 -   [Implementing a Filter](./implementing-a-filter)
 
 [TODO:] Add group filters here.
+[TODO:] link list of existing filters here.
 
 <br>
 
