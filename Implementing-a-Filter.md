@@ -120,6 +120,8 @@ class SimpleExampleFilter(Filter):
 
 We could extend this filter by adding a variable to the filter config which specify the position, size and contents of the text. This variable can then be dynamically configured by the experimenter.
 
+## Group Filters
+
 ## Accessing other Filters
 
 Filters can access other filters using the `audio_track_handler` and `video_track_handler` variables of the `Filter` base class. The variables contain a reference to the audio and video `TrackHandler` respectively.
