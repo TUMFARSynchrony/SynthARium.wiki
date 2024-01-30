@@ -26,6 +26,24 @@ Want to conduct an online study using our experimental-hub, here are some steps 
 ## Running an Experiment
 
 ## Post-processing 
+Post-processing is designed to address potential data loss from the real-time analysis filter, with the primary objective being facial extraction from recorded participants’ videos. This functionality is accessible through the menu on the experimental hub homepage. Users then will have to go through 3 pages for the post-processing:
+1. Homepage
+
+<img width="500" alt="post_processing_homepage (1)" src="https://github.com/TUMFARSynchrony/experimental-hub/assets/19252455/5d6f0b58-3c3d-4646-aff7-3a108d7127fa">
+
+Users will be presented with options to select the experiment they wish to extract. These options will display both the session name and its ID, conditional upon the availability of videos within that session folder. If no errors occur, users will be redirected to the progress page.
+
+2. Progress
+
+<img width="500" alt="post_processing_progress (1)" src="https://github.com/TUMFARSynchrony/experimental-hub/assets/19252455/3855d0d5-d5f5-4e71-9628-0061e0a28308">
+
+The extraction process utilizes the FeatureExtraction module from OpenFace, and this page shows users that there are currently FeatureExtraction processes running, so they are not able to do any post-processing at the moment. After successful extraction, the hub will redirect to the result page.
+
+3. Result
+
+<img width="500" alt="post_processing_success (1)" src="https://github.com/TUMFARSynchrony/experimental-hub/assets/19252455/32c2a0d0-56aa-42ea-be5f-6690497bfbe8">
+
+This page is basically a post-processing homepage, accompanied by a success message displaying the result directory. This result directory corresponds to the processed folder under the respective session ID.
 
 # Developer Workflow 
 A part of the vision of the experimental-hub is to behave as an experimental sandbox to new WebAR filters and a testbed for evaluating various filter pipelines. If you want to use the hub in this way, you can develop your own filter to be use in an experiment or add your own frontend feature. Here are some potential steps to follow divided into frontend and filter changes:
