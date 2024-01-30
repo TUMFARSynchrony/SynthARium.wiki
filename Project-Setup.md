@@ -131,7 +131,7 @@ You should now be able to see the following screen with the experimental session
 
 ### (Optional) Building OpenFace for AU Filter
 
-If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filter: real-time and async. The real-time filter displays the Action Unit values and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
+If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filter: real-time and async. The real-time filter displays the Action Unit values in the video stream and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
 
 #### Real-Time
 1. Install [cppzmq](https://github.com/zeromq/cppzmq).
