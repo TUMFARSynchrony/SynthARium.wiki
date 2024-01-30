@@ -9,6 +9,7 @@ The instructions for setting up the experimental-hub are divided into 4 parts an
 1) [Installation and running](#installation-and-running) 
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
+    - [(Optional) Building OpenFace for AU Filter](#optional-building-openface-for-au-filter)
 2) [Hosting](#hosting) 
 3) [Running an Experiment](#running-an-experiemnt)	
 
@@ -127,7 +128,19 @@ You should now be able to see the following screen with the experimental session
 
 <!-- ### Run the Backend Server -->			
 <!-- #### Run the Frontend Server -->
-				
+
+### (Optional) Building OpenFace for AU Filter
+
+If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filter: real-time and async. The real-time filter displays the Action Unit values and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
+
+#### Real-Time
+1. Install [cppzmq](https://github.com/zeromq/cppzmq).
+2. Install OpenFace by cloning the project from the forked github [here](https://github.com/TUMFARSynchrony/experimental-hub-openface/tree/aykut-optimization) and this exact branch. Then follow the steps from the official documentation of [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki).
+
+#### Async
+1. Install [rabbitmq](https://rabbitmq.com/download.html).
+2. Install [rabbitmq-c](https://github.com/alanxz/rabbitmq-c)
+3. Install OpenFace by cloning the project from the forked github [here](https://github.com/TUMFARSynchrony/experimental-hub-openface/tree/aykut-norma-optimization) and this exact branch (different from the real-time). Then follow the steps from the official documentation of [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki).
 ---
 					
 ### Hosting
