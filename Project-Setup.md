@@ -133,7 +133,7 @@ Alternatively you can serve the frontend separately using the [frontend developm
 If everything worked you should be able to see the following screen with the experimental sessions loaded:
 ![Frontend Home Screen](./images/FrontendHome.png) 
 
-These were the basics to setting up the experimental hub. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting.md). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration.md).
+These were the basics to setting up the experimental hub. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration).
 
 If you just want to try everything out you can continue with [running an experiment](#running-an-experiment).
 

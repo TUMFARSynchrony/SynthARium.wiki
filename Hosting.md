@@ -8,7 +8,7 @@ The first step to successfully hosting the experimental hub is using SSL/TLS. Mo
 Place the certificate and private key in `backend/certificate` and make sure `ssl_cert` and `ssl_key` in `config.json` are set correctly.
 Then set `https` to `true` and start the server.
 
-In case the frontend dev server is used, make sure to update the backend server address there to use https. Make sure to also switch the frontend server over to HTTPS. See [frontend configuration](./Configuration.md#frontend-configuration).
+In case the frontend dev server is used, make sure to update the backend server address there to use https. Make sure to also switch the frontend server over to HTTPS. See [frontend configuration](./Configuration#frontend-configuration).
 
 ### Acquiring an SSL Certificates
 
