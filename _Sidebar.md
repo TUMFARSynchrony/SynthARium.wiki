@@ -1,5 +1,7 @@
 -   [Home](./)
 -   [Project Setup](./Project-Setup)
+    -   [Configuration](./Configuration.md)
+    -   [Hosting](./Hosting.md)
 -   [Usage](./Usage)
 -   [Technical Documentation](./Technical-Documentation)
     -   [Backend Architecture](./Backend-Architecture)

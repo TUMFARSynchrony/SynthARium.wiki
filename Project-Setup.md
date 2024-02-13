@@ -71,63 +71,71 @@ If you are using git for the first time on your device, ensure that you have set
 
 ## Installation and running
 					
-You can use the README files to setup the [backend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/backend/README.md) and [frontend](https://github.com/TUMFARSynchrony/experimental-hub/blob/main/frontend/README.md) respectively. If you need more instruction, use the guide below to setup the hub.
-					
+In this section we want to explain how to setup and run the experimental hub.
+
 <!-- TODO: Add instructions for Beginners? -->
- <!-- Cloning the Code Repository -->
 				 							
-Using the terminal, navigate to your desired directory on and clone the GitHub repo `git clone https://github.com/TUMFARSynchrony/experimental-hub.git`
+First, using the terminal, navigate to your desired directory on and clone the GitHub repo `git clone https://github.com/TUMFARSynchrony/experimental-hub.git`
 	 									 	
 ### Building and Running the Frontend
 
-In your terminal, navigate into the frontend directory : `$ cd experimental-hub/frontend`
-	
-Install dependencies using: 
+In your terminal, navigate into the frontend directory:
+
+`$ cd experimental-hub/frontend`
+
+First we need to install dependencies using:
 
 `$ npm install`
 
-And then build the frontend: 
+Now we have two choices, either running the frontend in developer mode or building it, so it can be served through the backend.
+
+#### Running in developer mode
+You can run the frontend directly which is recommended for (frontend) developing, because changes in the code are automatically propagated when reloading. You can do it by:
+
+`$ npm start`
+
+The server will now be accessible on `http://localhost:3000`.
+
+You should be able to see the following screen:
+![Frontend Home Screen](./images/FrontendHomeNoSessions.png) 
+> [!NOTE]
+> Note how no sessions are "loaded" or visible. This is because the [backend](#building-and-running-the-backend) is not yet. 
+
+
+#### Building the frontend
+You can also build the app for production to the `build` folder.
 
 `$ npm run build`
 
-Finally, to startg the frontend server go back to frontend directory in terminal:
-					
-`$ cd experimental-hub/frontend`
-
-and start the frontend server using:
-
-`$ npm start`
-					
-The synchrony-hub will now be accessible via the browser on http://localhost:3000
+Now the frontend can be served using the backend. See below.
 										
-You should be able to see the following screen:
- 
-![Frontend Home Screen](./images/FrontendHomeNoSessions.png) 
-
-note how no sessions are "loaded" or visible. This is because the backend is not yet running which we will start in the next section. 
-
 ### Building and Running the Backend
 
-To start the backend server, open up a new terminal for the backend and navigate into the directory : 
+To start the backend server, open up a new terminal for the backend and navigate into the directory:
 
 `$ cd experimental-hub/backend`
  								
-Make sure your [venv is activated]() and install the backend dependencies using:	
+Make sure your [venv is activated](#creating-a-virtual-environment) and install the backend dependencies using:	
 					
 `$ pip install -r requirements.txt`
 
-Now start the server using :
+Now start the server using:
 					
 `$ python main.py`
 					
-(Note : You may need to use py/python/python3 depending on your installation and the PATH variable)
+> [!NOTE]
+> You may need to use py/python/python3 depending on your installation and the PATH variable
 
-You should now be able to see the following screen with the experimental sessions loaded:
- 
+By default the backend server will also serve the frontend. So make sure you have [built the frontend](#building-the-frontend). Now the experimental hub should be available on: `http://localhost:8080`.
+
+Alternatively you can serve the frontend separately using the [frontend development server](#running-in-developer-mode). If you want to do this, change `serve_frontend` to `false` in `backend/config.json`. In this case the hub should be available on: `http://localhost:3000`.
+
+If everything worked you should be able to see the following screen with the experimental sessions loaded:
 ![Frontend Home Screen](./images/FrontendHome.png) 
 
-<!-- ### Run the Backend Server -->			
-<!-- #### Run the Frontend Server -->
+These were the basics to setting up the experimental hub. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting.md). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration.md).
+
+If you just want to try everything out you can continue with [running an experiment](#running-an-experiment).
 
 ### (Optional) Building OpenFace for AU Filter
 
@@ -141,27 +149,6 @@ If you intend to use the OpenFace AU filter for your experiments, then you must 
 1. Install [rabbitmq](https://rabbitmq.com/download.html).
 2. Install [rabbitmq-c](https://github.com/alanxz/rabbitmq-c)
 3. Install OpenFace by cloning the project from the forked github [here](https://github.com/TUMFARSynchrony/experimental-hub-openface/tree/aykut-norma-optimization) and this exact branch (different from the real-time). Then follow the steps from the official documentation of [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki).
----
-					
-### Hosting
-
-Cloudflare is used to connect services to the Internet securely and make them highly available. We will be using Cloudflare to host our hub on the local network for testing purposes only.
-					
-1. Install Cloudflare from its official downloads page depending on your OS - Linux, macOS or Windows. 
-2. Expose the backend server by creating a tunnel. But before running the below command, check that the
-					
-backend server is up.
- $ cloudflared tunnel --url http://localhost:8080
-					
-You should see a random url generated through which the backend server is now accessible on the Internet.
-					
-3. Copy the url generated above (backend server url) into the variable REACT_APP_BACKEND in the frontend/.env file. Verify that the frontend server is running on port 3000.
-					
-4. Expose the frontend server via another tunnel: $ cloudflared tunnel --url http://localhost:3000
-					
-You will see another randomly generated url, the synchrony hub is now accessible on your local network at this url. Test it by hitting the url from another device on the same network (using the same WiFi).
-					
-If everything worked, you will be able to see the tool home page like in Activity1.
 
 --- 
 
@@ -169,7 +156,7 @@ If everything worked, you will be able to see the tool home page like in Activit
 					
 Now we would give you the chance to play the role of a Synchrony researcher and conduct your own experiment. In each experiment, there is an experimenter and multiple participants. For the purpose of this study, you will be joining as both the experimenter and as the participants. Please use different browser tabs to join as different participants.
 					
-1. Wehavecreatedanexperimenttemplate-calledthe“CONNECTIONTESTSESSION”thatyoucanuse for this activity. It has 10 participants and is visible on the homepage of our tool.
+1. We have created an experiment template called "CONNECTION TEST SESSION" that you can use for this activity. It has 10 participants and is visible on the homepage of our tool.
 					
 2. First, join the experiment as an experimenter:			
 					
