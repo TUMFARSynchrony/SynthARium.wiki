@@ -37,7 +37,7 @@ You can use [port-forwarding](https://en.wikipedia.org/wiki/Port_forwarding) to 
 4. Find out the public IP of your network. e.g. using [this site](https://www.whatismyip.com)
 5. The experimental hub should now be available on `https://<public-ip>:<port used for forwarding>`
 
-> ![NOTE]
+> [!NOTE]
 > If you are using the development frontend server you need to forward two ports. One for the frontend and one for the backend. You also need to change the `REACT_APP_BACKEND` in `frontend/.env` to the address at which the backend is available through the internet (using your public ip).
 
 ### Cloudflared
