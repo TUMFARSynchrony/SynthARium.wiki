@@ -10,7 +10,7 @@ The instructions for setting up the experimental-hub are divided into 4 parts an
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
     - [(Optional) Building OpenFace for AU Filter](#optional-building-openface-for-au-filter)
-2) [Running an Experiment](#running-an-experiemnt)	
+2) [Running an Experiment](#running-an-experiment)	
 
 We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
