@@ -27,7 +27,10 @@ When using a self signed certificate, your browser will likely warn you about it
 To allow the frontend to connect to the server, you must manually "accept the risk" by directly opening the backend in the browser. The backend server will tell you its address after starting, it will look something like: https://127.0.0.1:8080.
 
 ## Accessibility from the Internet
-You have multiple options to make sure your experimental hub will be available from the internet. But this step will highly dependent on your network setupt (private, corperate, university, etc.). Therefore we will just roughly outline some options here.
+You have multiple options to make sure your experimental hub will be available from the internet. But this step will highly dependent on your network setup (private, corporate, university, etc.). Therefore we will just roughly outline some options here. To make sure other users can access the website, look at the options below. Additionally the WebRTC connection needs to be able to establish a connection between the participant and the backend. To make sure that also works, make sure to add ICE (STUN or TURN) servers when [configuring](../Configuration) the hub. Free STUN and TURN servers can be found [here](https://freeturn.net).
+
+> [!IMPORTANT]
+> Using a public TURN server may not be good idea when handling sensitive data.
 
 ### Port forwarding
 You can use [port-forwarding](https://en.wikipedia.org/wiki/Port_forwarding) to make sure your server is accessible from outside of your network. Be sure you understand what port-forwarding is and the potential risks involved.
