@@ -1,12 +1,18 @@
 # Hosting
-**Q: I can load the hub in the browser using localhost, but not when trying from a different computer.<br/>**
-A: This means accessing the website from the internet is not (correctly) setup. Have a look at the [hosting guide](Hosting#accessibility-from-the-internet).
+**Q: I can load the hub in the browser using localhost, but not when trying from a different computer.**<br/>
+A: This means accessing the website from the internet is not setup (correctly). Have a look at the [hosting guide](../Hosting#accessibility-from-the-internet).
 
-**Q: When opening the url of the hub, there is a scary warning. Why is that?<br/>**
-A: This happens when using [self-signed certificates](./Hosting#using-an-self-signed-certificate). You need to click "accept the risk" to see the page.
+**Q: When opening the url of the hub, there is a scary warning. Why is that?**<br/>
+A: This happens when using [self-signed certificates](../Hosting#using-an-self-signed-certificate). You need to click "accept the risk" to access the page. **Note: Make sure to only use self-signed certificates using development/testing. If you want to deploy the hub you should not use them.**
 
-**Q: The page loads, but I cannot see any session.<br/>**
-A: This means that no connection to the backend can be established. There can few issues which causes this. First this may be caused by network issues, so first try to open the page on the same computer the hub is running. If this works keep reading the answer of the next question. Second, if the backend is served separately, go to the url the backend prints to the console and also click "accept the risk".
+**Q: The page loads, but I cannot see any session. Also other people can click the invite link, but they never connect successfully.**<br/>
+A: This means that no connection to the backend can be established. A few issues can cause this. First this may be caused by network issues, so try to open the page on the same computer the hub is running. If this works keep reading the answer of the next question. Second, if the backend is served separately, go to the url the backend prints to the console and also click "accept the risk". Then try to load the page of the hub again.
 
-**Q: I can connect to the backend using localhost, but not when trying from a different computer.<br/>**
-A: This means that WebRTC cannot establish the connection. Make sure you have entered [ICE servers in the `.env` file](Configuration#frontend-configuration). If it still doesn't work make sure to also add TURN servers, as for some network configurations STUN servers will not work.
+**Q: I can connect to the backend using localhost, but not when trying from a different computer.**<br/>
+A: This means that WebRTC cannot establish the connection. Make sure you have entered [ICE servers in the `.env` file](../Configuration#frontend-configuration). If it still doesn't work make sure to also add TURN servers, as for some network configurations STUN servers will not work.
+
+**Q: I want to test the hub out with multiple computers in the same local network, but I cannot access the page.**<br/>
+A: Make sure to change the `host` in `backend/config.json` to your local ip address. If you serve the frontend separately, then also change the `REACT_APP_BACKEND` in `frontend/.env`.
+
+**Q: The hub cannot access my camera, even though all privacy settings are correct.**<br/>
+A: This can be caused by not using HTTPS. Make sure you [enable](../Configuration) it in `backend/config.json` (and `frontend/.env`)
