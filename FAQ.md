@@ -1,4 +1,7 @@
 # Hosting
+**Q: I cannot open the page of the hub. It just shows a blank screen or says the site does not exist**<br/>
+A: Make sure the url is exactly like printed in the console. Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
+
 **Q: I can load the hub in the browser using localhost, but not when trying from a different computer.**<br/>
 A: This means accessing the website from the internet is not setup (correctly). Have a look at the [hosting guide](../Hosting#accessibility-from-the-internet).
 
@@ -16,3 +19,6 @@ A: Make sure to change the `host` in `backend/config.json` to your local ip addr
 
 **Q: The hub cannot access my camera, even though all privacy settings are correct.**<br/>
 A: This can be caused by not using HTTPS. Make sure you [enable](../Configuration) it in `backend/config.json` (and `frontend/.env`)
+
+**Q: I enabled HTTPS, but now when starting the hub I get the following error: `Failed to start hub. Error: Did not find ssl_cert file`**<br/>
+A: This means that the hub cannot find the SSL certificate at the location specified in `backend/.json`. Either put a trusted certificate at the specified location or [generate a self-signed one](../Hosting#using-an-self-signed-certificate).
