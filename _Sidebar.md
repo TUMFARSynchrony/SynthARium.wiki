@@ -2,6 +2,7 @@
 -   [Project Setup](./Project-Setup)
     -   [Configuration](./Configuration)
     -   [Hosting](./Hosting)
+-   [FAQ](./FAQ)
 -   [Usage](./Usage)
 -   [Technical Documentation](./Technical-Documentation)
     -   [Backend Architecture](./Backend-Architecture)
