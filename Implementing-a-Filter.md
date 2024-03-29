@@ -1,5 +1,5 @@
 -   [Steps to Implement a Filter](#steps-to-implement-a-filter)
-    -   [Namine your Filter](#naming-your-filter)
+    -   [Naming your Filter](#naming-your-filter)
     -   [Filter Configuration](#filter-configuration)
     -   [Custom Config](#custom-config)
     -   [Additions to the Filter API](#additions-to-the-filter-api)
