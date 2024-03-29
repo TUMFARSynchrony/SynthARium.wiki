@@ -25,8 +25,10 @@ FORMAT:
 -   [ChatMessage](#chatmessage)
 -   [CanvasElement](#canvaselement)
 -   [Filter](#filter)
+-   [GroupFilter](#groupfilter)
 -   [RotationFilter](#rotationfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
+-   [SetGroupFiltersRequest](#setgroupfiltersrequest)
 -   [KickRequest](#kickrequest)
 -   [KickNotification](#kicknotification)
 -   [SessionIdRequest](#sessionidrequest)
@@ -110,6 +112,7 @@ For API details, see [Backend API](./Backend-API).
 | `BAN_NOTIFICATION`    | [KickNotification](#kicknotification)           | Client                                 |
 | `MUTE`                | [MuteRequest](#muterequest)                     | Server                                 |
 | `SET_FILTERS`         | [SetFiltersRequest](#setfiltersrequest)         | Server                                 |
+| `SET_GROUP_FILTERS`   | [SetGroupFiltersRequest](#setgroupfiltersrequest)| Server                                |
 | `GET_FILTERS_DATA`    | [GetFiltersDataRequest](#getfiltersdatarequest) | Server                                 |
 | `GET_FILTERS_DATA_SEND_TO_PARTICIPANT`| [GetFiltersDataSendToParticipantRequest](#getfiltersdatasendtoparticipantrequest)| Server                   |
 | `FILTERS_DATA`        | dict \[participant_id, [FiltersData](#filtersdata)\]| Client                             |
@@ -301,8 +304,10 @@ For API details, see [Backend API](./Backend-API).
 -   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
 -   `banned`: whether the participant is banned from the experiment
 -   `view`: the asymmetric view that the participant sees in a session. See [CanvasElement](#canvaselement)
--   `filters`: Active [Filter](#filter)s for this participant
--   `filters`: Active [Filter](#filter)s for this participant
+-   `video_filters`: Active video [Filter](#filter)s for this participant
+-   `audio_filters`: Active audio [Filter](#filter)s for this participant
+-   `video_group_filters`: Active video [GroupFilter](#groupfilter)s for this participant
+-   `audio_group_filters`: Active audio [GroupFilter](#groupfilter)s for this participant
 
 <br>
 
@@ -310,8 +315,7 @@ For API details, see [Backend API](./Backend-API).
 
 ```
 {
-	first_name: string,
-	last_name: string,
+	participant_name: string,
 	position: {
 		x: number,
 		y: number,
@@ -327,8 +331,7 @@ For API details, see [Backend API](./Backend-API).
 
 ## Variables
 
--   `first_name`: first name of the participant
--   `last_name`: last name of the participant
+-   `participant_name`: name of the participant
 -   `position`: x, y, z coordinates of the participant's video feed on the canvas
 -   `size`: width and height of the participant's video feed on the canvas
 -   `chat`: chat log between experimenter and participant. See [ChatMessage](#chatmessage)
@@ -442,7 +445,7 @@ FilterConfigArray = {
 -   `id`: filter id, can be used to access this filter from another filter
 -   `name`: filter name (unique identifier)
 -   `channel`: filter channel, describes if the filter is either a "video", "audio" or "both"
--   `groupFilter`: If true, the filter is a groupFilter
+-   `groupFilter`: If true, the filter is a [GroupFilter](#groupfilter)
 -   `config`: Filter configuration. Contains all variables of the filter that need to be configured upon experiment start. Necessary for dynamic filters
 	- each config has a unique key with either
 		- a FilterConfigNumber or
@@ -507,6 +510,22 @@ The filter config then looks like:
 -   `participant_id`: `all` or Participant ID for the requested endpoint. If `participant_id` is `all`, filters will be applied to all participants
 -   `audio_filters`: list of audio filters. See [Filter](#filter)
 -   `video_filters`: list of video filters. See [Filter](#filter)
+
+<be>
+
+# SetGroupFiltersRequest
+
+```
+{
+	audio_group_filters: [ GroupFilter ],
+	video_group_filters: [ GroupFilter ]
+}
+```
+
+## Variables
+
+-   `audio_group_filters`: list of audio group filters. See [Group Filter](#groupfilter)
+-   `video_group_filters`: list of video group filters. See [Group Filter](#groupfilter)
 
 <br>
 
