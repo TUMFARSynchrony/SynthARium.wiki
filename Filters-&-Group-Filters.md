@@ -126,6 +126,20 @@ The filter_data JSON looks like:
 
 <br>
 
+# Existing Filters
+
+The list of existing filters available at the experimental-hub.
+
+- Delay
+- Edge outline
+- Glass detection
+- Mute
+- OpenFace AU
+- Rotate
+- Speaking time
+
+<br>
+
 # Group Filter Definition & Capabilities
 
 Group Filters are the extended version of filters to analyze and/or manipulate multiple audio/video streams from different participants simultaneously. Group Filters extend the abstract base GroupFilter class and implement their implementations for `process_individual_frame`, `align_data`, and `aggregate` functions. `process_individual_frame` function is responsible for individual data extraction from individual media frames, the `align_data` function handles the data alignment based on time before executing the aggregation step with `aggregate` function. Group filters are initiated according to the [GroupFilter](./Data-Types#groupfilter) in [Participant Data](./Data-Types#participant).
@@ -223,3 +237,11 @@ The following list gives a short overview over important functions. Please take 
 - `add_data(self, participant_id: str, t: float, data: Any) -> None`: Adds data to _data after receiving from the group filters
 - `align_data(self, participant_ids: tuple[str], data: dict[str, list[tuple[float, Any]]]) -> list[list[Any]] | None`: Aligns the data by calling the static GroupFilter.align_data function
 - `run(self) -> None`: Runs the aggregator in a asyncio.task with infinite loop. Performs the individual data collection from group filters, and aggregation step by calling the static GroupFilter.aggregate function after the data is aligned
+
+<br>
+
+# Existing Group Filters
+
+The list of existing filters available at the experimental-hub.
+
+- Synchrony Score
