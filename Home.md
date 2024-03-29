@@ -34,7 +34,7 @@ Ready to dive in and try it out the experimental-hub yourself? In the below link
     -   [Data Types](./Data-Types)
     -   [Backend API](./Backend-API)
     -   [Connection Protocol](./Connection-Protocol)
-    -   [Filters](./Filters)
+    -   [Filters & Group Filters](./Filters-&-Group-Filters)
 -   [Testing Tools](./Testing-Tools)
 -   [Contributing](./Contributing)
 -   [Acknowledgements](./Acknowledgements)
