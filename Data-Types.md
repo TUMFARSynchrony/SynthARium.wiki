@@ -24,9 +24,10 @@ FORMAT:
 -   [Note](#note)
 -   [ChatMessage](#chatmessage)
 -   [CanvasElement](#canvaselement)
+-   [FilterDict](#filterdict)
 -   [Filter](#filter)
--   [GroupFilter](#groupfilter)
 -   [RotationFilter](#rotationfilter)
+-   [GroupFilter](#groupfilter)
 -   [SetFiltersRequest](#setfiltersrequest)
 -   [SetGroupFiltersRequest](#setgroupfiltersrequest)
 -   [KickRequest](#kickrequest)
@@ -409,18 +410,10 @@ Object that contains the information of one video stream on a canvas
 
 <br>
 
-# Filter
+# FilterDict
 
 ```
 {
-	id: string,
-	name: string,
-	channel: string,
-	groupFilter: boolean = False,
-	config: FilterConfig
-}
-
-FilterDict = {
 	id: string,
 	name: string,
 	channel: string,
@@ -452,13 +445,28 @@ FilterConfigArray = {
 -   `id`: filter id, can be used to access this filter from another filter
 -   `name`: filter name (unique identifier)
 -   `channel`: filter channel, describes if the filter is either a "video", "audio" or "both"
--   `groupFilter`: If true, the filter is a [GroupFilter](#groupfilter)
+-   `groupFilter`: True for a [GroupFilter](#groupfilter), False for a [Filter](#filter)
 -   `config`: Filter configuration. Contains all variables of the filter that need to be configured upon experiment start. Necessary for dynamic filters
 	- each config has a unique key with either
 		- a FilterConfigNumber or
 		- a FilterConfigArray
 
-### Filter Types
+<br>
+
+# Filter
+
+[FilterDict](#filterdict) with groupFilter = False.
+```
+{
+	id: string,
+	name: string,
+	channel: string,
+	groupFilter: boolean = False,
+	config: FilterConfig
+}
+```
+
+## Filter Types
 
 -   `MUTE_AUDIO`
 -   `MUTE_VIDEO`
@@ -468,20 +476,6 @@ FilterConfigArray = {
 -   `FILTER_API_TEST`
 -   `SPEAKING_TIME`
 -   `GLASESS_DETECTION`
-
-<br>
-
-# GroupFilter
-
-```
-{
-	id: string,
-	name: string,
-	channel: string,
-	groupFilter: boolean = True,
-	config: [FilterConfig](#filter)
-}
-```
 
 <br>
 
@@ -513,6 +507,25 @@ The filter config then looks like:
 	},
 }
 ```
+
+<br>
+
+# GroupFilter
+
+[FilterDict](#filterdict) with groupFilter = True.
+```
+{
+	id: string,
+	name: string,
+	channel: string,
+	groupFilter: boolean = True,
+	config: FilterConfig
+}
+```
+
+## GroupFilter Types
+
+-   `SYNC_SCORE`
 
 <br>
 
