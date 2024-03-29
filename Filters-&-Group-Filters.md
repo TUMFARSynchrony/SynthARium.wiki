@@ -7,7 +7,6 @@ This page gives an overview of the concept of what we refer to as Filters and Gr
     -   [Pipeline](#pipeline)
 -   [Filter Class](#filter-class)
 -   [Filter Architecture (Dynamic Filters)](#filter-architecture-dynamic-filters)
--   [Implementing a Filter](./implementing-a-filter)
 -   [Existing Filters](#existing-filters)
 -   [Group Filter Definition & Capabilities](#group-filter-definition--capabilities)
     -   [Group Filter Capabilities](#group-filter-capabilities)
@@ -15,7 +14,7 @@ This page gives an overview of the concept of what we refer to as Filters and Gr
     -   [Group Filter UML](#group-filter-uml)
 -   [Group Filter Class](#group-filter-class)
 -   [Group Filter Aggregator Class](#group-filter-aggregator-class)
--   [Implementing a Group Filter](./implementing-a-group-filter)
+-   [Implementing a Filter](./implementing-a-filter)
 
 <br>
 
