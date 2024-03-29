@@ -19,6 +19,7 @@
     -   [BAN_PARTICIPANT](#ban_participant)
     -   [MUTE](#mute)
     -   [SET_FILTERS](#set_filters)
+    -   [SET_GROUP_FILTERS](#set_group_filters)
     -   [GET_FILTERS_DATA_SEND_TO_PARTICIPANT](#get_filters_data_send_to_participant)
     -   [GET_FILTERS_CONFIG](#get_filters_config)
 -   [Participant](#participant)
@@ -389,6 +390,29 @@ A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experiment
 | ---------------- | ------------------------------------ |
 | `SET_FILTERS`    | [Success](./Data-Types#success) JSON |
 | `SESSION_CHANGE` | [Session](./Data-Types#session) JSON |
+
+<br>
+
+## SET_GROUP_FILTERS
+
+### Description
+
+Modify the group filters for the experiment. See [SetGroupFiltersRequest](./Data-Types#setgroupfiltersrequest) for details about the request contents.
+
+A `SUCCESS` message is send to the caller and `SESSION_CHANGE` to all experimenters connected to the hub.
+
+### Request
+
+| Type                | Data                                                     |
+| ------------------- | -------------------------------------------------------- |
+| `SET_GROUP_FILTERS` | [SetGroupFiltersRequest](./Data-Types#setgroupfiltersrequest) JSON |
+
+### Response
+
+| Type               | Data                                 |
+| ------------------ | ------------------------------------ |
+| `SET_GROUP_FILTERS`| [Success](./Data-Types#success) JSON |
+| `SESSION_CHANGE`   | [Session](./Data-Types#session) JSON |
 
 <br>
 
