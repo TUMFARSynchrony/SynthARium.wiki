@@ -206,6 +206,8 @@ For API details, see [Backend API](./Backend-API).
 | `BAN_PARTICIPANT`  | Send after successful [BAN_PARTICIPANT](./Backend-API.md#banparticipant) request   |
 | `MUTE`             | Send after successful [MUTE](./Backend-API.md#mute) request                        |
 | `ADD_ICE_CANDIDATE`| Send after successful [ADD_ICE_CANDIDATE](#addicecandidate) request                |
+| `SET_FILTERS`      | Send after successful [SET_FILTERS](./Backend-API#setfilters) request              |
+| `SET_GROUP_FILTERS`| Send after successful [SET_GROUP_FILTERS](./Backend-API#setgroupfilters) request   |
 
 <br>
 
