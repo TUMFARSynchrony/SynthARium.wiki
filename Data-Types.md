@@ -416,12 +416,19 @@ Object that contains the information of one video stream on a canvas
 	id: string,
 	name: string,
 	channel: string,
+	groupFilter: boolean = False,
+	config: FilterConfig
+}
+
+FilterDict = {
+	id: string,
+	name: string,
+	channel: string,
 	groupFilter: boolean,
 	config: FilterConfig
 }
 
-FilterConfig
-{
+FilterConfig = {
   [key: string]: FilterConfigArray | FilterConfigNumber;
 }
 
@@ -461,6 +468,20 @@ FilterConfigArray = {
 -   `FILTER_API_TEST`
 -   `SPEAKING_TIME`
 -   `GLASESS_DETECTION`
+
+<br>
+
+# GroupFilter
+
+```
+{
+	id: string,
+	name: string,
+	channel: string,
+	groupFilter: boolean = True,
+	config: [FilterConfig](#filter)
+}
+```
 
 <br>
 
