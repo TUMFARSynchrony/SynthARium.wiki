@@ -144,7 +144,7 @@ The list of existing filters available at the experimental-hub.
 
 Group Filters are the extended version of filters to analyze and/or manipulate multiple audio/video streams from different participants simultaneously. Group Filters extend the abstract base GroupFilter class and implement their implementations for `process_individual_frame`, `align_data`, and `aggregate` functions. `process_individual_frame` function is responsible for individual data extraction from individual media frames, the `align_data` function handles the data alignment based on time before executing the aggregation step with `aggregate` function. Group filters are initiated according to the [GroupFilter](./Data-Types#groupfilter) in [Participant Data](./Data-Types#participant).
 
-## Capabilities
+## Group Filter Capabilities
 
 A single group filter can:
 
@@ -157,7 +157,7 @@ A single group filter can:
 -   Use the FilterAPI to access data and functionality from any other part of the server, including:
     -   Sending data to the client
 
-## Pipeline
+## Group Filter Pipeline
 
 Each participant frame received is passed through the group filter pipeline. The pipeline then executes the group filters steps in order. The individual data extraction step is responsible for data extraction per participant and sharing this data with the aggregator, so the aggregation step can be performed after participant data is aligned with the user-defined function. Finally, the final group filter output is returned and distributed to the clients.
 
@@ -165,7 +165,7 @@ Each participant frame received is passed through the group filter pipeline. The
 
 ![Group Filter Pipeline](./images/group_filter_pipeline.png)
 
-## UML
+## Group Filter UML
 
 Group filter implementation consists of 2 main modules as shown in the UML diagrams: Group Filter and Group Filter Aggregator
 
