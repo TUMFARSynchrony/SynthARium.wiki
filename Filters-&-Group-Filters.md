@@ -10,9 +10,9 @@ This page gives an overview of the concept of what we refer to as Filters and Gr
 -   [Implementing a Filter](./implementing-a-filter)
 -   [Existing Filters](#existing-filters)
 -   [Group Filter Definition & Capabilities](#group-filter-definition--capabilities)
-    -   [Capabilities](#gf-capabilities)
-    -   [Pipeline](#gf-pipeline)
-    -   [UML](#gf-uml)
+    -   [Group Filter Capabilities](#group-filter-capabilities)
+    -   [Group Filter Pipeline](#group-filter-pipeline)
+    -   [Group Filter UML](#group-filter-uml)
 -   [Group Filter Class](#group-filter-class)
 -   [Group Filter Aggregator Class](#group-filter-aggregator-class)
 -   [Implementing a Group Filter](./implementing-a-group-filter)
@@ -242,6 +242,6 @@ The following list gives a short overview over important functions. Please take 
 
 # Existing Group Filters
 
-The list of existing filters available at the experimental-hub.
+The list of existing group filters available at the experimental-hub.
 
 - Synchrony Score
