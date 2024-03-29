@@ -175,6 +175,7 @@ Group filter implementation consists of 2 main modules as shown in the UML diagr
 
 [Group Filter UML](./images/group_filter_uml.png)
 
+<!-- data-background-color="white" -->
 ![Group Filter UML](./images/group_filter_uml.png)
 
 <br>
