@@ -2,5 +2,5 @@
 
 Here we link to documentation about how our frontend architecture is set up (relevant for development contributions)
 
--   [Tooltip](./tool-tip)
+-   [Tool Tip](./tool-tip)
 
