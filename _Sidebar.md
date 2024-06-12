@@ -2,6 +2,7 @@
 -   [Project Setup](./Project-Setup)
     -   [Configuration](./Configuration)
     -   [Hosting](./Hosting)
+    -   [ChatGPT](./ChatGPT)
 -   [FAQ](./FAQ)
 -   [Usage](./Usage)
 -   [Frontend](./Frontend)
