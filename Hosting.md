@@ -66,24 +66,10 @@ If you are using the frontend development server you need to do these additional
 1. [Sign up](https://dashboard.ngrok.com/signup) for `ngrok`
 2. Download or install ngrok \
 macOS: ```brew install ngrok/ngrok/ngrok```` \
-windows: ```choco install ngrok```
+windows: ```choco install ngrok``` \
 linus: ```
-curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc \
-	| sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null \
-	&& echo "deb https://ngrok-agent.s3.amazonaws.com buster main" \
-	| sudo tee /etc/apt/sources.list.d/ngrok.list \
-	&& sudo apt update \
-	&& sudo apt install ngrok
-``` \
-
-3. Expose the backend server by creating a temporary tunnel: `cloudflared tunnel --no-tls-verify --url https://127.0.0.1:8080`
-4. You should see a random url generated through which the backend server is now accessible on the Internet. Note that you do not need to add a port to this url.
-
-If you are using the frontend development server you need to do these additional steps:
-1. Copy the url generated above (backend server url) into the variable `REACT_APP_BACKEND` in the `frontend/.env` file.
-2. Start frontend server
-3. Expose frontend server by creating a temporary tunnel: `cloudflared tunnel --no-tls-verify --url https://127.0.0.1:3000`
-4. Now your hub should be available using the second random url.
-
-> [!IMPORTANT]
-> This is a nice setup for testing the hub, but if you want to use `cloudflared` to host you hub in production then you need to set it up properly. This might be a good [starting point](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
+curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo "deb https://ngrok-agent.s3.amazonaws.com buster main" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok``` \
+3. Authenticate `ngrok` through the terminal by accessing your authentication token through the dashboard under "Your Authtoken". 
+4. In a terminal run the following command: `ngrok config add-authtoken YOUR_TOKEN_GOES_HERE`
+5. Once complete, run `ngrok` with the following command (if running with backend development server, for frontend use port 3000): `ngrok http http://localhost:8080` 
+6. Note the random url generated in the terminal window. You can run the backend normally and access the SynthARium page through this link. Your participant links will also be based on this link and accessible on the Internet.
