@@ -1,9 +1,9 @@
-# Hosting the Experimental Hub
-This page is a guide on how to host the experimental hub and make it available to users from the internet.
+# Hosting SynthARium
+This page is a guide on how to host the SynthARium project and make it available to users from the internet.
 
 ## Using an SSL Certificate
 
-The first step to successfully hosting the experimental hub is using SSL/TLS. Most browsers only allow access to media devices (webcam, microphone, ...) if the website is localhost or reached via HTTPS. Additionally, websites served over HTTPS can not make requests to HTTP servers. Therefore a SSL certificate is required to access the backend from other devices.
+The first step to successfully hosting SynthARium is using SSL/TLS. Most browsers only allow access to media devices (webcam, microphone, ...) if the website is localhost or reached via HTTPS. Additionally, websites served over HTTPS can not make requests to HTTP servers. Therefore a SSL certificate is required to access the backend from other devices.
 
 Place the certificate and private key in `backend/certificate` and make sure `ssl_cert` and `ssl_key` in `config.json` are set correctly.
 Then set `https` to `true` and start the server.
@@ -27,7 +27,7 @@ When using a self signed certificate, your browser will likely warn you about it
 To allow the frontend to connect to the server, you must manually "accept the risk" by directly opening the backend in the browser. The backend server will tell you its address after starting, it will look something like: https://127.0.0.1:8080.
 
 ## Accessibility from the Internet
-You have multiple options to make sure your experimental hub will be available from the internet. But this step will highly dependent on your network setup (private, corporate, university, etc.). Therefore we will just roughly outline some options here. To make sure other users can access the website, look at the options below. Additionally the WebRTC connection needs to be able to establish a connection between the participant and the backend. To make sure that also works, make sure to add ICE (STUN or TURN) servers when [configuring](../Configuration) the hub. Free STUN and TURN servers can be found [here](https://freeturn.net).
+You have multiple options to make sure your SynthARium instance will be available from the internet. But this step will highly dependent on your network setup (private, corporate, university, etc.). Therefore we will just roughly outline some options here. To make sure other users can access the website, look at the options below. Additionally the WebRTC connection needs to be able to establish a connection between the participant and the backend. To make sure that also works, make sure to add ICE (STUN or TURN) servers when [configuring](../Configuration) the hub. Free STUN and TURN servers can be found [here](https://freeturn.net).
 
 > [!IMPORTANT]
 > Using a public TURN server may not be good idea when handling sensitive data.
@@ -38,7 +38,7 @@ You can use [port-forwarding](https://en.wikipedia.org/wiki/Port_forwarding) to 
 2. Change the `host` in `backend/config.json` to your local IP address
 3. Start the server 
 4. Find out the public IP of your network. e.g. using [this site](https://www.whatismyip.com)
-5. The experimental hub should now be available on `https://<public-ip>:<port used for forwarding>`
+5. Your SynthARium instance should now be available on `https://<public-ip>:<port used for forwarding>`
 
 > [!NOTE]
 > If you are using the development frontend server you need to forward two ports. One for the frontend and one for the backend. You also need to change the `REACT_APP_BACKEND` in `frontend/.env` to the address at which the backend is available through the internet (using your public ip).
