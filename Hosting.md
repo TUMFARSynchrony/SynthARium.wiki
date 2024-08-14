@@ -67,7 +67,7 @@ If you are using the frontend development server you need to do these additional
 2. Download or install ngrok \
 macOS: ```brew install ngrok/ngrok/ngrok``` \
 windows: ```choco install ngrok``` \
-linus: ```
+linux: ```
 curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo "deb https://ngrok-agent.s3.amazonaws.com buster main" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok``` \
 3. Authenticate `ngrok` through the terminal by accessing your authentication token through the dashboard under "Your Authtoken". 
 4. In a terminal run the following command: `ngrok config add-authtoken YOUR_TOKEN_GOES_HERE`
