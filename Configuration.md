@@ -3,8 +3,9 @@ There are several configuration options when setting up this project. These are 
 
 ## Frontend Configuration
 The frontend is configured using `frontend/.env`.
-- `REACT_APP_BACKEND` : address of the backend server. Only used if server is served using development mode. Make sure to use the correct protocol (http vs. https)
-- `REACT_APP_ICE_SERVERS` - optional : list of ICE servers which are used when users are connecting to backend
+- `VITE_BACKEND` : address of the backend server. Only used if server is served using development mode. Make sure to use the correct protocol (http vs. https)
+- `VITE_CHAT_GPT_API_KEY` - optional : a API key which can be bought from OpenAI and configured to be used for the experimenter or participants. 
+- `VITE_ICE_SERVERS` - optional : list of ICE servers which are used when users are connecting to backend
 - `HTTPS` : Whether HTTPS should be used. Only used if server is served using development mode
 - `SSL_CRT_FILE` - optional : Path to SSL certificate. If not specified a self-signed certificate is used. Only used if server is served using development mode
 - `SSL_KEY_FILE` - optional : Path to SSL key. If not specified a self-signed certificate is used. Only used if server is served using development mode
