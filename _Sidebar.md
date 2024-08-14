@@ -15,5 +15,6 @@
 -   [Testing Tools](./Testing-Tools)
 -   [Contributing](./Contributing)
 -   [Acknowledgements](./Acknowledgements)
+-   [FAQ](./FAQ)
 -   [Privacy](./Privacy)
 -   [License](./License)
