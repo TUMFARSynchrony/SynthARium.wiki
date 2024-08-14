@@ -152,29 +152,3 @@ If you intend to use the OpenFace AU filter for your experiments, then you must 
 1. Install [rabbitmq](https://rabbitmq.com/download.html).
 2. Install [rabbitmq-c](https://github.com/alanxz/rabbitmq-c)
 3. Install OpenFace by cloning the project from the forked github [here](https://github.com/TUMFARSynchrony/experimental-hub-openface/tree/aykut-norma-optimization) and this exact branch (different from the real-time). Then follow the steps from the official documentation of [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki).
-
---- 
-
-## Running an Experiment
-					
-Now we would give you the chance to play the role of a Synchrony researcher and conduct your own experiment. In each experiment, there is an experimenter and multiple participants. For the purpose of this study, you will be joining as both the experimenter and as the participants. Please use different browser tabs to join as different participants.
-					
-1. We have created an experiment template called "CONNECTION TEST SESSION" that you can use for this activity. It has 10 participants and is visible on the homepage of our tool.
-					
-2. First, join the experiment as an experimenter:			
-					
-You should see a screen that looks like below. We will refer to this screen as the ‘Watching Room’.
-			 							
-Open a new browser tab and join the experiment as a participant, using the link:
- -> http://localhost:3000/experimentRoom/?participantId=a&sessionId=bbbef1d7d0
- 							
-Here you see a small video stream of yourself, we call this page the ‘Experiment Room’. If you go to the tab where the Watching Room is open, you should now see one new participant added.
- 							
-Similarly, join as multiple different participants using the below links:
- -> http://localhost:3000/experimentRoom/?participantId=b&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=c&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=d&sessionId=bbbef1d7d0 Did it work?
- If so, continue joining in separate tabs:
- -> http://localhost:3000/experimentRoom/?participantId=e&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=f&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=g&sessionId=bbbef1d7d0
- 											
--> http://localhost:3000/experimentRoom/?participantId=h&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=i&sessionId=bbbef1d7d0 -> http://localhost:3000/experimentRoom/?participantId=j&sessionId=bbbef1d7d0
-					
-If you navigate to the ‘Watching Room’, you will see many participants are added as and when you join as a new participant (with every new browser tab). Please note down anything that you might observe during the above activity.
