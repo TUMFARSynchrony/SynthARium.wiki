@@ -64,15 +64,17 @@ If you are using the frontend development server you need to do these additional
 [Ngrok](https://github.com/cloudflare/cloudflared) is offer's a reverse proxy and is another alternative that can be used to access your local server from outside networks.
 
 1. [Sign up](https://dashboard.ngrok.com/signup) for `ngrok`
-2. Download or install ngrok
-macOS: ```shell brew install ngrok/ngrok/ngrok````
-windows: choco install ngrok
-linus: ```shell curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc \
+2. Download or install ngrok \
+macOS: ```brew install ngrok/ngrok/ngrok```` \
+windows: ```choco install ngrok```
+linus: ```
+curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc \
 	| sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null \
 	&& echo "deb https://ngrok-agent.s3.amazonaws.com buster main" \
 	| sudo tee /etc/apt/sources.list.d/ngrok.list \
 	&& sudo apt update \
-	&& sudo apt install ngrok```
+	&& sudo apt install ngrok
+``` \
 
 3. Expose the backend server by creating a temporary tunnel: `cloudflared tunnel --no-tls-verify --url https://127.0.0.1:8080`
 4. You should see a random url generated through which the backend server is now accessible on the Internet. Note that you do not need to add a port to this url.
