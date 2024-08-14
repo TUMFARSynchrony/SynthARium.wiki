@@ -13,8 +13,7 @@ The instructions for setting up the experimental-hub are divided into 4 parts an
 1) [Installation and running](#installation-and-running) 
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
-    - [(Optional) Building OpenFace for AU Filter](#optional-building-openface-for-au-filter)
-2) [Running an Experiment](#running-an-experiment)	
+    - [Building OpenFace for AU Filter](#building-openface-for-au-filter)	
 
 We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
@@ -140,7 +139,7 @@ These were the basics to setting up the experimental hub. If you want to go furt
 
 If you just want to try everything out you can continue with [running an experiment](#running-an-experiment).
 
-### (Optional) Building OpenFace for AU Filter
+### Building OpenFace for AU Filter
 
 If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filter: real-time and async. The real-time filter displays the Action Unit values in the video stream and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
 
