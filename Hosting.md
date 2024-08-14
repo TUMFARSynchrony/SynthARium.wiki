@@ -65,7 +65,7 @@ If you are using the frontend development server you need to do these additional
 
 1. [Sign up](https://dashboard.ngrok.com/signup) for `ngrok`
 2. Download or install ngrok \
-macOS: ```brew install ngrok/ngrok/ngrok```` \
+macOS: ```brew install ngrok/ngrok/ngrok``` \
 windows: ```choco install ngrok``` \
 linus: ```
 curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo "deb https://ngrok-agent.s3.amazonaws.com buster main" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt update && sudo apt install ngrok``` \
