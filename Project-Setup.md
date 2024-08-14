@@ -4,7 +4,7 @@
 
 # Manual Installation Instructions
 					
-The instructions for setting up the experimental-hub are divided into 4 parts and build on top of each other: 
+If you decided to manually set up the project, you likely have already forked our project and would like to make your own modifications to the code! 🧑‍🔬 The instructions for setting up the SynthARium Project are divided into 2 parts: 
 
 0) [Setting up Tools](#setting-up-tools)
     - [Checking Installed Versions](#checking-installed-versions)
