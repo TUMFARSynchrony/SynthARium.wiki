@@ -4,7 +4,7 @@
 
 # Manual Installation Instructions
 					
-If you decided to manually set up the project, you likely have already forked our project and would like to make your own modifications to the code! 🧑‍🔬 The instructions for setting up the SynthARium Project are divided into 2 parts: 
+If you decided to manually set up the project, you likely have already forked our project and would like to make your own modifications to the code! 🧑‍🔬 That's very exciting and let us know how it goes in our [Github Discussions Page](https://github.com/orgs/TUMFARSynchrony/discussions/categories/installation-help). The instructions for setting up the SynthARium Project are divided into 2 parts: 
 
 0) [Setting up Tools](#setting-up-tools)
     - [Checking Installed Versions](#checking-installed-versions)
