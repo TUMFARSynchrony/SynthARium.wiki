@@ -73,19 +73,19 @@ If you are using git for the first time on your device, ensure that you have set
 
 ## Installation and running
 					
-In this section we want to explain how to setup and run the experimental hub.
+In this section, we want to explain how to setup and run the experimental hub.
 
 <!-- TODO: Add instructions for Beginners? -->
 				 							
-First, using the terminal, navigate to your desired directory on and clone the GitHub repo `git clone https://github.com/TUMFARSynchrony/experimental-hub.git`
+First, using the terminal, navigate to your desired directory on and clone the GitHub repo `[git clone https://github.com/TUMFARSynchrony/experimental-hub.git](https://github.com/TUMFARSynchrony/SynthARium.git)`
 	 									 	
 ### Building and Running the Frontend
 
 In your terminal, navigate into the frontend directory:
 
-`$ cd experimental-hub/frontend`
+`$ cd SynthARium/frontend`
 
-First we need to install dependencies using:
+First, we need to install dependencies using:
 
 `$ npm install`
 
@@ -105,7 +105,7 @@ You should be able to see the following screen:
 
 
 #### Building the frontend
-You can also build the app for production to the `build` folder.
+You can also build the app for production in the `build` folder.
 
 `$ npm run build`
 
@@ -115,7 +115,7 @@ Now the frontend can be served using the backend. See below.
 
 To start the backend server, open up a new terminal for the backend and navigate into the directory:
 
-`$ cd experimental-hub/backend`
+`$ cd SynthARium/backend`
  								
 Make sure your [venv is activated](#creating-a-virtual-environment) and install the backend dependencies using:	
 					
@@ -128,20 +128,20 @@ Now start the server using:
 > [!NOTE]
 > You may need to use py/python/python3 depending on your installation and the PATH variable
 
-By default the backend server will also serve the frontend. So make sure you have [built the frontend](#building-the-frontend). Now the experimental hub should be available on: `http://localhost:8080`.
+By default the backend server will also serve the frontend. So make sure you have [built the frontend](#building-the-frontend). Now SynthARium should be available on: `http://localhost:8080`.
 
-Alternatively you can serve the frontend separately using the [frontend development server](#running-in-developer-mode). If you want to do this, change `serve_frontend` to `false` in `backend/config.json`. In this case the hub should be available on: `http://localhost:3000`.
+Alternatively, you can serve the frontend separately using the [frontend development server](#running-in-developer-mode). If you want to do this, change `serve_frontend` to `false` in `backend/config.json`. In this case, the hub should be available on: `http://localhost:3000`.
 
 If everything worked you should be able to see the following screen with the experimental sessions loaded:
 ![Frontend Home Screen](./images/FrontendHome.png) 
 
-These were the basics to setting up the experimental hub. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration).
+These were the basics of setting up SynthARium. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration).
 
 If you just want to try everything out you can continue with [running an experiment](#running-an-experiment).
 
 ### Building OpenFace for AU Filter
 
-If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filter: real-time and async. The real-time filter displays the Action Unit values in the video stream and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
+If you intend to use the OpenFace AU filter for your experiments, then you must install the OpenFace project. There are two varieties of AU filters: real-time and async. The real-time filter displays the Action Unit values in the video stream and uses ZeroMQ as the communication channel between the hub and OpenFace. The async filter processes all frames into Action Unit values asynchronously so it doesn't show in the video stream and it uses RabbitMQ.
 
 #### Real-Time
 1. Install [cppzmq](https://github.com/zeromq/cppzmq).
