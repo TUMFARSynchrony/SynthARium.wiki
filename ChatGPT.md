@@ -1,7 +1,7 @@
 [TODO]
 
 Draft:
-The experimental hub has a ChatGPT integration that allows experimenters and participants to use ChatGPT during an experiment. The feature requires you to add your own OpenAI Chat GPT API key. Please note that usage of this feature will deduct your API key's amount of tokens, and you may be charged for its usage. By default, this feature is disabled, unless you enter your own API key [TODO where after launcher?].
+SynthARium has a ChatGPT integration that allows experimenters and participants to use ChatGPT during an experiment. The feature requires you to add your own OpenAI Chat GPT API key. Please note that usage of this feature will deduct your API key's amount of tokens, and you may be charged for its usage. By default, this feature is disabled, unless you enter your own API key [TODO where after launcher?].
 It is further possible to disable the ChatGPT tab for your participants when creating an experiment, and change this setting when editing your experiment.
 
 Troubleshooting / FAQ
