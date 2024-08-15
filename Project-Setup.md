@@ -54,7 +54,7 @@ On the Python 3.11.4 release page, scroll down to the "Files" section. Select th
 Follow the installer prompts (see below for a step-by-step guide).
 
 **Windows**: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
-<p floar="middle">
+<p align="center">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
 </p>
 On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
