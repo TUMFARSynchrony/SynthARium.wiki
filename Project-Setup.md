@@ -45,34 +45,35 @@ If you think you already have Python installed, please check to make sure it mee
 - Open your web browser and navigate to the official Python website: [https://www.python.org/downloads/release/python-3114/](https://www.python.org/downloads/release/python-3114/)
 - Choose the Correct Installer: \
 On the Python 3.11.4 release page, scroll down to the "Files" section. Select the appropriate installer for your operating system:\
-Windows: Download the "Windows installer (64-bit)" or "Windows installer (32-bit)" depending on your system architecture.\
-macOS: Download the "macOS 64-bit universal2 installer."\
-Linux: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.\
+   - **Windows**: Download the "Windows installer (64-bit)" or "Windows installer (32-bit)" depending on your system architecture.\
+   - **macOS**: Download the "macOS 64-bit universal2 installer."\
+   - **Linux**: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.\
 
 
 #### Step 2: Install Python 3.11.4
 Follow the installer prompts (see below for a step-by-step guide).
-Windows: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
+
+**Windows**: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
 <p floar="middle">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
 </p>
 On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
 Click on "Customize installation" to customize and allow all users on the computer to reach Python. 
-<p float="middle">
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
-</p>
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">|
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
+
 The installer will proceed with the installation. Once completed, you can click "Close."
 
-macOS: Locate the downloaded .pkg file and double-click to run it.
-Follow the Installation Wizard: | <p align="center">
+**macOS**: Locate the downloaded .pkg file and double-click to run it.
+Follow the Installation Wizard:  <p align="center">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
 </p>
-:-------------------------:|:-------------------------:
+
 
 Follow the on-screen instructions to install Python. The installer will guide you through the steps.
 
-Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run: \
+**Linux**: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run: 
 ``` shell
 > sudo apt update
 > sudo apt install python3.11
@@ -84,7 +85,7 @@ Regardless of your operating system, ensure that Python is properly installed an
 ``` shell
 > python --version
 ```
-or \
+or 
 ``` shell 
 > python3 --version
 ```
@@ -103,17 +104,19 @@ Before you begin installing Node.js 18, it’s important to verify whether Node.
 https://nodejs.org/en/blog/release/v18.12.0
 - Download the Node.js 18 Installer: On the download page, you will see options for different versions of Node.js. Select the latest LTS (Long-Term Support) version under Node.js 18.x. This version is recommended for most users and ensures long-term stability.
 Choose the appropriate installer for your operating system:
-Windows: Download the .msi installer.
-macOS: Download the .pkg installer.
-Linux: Follow the instructions provided on the website, typically involving the use of a package manager like apt or yum.
+**Windows**: Download the .msi installer.
+**macOS**: Download the .pkg installer.
+**Linux**: Follow the instructions provided on the website, typically involving the use of a package manager like apt or yum.
 
 #### Step 2: Install Node.js 18
-Windows: Run the downloaded .msi installer.
+**Windows**: Run the downloaded .msi installer.
 Follow the on-screen instructions, accept the license agreement, and choose the default installation settings unless you have specific preferences.
-macOS: Run the downloaded .pkg installer.
+
+**macOS**: Run the downloaded .pkg installer.
 Follow the installation prompts, and Node.js will be installed on your system.
 Node.js should automatically be added to your PATH.
-Linux: Follow the instructions provided on the Node.js download page to use your package manager. For example, on Ubuntu, you can run:
+
+**Linux**: Follow the instructions provided on the Node.js download page to use your package manager. For example, on Ubuntu, you can run:
 ``` shell
 > curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 > sudo apt-get install -y nodejs
@@ -134,18 +137,20 @@ Before installing Git, it’s essential to verify if Git is already installed on
 #### Step 1: Download Git
 - Open your web browser and navigate to the Git download page: https://git-scm.com/downloads.
 - On the download page, choose the appropriate installer for your operating system:
-Windows: Download the .exe installer.
-macOS: Download the .dmg installer or use Homebrew (see below).
-Linux: Follow the instructions for your specific distribution (see below).
+**Windows**: Download the .exe installer.
+**macOS**: Download the .dmg installer or use Homebrew (see below).
+**Linux**: Follow the instructions for your specific distribution (see below).
 
 #### Step 2: Install Git
-Windows: Run the downloaded .exe installer.
+**Windows**: Run the downloaded .exe installer.
 Follow the installation prompts, including accepting the license agreement and selecting your desired components. During installation, you can choose the default editor that Git will use. If you don’t have a preference, you can stick with the default (usually Vim or Nano).
 You will also be prompted to choose the PATH environment. It’s mandatory to select "Git from the command line and also from 3rd-party software."
 Complete the installation by clicking "Finish."
-macOS: Run the downloaded .dmg installer and follow the on-screen instructions.
+
+**macOS**: Run the downloaded .dmg installer and follow the on-screen instructions.
 After installation, Git should be automatically added to your PATH.
-Linux: Git is usually available through the package manager. You can install it by running the appropriate command for your distribution. For example:
+
+**Linux**: Git is usually available through the package manager. You can install it by running the appropriate command for your distribution. For example:
 ``` shell
 > sudo apt update
 > sudo apt install git
@@ -169,15 +174,17 @@ Docker Desktop is recommended for integrating the OpenFace tool with the SynthAR
 #### Step 1: Download Docker Desktop
 - Open your web browser and navigate to the Docker Desktop download page: https://www.docker.com/products/docker-desktop
 - Download Docker Desktop: Choose the appropriate installer for your operating system:
-Windows: Download the .exe installer.
-macOS: Download the .dmg installer.
+**Windows**: Download the .exe installer.
+
+**macOS**: Download the .dmg installer.
 
 #### Step 2: Install Docker Desktop
-Windows: Run the downloaded .exe installer.
+**Windows**: Run the downloaded .exe installer.
 Follow the installation prompts, including agreeing to the license agreement.
 During the installation, Docker Desktop will check if the required Windows features (like WSL 2) are enabled. If not, it will prompt you to enable them.
 Once the installation is complete, Docker Desktop will start automatically.
-macOS: Run the downloaded .dmg installer.
+
+**macOS**: Run the downloaded .dmg installer.
 Drag the Docker icon to the Applications folder.
 Open Docker Desktop from the Applications folder or Launchpad.
 Docker Desktop will start and install the necessary components. You may be prompted to enter your password to allow the installation.
