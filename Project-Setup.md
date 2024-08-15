@@ -12,6 +12,14 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
 1) [Installer Installation](#installer-installation) 	
     - [Key Features](#key-features)
     - [Download Installer Launcher Application](#download-installer-launcher-application)
+    - [Test Python](#test-python)
+    - [Test Node.js](#test-nodejs)
+    - [Test git](#test-git)
+    - [Configure Ngrok Token](#configure-ngrok-token)
+    - [Configure OpenAI Token](#configure-openai-token)
+    - [(Optional) Configure OpenFace](#optional-configure-openface)
+    - [(Optional) Configure Experimenter Password](#optional-configure-experimenter-password)
+    - [Install Project](#install-project)
 2) [Manual Installation](#manual-installation)
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
@@ -259,6 +267,90 @@ Save the file to a location on your computer where you can easily access it.
 Follow the on-screen instructions to install the SynthARium Installer Launcher on your computer.
 
 **NOTE**: _This step on Windows may require administration permissions. When you download the setup from GitHub, please store the document._
+
+### Test Python
+
+The "Test Python" page is a crucial part of the SynthARium Installer Launcher application, ensuring that your system has the correct version of Python installed to run the SynthARium project. This page not only verifies the Python installation but also provides feedback through a logs section, which helps users understand the results of the version check.
+
+- Objective: The primary goal of this page is to check if Python is installed on your system and whether the version falls within the required range (greater than 3.10.3 and less than 3.12). Python is essential for running the backend of the SynthARium project.
+
+- User Instructions: The instructions on this page explain that Python must be installed and why it is necessary for the project. Users are directed to click the "Check Python Version" button to initiate the version check.
+
+- User Interaction: 
+   1. Check Python Version Button: When the user clicks this button, the application runs a check to determine if Python is installed and whether it meets the version requirements. If Python is detected and the version is correct, a success message will be displayed in the logs section, and the step will be marked complete with a checkmark on the left-hand navigation.
+
+- Logs Section: After performing the version check, the results are displayed in the logs section below the button. In the provided screenshot, the logs section shows the message: "Success Python 3.11.4 meets the requirements!" This confirms that the system has a compatible version of Python installed. If Python was not installed or the version did not meet the requirements, the logs would display an error message, and further instructions would be provided to guide the user through installing the correct version.
+
+### Test Node.js
+
+After downloading and installing the SynthARium Installer Launcher, the next step in the setup process is to verify that Node.js is installed on your system and that the version meets the necessary requirements. This is crucial because Node.js is needed to run various frontend components of the SynthARium project.
+
+- Objective: This page checks if Node.js is installed and ensures that it meets the required version. The application specifically looks for Node.js version 18.x.
+
+- User Instructions: The instructions on this page explain the importance of Node.js for running the SynthARium project. Users are directed to click the "Check Node.js Version" button to initiate the version check.
+
+- User Interaction: 
+   1. Check Node.js Version Button: When the user clicks this button, the application checks if Node.js is installed and whether the version is 18.x. If Node.js is detected and the version is correct, a success message will be displayed in the logs section, and the step will be marked complete with a checkmark on the left-hand navigation.
+
+- Logs Section: After performing the version check, the results are displayed in the logs section below the button. If the correct version of Node.js is installed, the logs section will display a success message similar to: "Success: Node.js 18.x meets the requirements!" If Node.js is not installed or the version is incorrect, the logs will display an error message, and further instructions will be provided on how to install or update Node.js to the correct version.
+
+### Test git
+
+The next step in the SynthARium Installer Launcher setup process is to verify that Git is installed on your system and that it meets the requirements. Git is essential for cloning the SynthARium repository and managing the project's version control.
+
+- Objective: This page checks if Git is installed on your system and ensures that it meets the required version. Git is needed to clone the SynthARium repository from GitHub and manage the project's version history.
+
+- User Instructions: The instructions on this page explain the importance of Git for the SynthARium project. Users are prompted to click the "Check Git Version" button to initiate the version check.
+
+- User Interaction: 
+   1. Check Git Version Button: When the user clicks this button, the application checks if Git is installed and whether the version is appropriate. If Git is detected and the version is correct, a success message will be displayed in the logs section, and the step will be marked complete with a checkmark on the left-hand navigation.
+
+- Logs Section: After performing the version check, the results are displayed in the logs section below the button. If the correct version of Git is installed, the logs section will display a success message similar to: "Success: Git version X.X.X meets the requirements!" If Git is not installed or the version is outdated, the logs will display an error message, and further instructions will be provided on how to install or update Git to the correct version.
+
+### Configure Ngrok Token
+
+The "Configure Ngrok" step in the SynthARium Installer Launcher is optional but highly useful if you need to expose your local application to the global network. Ngrok provides a secure tunnel to your localhost, which can be especially helpful for sharing your development environment with others or testing webhooks.
+
+- Objective: This step is designed to help you set up Ngrok by entering your authentication token obtained from [Step 0.5](https://github.com/TUMFARSynchrony/SynthARium/wiki/Project-Setup#configure-ngrok). This token is required to establish a secure connection between your local environment and the internet using Ngrok.
+
+- User Instructions: The page explains why Ngrok might be useful and informs users that this step is optional. If you decide to use Ngrok, you'll need to obtain an authentication token from the Ngrok website.
+
+- User Interaction: 
+   1. Input Section: In the input field provided on the "Configure Ngrok" page, paste the Ngrok authentication token that you copied from the Ngrok dashboard. Details are covered about how to get the ngrok authentication token in Activity 0.5.
+   2. Set Ngrok Token Button: After pasting your token, click the "Set ngrok token" button. This action saves your token, enabling the application to use Ngrok to expose your local server. Upon successfully saving the token, a confirmation message will appear in the logs section stating, "Ngrok authentication token is successfully saved."
+
+- Logs Section: The logs section below the input field displays the status of your Ngrok token setup. In the provided screenshot, shows the success message, confirming that the token has been saved and is ready to use.
+
+**NOTE**: _You can only run one instance at the same time with the free-tier ngrok auth token. So please make sure, no other clients are running with this token._
+
+### Configure OpenAI Token
+
+The "Configure OpenAI" step in the SynthARium Installer Launcher allows you to set up an OpenAI API token, which is necessary if you plan to integrate OpenAI's services into the SynthARium project. This step, like the Ngrok configuration, involves entering your API token to enable the application to access OpenAI's capabilities.
+
+- Objective: This step is designed to help you configure OpenAI by entering your API token. This token is required for any interactions with OpenAI's API, enabling features like language models or other AI-powered functionalities within the SynthARium project.
+
+- User Instructions: The page explains the importance of the OpenAI token and instructs users on how to obtain and configure it. This step is optional and should be completed if you intend to use OpenAI's services within the SynthARium project.
+
+- User Interaction: 
+   1. Input Section: In the input field provided on the "Configure OpenAI" page, paste your OpenAI API token that you copied from the OpenAI dashboard. 
+   2. Set OpenAI Token Button: After pasting your token, click the "Set OpenAI token" button. This action saves your token, enabling the application to use OpenAI's services. Upon successfully saving the token, a confirmation message will appear in the logs section stating, "OpenAI authentication token is successfully saved."
+
+- Logs Section: The logs section below the input field displays the status of your OpenAI token setup. If the token is successfully saved, the logs will confirm this with a message indicating that the token has been saved.
+
+### (Optional) Configure OpenFace
+
+The "Configure OpenFace" step in the SynthARium Installer Launcher is designed to help users set up OpenFace, a tool for facial behavior analysis, within the SynthARium project. This step requires Docker, as OpenFace is deployed through a Docker container. The process involves checking for Docker on your machine and then pulling the necessary OpenFace image from the Docker repository. This step takes around 5 to 10 minutes depending on your internet speed.
+
+- Objective: This step ensures that Docker is installed on your system and then pulls the OpenFace Docker image, allowing you to run OpenFace as part of the SynthARium project.
+
+- User Instructions: The page informs users that OpenFace configuration is optional but highly useful if you need to analyze facial behavior as part of your research. It explains that Docker is required for this step, and the application will handle the setup automatically.
+
+- Configuration Process:
+   1. Docker Check: When you click the "Open Face" button, the application first checks if Docker is installed on your system. Docker is necessary because OpenFace runs within a Docker container. If Docker is not installed, the application will prompt you to install Docker before proceeding.
+   2. Pulling OpenFace Docker Image: If Docker is installed, the application then checks if the OpenFace Docker image is already present on your machine. If the image is not found, the application will automatically pull the OpenFace Docker image from the Docker repository, ensuring that you have the latest version ready to use.
+
+- Logs Section: The logs section below the "Open Face" button displays real-time updates on the configuration process. Messages such as "Checking for Docker installation in your computer," "Checking for Docker image in your computer," and "Requested OpenFace Docker image exists in your computer" provide feedback on the progress. If the configuration is successful, a message like "OpenFace successfully configured" will confirm that the setup is complete and that OpenFace is ready to use.
+
 
 # Manual Installation
 
