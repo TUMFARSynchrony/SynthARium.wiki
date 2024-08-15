@@ -43,11 +43,11 @@ If you think you already have Python installed, please check to make sure it mee
 
 #### Step 1: Download Python 3.11.4
 - Open your web browser and navigate to the official Python website: [https://www.python.org/downloads/release/python-3114/](https://www.python.org/downloads/release/python-3114/)
-- Choose the Correct Installer: \
-On the Python 3.11.4 release page, scroll down to the "Files" section. Select the appropriate installer for your operating system:\
-   - **Windows**: Download the "Windows installer (64-bit)" or "Windows installer (32-bit)" depending on your system architecture.\
-   - **macOS**: Download the "macOS 64-bit universal2 installer."\
-   - **Linux**: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.\
+- Choose the Correct Installer: 
+On the Python 3.11.4 release page, scroll down to the "Files" section. Select the appropriate installer for your operating system:
+   - **Windows**: Download the "Windows installer (64-bit)" or "Windows installer (32-bit)" depending on your system architecture.
+   - **macOS**: Download the "macOS 64-bit universal2 installer."
+   - **Linux**: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.
 
 
 #### Step 2: Install Python 3.11.4
