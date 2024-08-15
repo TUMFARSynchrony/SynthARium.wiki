@@ -20,6 +20,7 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [(Optional) Configure OpenFace](#optional-configure-openface)
     - [(Optional) Configure Experimenter Password](#optional-configure-experimenter-password)
     - [Install Project](#install-project)
+    - [Launcher](#launcher)
 2) [Manual Installation](#manual-installation)
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
@@ -351,6 +352,63 @@ The "Configure OpenFace" step in the SynthARium Installer Launcher is designed t
 
 - Logs Section: The logs section below the "Open Face" button displays real-time updates on the configuration process. Messages such as "Checking for Docker installation in your computer," "Checking for Docker image in your computer," and "Requested OpenFace Docker image exists in your computer" provide feedback on the progress. If the configuration is successful, a message like "OpenFace successfully configured" will confirm that the setup is complete and that OpenFace is ready to use.
 
+### (Optional) Configure Experimenter Password
+
+The "Configure Password" step in the SynthARium Installer Launcher allows you to set up an optional password for securing experiment logins within the SynthARium project. This is an important step if you want to ensure that access to your experiments is restricted and secure.
+
+- Objective: This step is designed to help you configure a password that will be used to secure logins for your experiments. Setting a password is optional but recommended if you want to control access to your experiment environment.
+
+- User Instructions: The page provides an explanation of why setting a password is important for securing access to your experiments. It also informs users that this step is optional and can be skipped if password protection is not needed.
+
+- User Interaction:
+   1. Password Input Section: There is an input field where you can enter your desired password. This password will be used to secure logins for your experiments.
+   2. Set Experimenter Password Button: After entering your password, click the "Set experimenter password" button to save it. This will ensure that your experiments are protected by the password you've chosen. Upon successfully saving the password, a confirmation message will appear in the logs section stating, "Experimenter password is successfully configured."
+
+- Logs Section: The logs section below the input field provides feedback on the status of your password configuration. If the password is successfully saved, the logs will display a confirmation message indicating that the password has been set.
+
+### Install Project
+
+The "Install Project" page is the final and most crucial step in the SynthARium Installer Launcher. This step involves downloading the SynthARium repository, setting up a Python virtual environment, and installing all necessary backend and frontend dependencies. Given the complexity of these tasks, this step may take some time to complete.
+
+- Objective: The goal of this step is to set up the SynthARium project fully on your local machine. This includes downloading the latest version of the project from GitHub, creating a Python virtual environment, and installing all required dependencies for both the backend (using pip) and the frontend (using npm).
+- User Instructions: The page provides clear instructions that inform users about the process. It explains that by clicking the "Install Project Dependencies" button, the application will automatically handle the following tasks:
+   * Download the SynthARium Repository: The application will clone the latest version of the SynthARium project from the GitHub repository to your local machine.
+   * Create a Python Virtual Environment: A virtual environment will be set up to ensure that all Python dependencies are isolated and managed correctly.
+   * Install Backend Dependencies with pip: The necessary Python packages required by the SynthARium project will be installed within the virtual environment.
+   * Install Frontend Dependencies with npm: The application will then install the required frontend dependencies using npm to ensure that all JavaScript and React components function correctly.
+
+- User Interaction:
+   1. Install Project Dependencies Button: When the user clicks this button, the application begins the installation process. This includes downloading the repository, setting up the environment, and installing dependencies.
+   2. Logs Section: As the installation progresses, detailed logs will be displayed in the section below the button. These logs provide real-time feedback on each step of the process, such as cloning the repository, creating the virtual environment, and installing dependencies.
+   3. Expand/Collapse Logs: Users can expand the logs to view more detailed information or collapse them to keep the interface clean. This is particularly useful for troubleshooting if the installation encounters any issues.
+
+- Installation Duration: Users are informed that this step might take some time, depending on their internet speed and system performance. The process involves downloading potentially large files and running multiple installation commands, so patience is advised.
+
+### Launcher
+
+The "Launcher Page" is the final and most interactive step in the SynthARium Installer Launcher application. This page allows you to customize and launch the SynthARium project based on the configurations you have set up in the previous steps. It also provides real-time feedback through logs and gives you access to the project's URL once the server is running.
+
+- Objective: The primary goal of this page is to allow you to launch the SynthARium project with specific features enabled, based on your preferences. You can customize the launch by selecting or deselecting various options that you configured during the setup process.
+
+- User Interaction:
+   1. Checkboxes for Configuration:
+      1. Enable OpenFace: This option allows you to enable OpenFace if it was configured earlier. If OpenFace is not configured, this checkbox will be disabled.
+      2. Enable ChatGPT: This option allows you to enable ChatGPT integration if it was configured earlier. If not, this checkbox will be disabled.
+      3. Enable Ngrok: This option allows you to enable Ngrok to expose your local server to the internet. If Ngrok is not configured, this checkbox will be disabled.
+      4. Use Experimenter Password: This option enables the use of a password to secure experiment logins, provided it was configured in the previous step. If not configured, this checkbox will be disabled.
+
+   2. Launch Button: After selecting your desired options, click the "Launch" button. This will start the SynthARium project server based on the configurations you’ve selected. The application will display real-time logs in the section below the button, showing the status of the server and any operations being performed. The project URL, typically http://127.0.0.1:8080, will be displayed, indicating where you can access the running application. If you launch the application with ngrok enabled configuration then a different https link will disappear.
+
+   3. Terminate Button: After the server is successfully launched, the "Launch" button changes to a "Terminate" button. Clicking "Terminate" will stop the server and end the current session. This feature allows you to easily stop the SynthARium project when you are done using it.
+
+- Logs Section: As the server starts, detailed logs will appear in the logs section. These logs include information about the server startup process, the configurations applied, and any other relevant messages. The logs help you monitor the launch process and troubleshoot if any issues arise.
+
+- Launch URL: Once the server is running, the URL where you can access the SynthARium project is displayed. For example, http://127.0.0.1:8080. You can click this link to open the project in your web browser.
+	
+- Navigation:
+   1. Back to Installer: If you need to return to the previous setup steps, you can click the "Back to Installer" link at the top left of the page.
+
+   2. Summary: The "Launcher Page" offers a flexible and powerful way to start the SynthARium project with the specific configurations you’ve set up, such as OpenFace, ChatGPT, Ngrok, and password protection. The ability to view real-time logs and the project URL provides transparency and control over the launch process. The "Terminate" button adds convenience by allowing you to stop the project when it’s no longer needed. This final step brings together all the configurations you’ve made and launches the project, ready for you to start your experiments or development work.
 
 # Manual Installation
 
