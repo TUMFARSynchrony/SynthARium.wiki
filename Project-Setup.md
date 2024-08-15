@@ -10,7 +10,8 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [Optional ngrok](#configure-ngrok)
     - [Optional ChatGPT](#configure-chatgpt) 
 1) [Installer Installation](#installer-installation) 	
-    - [](#)
+    - [Key Features](#key-features)
+    - [Download Installer Launcher Application](#download-installer-launcher-application)
 2) [Manual Installation](#manual-installation)
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
@@ -225,6 +226,39 @@ Access the OpenAI Dashboard, once you are logged in, you will be redirected to t
 Retrieve Your Authentication Token: On the dashboard, you will see a section labeled "Your Authtoken" or something similar. Copy the provided authentication token. This token will be used to configure ChatGPT on your local machine in the installer application.
 
 # Installer Installation
+
+The SynthARium Installer Launcher is a user-friendly desktop application designed to guide users through setting up the SynthARium project on their local machine. The application streamlines the installation process by breaking it down into clear, sequential steps, each represented in the application's interface.
+
+### Key Features:
+1. Step Navigation:
+The application interface includes a list of installation steps on the left-hand side. Each step corresponds to a critical part of the installation process, such as testing system requirements, configuring optional components, and installing the project.
+As you complete each step, a checkmark appears next to the step, indicating it has been completed.
+ 
+2. Interactive Instructions:
+For each step, the main panel provides detailed instructions along with interactive buttons that allow users to perform necessary actions, such as checking software versions or proceeding to the next step.
+
+3. Guidance and Support:
+Each page within the application provides contextual information and guidance on what is being checked or configured. Users are informed about what is required, why it’s important, and how to address any issues that might arise.
+
+### Download Installer Launcher Application
+
+Before you begin using the SynthARium Installer Launcher application, you need to download the latest version from the GitHub repository. This step ensures that you have the most up-to-date version of the application, which includes all the latest features and bug fixes.
+
+- Visit the SynthARium GitHub Repository: Open your web browser and go to the official [SynthARium GitHub repository](https://github.com/TUMFARSynchrony/SynthARium-installer-launcher/releases)
+
+- Navigate to the Releases Section: Once on the repository page, look for the "Releases" section. This section contains all the officially released versions of the SynthARium Installer Launcher. You can usually find a "Releases" link on the right-hand side of the repository's main page or in the repository's menu under "Code."
+
+- Download the Latest Version: In the "Releases" section, locate the most recent release. It is typically listed at the top with a version number (e.g., v0.0.15). Under this latest release, you will find assets such as .zip, .exe, or .dmg files, depending on your operating system.
+Click on the appropriate file to download the installer for your system:
+**Windows**: Download the .exe file (SynthARiumInstallerLauncher-Setup-0.0.15.exe).
+**macOS**: Download the .dmg file (SynthARiumInstallerLauncher-0.0.15-arm64.dmg).
+**Linux**: Download the .AppImage or other relevant file type.
+Save the file to a location on your computer where you can easily access it.
+
+- Install the Application: After downloading, open the file to begin the installation process.
+Follow the on-screen instructions to install the SynthARium Installer Launcher on your computer.
+
+**NOTE**: _This step on Windows may require administration permissions. When you download the setup from GitHub, please store the document._
 
 # Manual Installation
 
