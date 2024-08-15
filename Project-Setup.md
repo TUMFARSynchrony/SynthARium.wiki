@@ -193,7 +193,7 @@ Docker Desktop will start and install the necessary components. You may be promp
 After installation, the Docker Desktop will run automatically. On the first run, you may need to complete a short setup process.
 Follow the prompts to complete the setup. This may include logging into a Docker account or creating one if you don't already have one.
 
-
+# Installer Installation
 
 # Manual Installation
 
