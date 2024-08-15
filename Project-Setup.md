@@ -7,7 +7,7 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [Installing Node](#installing-node)
     - [Installing Git](#installing-git)
     - [Installing Docker](#installing-docker)
-    - [Optional ngrok](#optional-ngrok)
+    - [Optional ngrok](#configure-ngrok)
     - [Optional ChatGPT](#optional-chatgpt) 
 1) [Installer Installation](#installer-installation) 	
     - [](#)
@@ -194,7 +194,7 @@ After installation, the Docker Desktop will run automatically. On the first run,
 Follow the prompts to complete the setup. This may include logging into a Docker account or creating one if you don't already have one.
 
 
-### Configure NGROK 
+### Configure ngrok 
 
 If you want your SynthARium instance to be accessible to the internet, one easy option is to sign up and use ngrok. If you plan to use Ngrok, for secure tunneling and remote access to your localhost server, you will need to configure it with an authentication token. This step is optional and only necessary if you require external access to your local development environment.
 
