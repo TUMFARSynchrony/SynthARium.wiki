@@ -18,7 +18,7 @@ If you decided to manually set up the project, you likely have already forked ou
 We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
 ## Setting up Tools
-If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running).	
+If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running). If you think you already have Python installed, please check to make sure it meets the version requirements. If your system has Python installed with a version between 3.10.3 and 3.12, you do not need to reinstall Python. 
 
 - python (at least version 3.10.3)[1] + pip
 - node[2] and npm[3]
@@ -32,8 +32,57 @@ If you do not have any of the below requirements already installed, please first
 
 ### Checking Installed Versions		
 
-To check the version number of each of the above requirments, for python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
+To check the version number of each of the above requirements, for python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
 If you need to have multiple versions of a requirement, e.g. python, can use conda, for example, to manage them with conda e.g. `conda create -n synchrony_hub python=3.10.3`
+
+If you need detailed instructions for how to install python, follow these steps to install Python 3.11.4 to your computer:
+
+
+(Optional) Youtube links show how to install python on your machine for [Windows](https://www.youtube.com/watch?v=m9I-YpOjXVQ) and [Mac](https://www.youtube.com/watch?v=nhv82tvFfkM)
+
+#### Step 1: Download Python 3.11.4
+- Open your web browser and navigate to the official Python website: [https://www.python.org/downloads/release/python-3114/](https://www.python.org/downloads/release/python-3114/)
+- Choose the Correct Installer: \
+On the Python 3.11.4 release page, scroll down to the "Files" section. Select the appropriate installer for your operating system:\
+Windows: Download the "Windows installer (64-bit)" or "Windows installer (32-bit)" depending on your system architecture.\
+macOS: Download the "macOS 64-bit universal2 installer."\
+Linux: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.\
+
+
+
+#### Step 2: Install Python 3.11.4
+Follow the installer prompts (see below for step-by-step guide).
+Windows: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
+<img width="614" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
+
+On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
+Click on "Customize installation" to customize and allow all users on the computer to reach python. 
+<img width="681" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
+
+<img width="718" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
+
+
+The installer will proceed with the installation. Once completed, you can click "Close."
+
+macOS: Locate the downloaded .pkg file and double-click to run it.
+Follow the Installation Wizard:
+<img width="624" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
+
+Follow the on-screen instructions to install Python. The installer will guide you through the steps.
+
+Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run:
+> sudo apt update
+> sudo apt install python3.11
+Note that you might need to add a repository or update your package list depending on your distribution.
+
+Step 3: Verify Python Installation
+Regardless of your operating system, ensure that Python is properly installed and accessible from the command line. Open a terminal or command prompt and type the following command:
+> python --version
+or
+> python3 --version
+The output should display the installed version as Python 3.11.4.
+
+By following these steps, Python 3.11.4 should be successfully installed on your system, allowing you to proceed with the installation of the SynthARium project.
 
 ### Creating a Virtual Environment
 
