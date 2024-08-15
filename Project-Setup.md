@@ -194,18 +194,18 @@ After installation, the Docker Desktop will run automatically. On the first run,
 Follow the prompts to complete the setup. This may include logging into a Docker account or creating one if you don't already have one.
 
 
-### Configure NGROK 
+### Configure NGROK 
 
 If you want your SynthARium instance to be accessible to the internet, one easy option is to sign up and use ngrok. If you plan to use Ngrok, for secure tunneling and remote access to your localhost server, you will need to configure it with an authentication token. This step is optional and only necessary if you require external access to your local development environment.
 
 (Optional) Youtube links show how to get ngrok authentication token [Mac](https://www.youtube.com/watch?v=FFkF81r7yNA)
 
-### Step 1: Sign Up for an Ngrok Account 
+#### Step 1: Sign Up for an Ngrok Account 
 Open your web browser and navigate to the Ngrok website: [Signup Page](https://dashboard.ngrok.com/signup).
 Sign Up or Log In: If you don’t have an account, click on the "Sign Up" button and create a new account using your email, Google, or GitHub credentials.
 Note: If you already have an account, simply log in with your credentials.
 
-### Step 2: Get Your Authentication Token
+#### Step 2: Get Your Authentication Token
 Access the Ngrok Dashboard, once you are logged in, you will be redirected to the Ngrok dashboard.
 Retrieve Your Authentication Token: On the dashboard, you will see a section labeled "Your Authtoken" or something similar. Copy the provided authentication token. This token will be used to configure Ngrok on your local machine in the installer application in [Step 1.4](https://docs.google.com/document/d/1pbafhj2a7fRbRjApaBNFbiCnIlBn85fogz1kTV9aY4o/edit#heading=h.il0x8c6bzzf9).
 
