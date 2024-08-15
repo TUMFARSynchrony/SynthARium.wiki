@@ -198,7 +198,7 @@ Follow the prompts to complete the setup. This may include logging into a Docker
 
 If you want your SynthARium instance to be accessible to the internet, one easy option is to sign up and use ngrok. If you plan to use Ngrok, for secure tunneling and remote access to your localhost server, you will need to configure it with an authentication token. This step is optional and only necessary if you require external access to your local development environment.
 
-(Optional) Youtube links show how to get ngrok authentication token [Mac](https://www.youtube.com/watch?v=FFkF81r7yNA)
+(Optional) Youtube links show how to get ngrok authentication token [link](https://www.youtube.com/watch?v=FFkF81r7yNA)
 
 #### Step 1: Sign Up for an Ngrok Account 
 Open your web browser and navigate to the Ngrok website: [Signup Page](https://dashboard.ngrok.com/signup).
