@@ -53,21 +53,23 @@ Linux: Linux users generally prefer to install Python via their package manager,
 #### Step 2: Install Python 3.11.4
 Follow the installer prompts (see below for a step-by-step guide).
 Windows: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
+<p floar="middle">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
-
+</p>
 On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
 Click on "Customize installation" to customize and allow all users on the computer to reach Python. 
-<p align="center">
+<p float="middle">
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
 </p>
 The installer will proceed with the installation. Once completed, you can click "Close."
 
 macOS: Locate the downloaded .pkg file and double-click to run it.
-Follow the Installation Wizard:
-<p align="center">
+Follow the Installation Wizard: | <p align="center">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
 </p>
+:-------------------------:|:-------------------------:
+
 Follow the on-screen instructions to install Python. The installer will guide you through the steps.
 
 Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run: \
