@@ -8,7 +8,7 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [Installing Git](#installing-git)
     - [Installing Docker](#installing-docker)
     - [Optional ngrok](#configure-ngrok)
-    - [Optional ChatGPT](#optional-chatgpt) 
+    - [Optional ChatGPT](#configure-chatgpt) 
 1) [Installer Installation](#installer-installation) 	
     - [](#)
 2) [Manual Installation](#manual-installation)
@@ -208,6 +208,21 @@ Note: If you already have an account, simply log in with your credentials.
 #### Step 2: Get Your Authentication Token
 Access the Ngrok Dashboard, once you are logged in, you will be redirected to the Ngrok dashboard.
 Retrieve Your Authentication Token: On the dashboard, you will see a section labeled "Your Authtoken" or something similar. Copy the provided authentication token. This token will be used to configure Ngrok on your local machine in the installer application in [Step 1.4](https://docs.google.com/document/d/1pbafhj2a7fRbRjApaBNFbiCnIlBn85fogz1kTV9aY4o/edit#heading=h.il0x8c6bzzf9).
+
+### Configure ChatGPT 
+
+To access the ChatGPT API or integrate it into SynthARium, you'll need to obtain an authentication token. This token is essential for secure access and will be used in your requests to the ChatGPT service.
+
+(Optional) Youtube links show how to get ChatGPT authentication token [link](https://www.youtube.com/watch?v=OB99E7Y1cMA)
+
+#### Step 1: Sign Up for an OpenAI Account 
+Go to the official website of the ChatGPT API provider (e.g., [OpenAI](https://openai.com/)).
+Sign Up or Log In: If you don’t have an account, click on the "Sign Up" button and create a new account using your email, Google, or GitHub credentials.
+Note: If you already have an account, simply log in with your credentials.
+
+#### Step 2: Get Your Authentication Token
+Access the OpenAI Dashboard, once you are logged in, you will be redirected to the OpenAI dashboard.
+Retrieve Your Authentication Token: On the dashboard, you will see a section labeled "Your Authtoken" or something similar. Copy the provided authentication token. This token will be used to configure ChatGPT on your local machine in the installer application.
 
 # Installer Installation
 
