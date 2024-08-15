@@ -57,16 +57,17 @@ Windows: Locate the downloaded installer file and double-click to run it. In the
 
 On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
 Click on "Customize installation" to customize and allow all users on the computer to reach Python. 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
-
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
-
+<p align="center">
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
+</p>
 The installer will proceed with the installation. Once completed, you can click "Close."
 
 macOS: Locate the downloaded .pkg file and double-click to run it.
 Follow the Installation Wizard:
+<p align="center">
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
-
+</p>
 Follow the on-screen instructions to install Python. The installer will guide you through the steps.
 
 Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run: \
@@ -111,12 +112,16 @@ macOS: Run the downloaded .pkg installer.
 Follow the installation prompts, and Node.js will be installed on your system.
 Node.js should automatically be added to your PATH.
 Linux: Follow the instructions provided on the Node.js download page to use your package manager. For example, on Ubuntu, you can run:
-`> curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -`
-`> sudo apt-get install -y nodejs`
+``` shell
+> curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+> sudo apt-get install -y nodejs
+```
 
 #### Step 3: Verify Node.js Installation (Optional)
 Regardless of your operating system, ensure that Node.js is properly installed and accessible from the command line. Open a terminal or command prompt and type the following command:
-`> node –-version`
+```shell
+> node –-version
+```
 The output should display the installed version as Node 18.12.0.
 
 ### Installing Git
@@ -139,8 +144,19 @@ Complete the installation by clicking "Finish."
 macOS: Run the downloaded .dmg installer and follow the on-screen instructions.
 After installation, Git should be automatically added to your PATH.
 Linux: Git is usually available through the package manager. You can install it by running the appropriate command for your distribution. For example:
-`> sudo apt update`
-`> sudo apt install git`
+``` shell
+> sudo apt update
+> sudo apt install git
+```
+			
+If you are using git for the first time on your device, ensure that you have set up your login credentials. To set it up for the first time, use:
+ 							
+``` shell
+$ git config --global user.name "<Your github username>"
+
+$ git config --global user.email "<email address linked to your github account>"
+```
+
 
 ### Installing Docker
 
@@ -190,19 +206,7 @@ Windows: `py -m venv exp-hub-venv`
 Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv by running the following command in the same directory of your venv `source <name-of-venv>/bin/activate`	
  							
 (Note: the command may be python or either python3 depending on your installation and the PATH variable) <!-- TODO, link to figure out python version-->
-				
-
-### Installing Git
-			 							
-Git can be installed following the guide from its [official downloads page](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To confirm it is correctly installed, run:
- 							
-`$ git –version`	
-		
-If you are using git for the first time on your device, ensure that you have set up your login credentials. To set it up for the first time, use:
- 							
-`$ git config --global user.name "<Your github username>"`
-
-`$ git config --global user.email "<email address linked to your github account>"`
+			
 					
 ---- 
 
