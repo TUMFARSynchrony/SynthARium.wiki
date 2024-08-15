@@ -1,24 +1,25 @@
-# Installer Installation Instructions
-
-
-
-# Manual Installation Instructions
+# Installation Instructions
 					
-If you decided to manually set up the project, you likely have already forked our project and would like to make your own modifications to the code! 🧑‍🔬 That's very exciting and let us know how it goes in our [Github Discussions Page](https://github.com/orgs/TUMFARSynchrony/discussions/categories/installation-help). The instructions for setting up the SynthARium Project are divided into 2 parts: 
+The instructions for setting up the SynthARium Project are divided into 3 parts: 
 
 0) [Setting up Tools](#setting-up-tools)
-    - [Checking Installed Versions](#checking-installed-versions)
-    - [Creating a Virtual Environment](#creating-a-virtual-environment)
-    - [Installing node and npm](#installing-node-and-npm)
-1) [Installation and running](#installation-and-running) 
+    - [Installing Python](#installing-python)
+    - [Installing Node](#installing-node)
+    - [Installing Git](#installing-git)
+    - [Installing Docker](#installing-docker)
+    - [Optional ngrok](#optional-ngrok)
+    - [Optional ChatGPT](#optional-chatgpt) 
+1) [Installer Installation](#installer-installation) 	
+    - [](#)
+2) [Manual Installation](#manual-installation)
     - [Building and Running the Frontend](#building-and-running-the-frontend)
     - [Building and Running the Backend](#building-and-running-the-backend)
-    - [Building OpenFace for AU Filter](#building-openface-for-au-filter)	
+    - [Building OpenFace for AU Filter](#building-openface-for-au-filter)
 
-We did our best to make instructions as beginner friendly as possible and even conducted a take home onboarding study to improve these instruction which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
+We did our best to make instructions as beginner-friendly as possible and even obtained user feedback to improve these instructions which you can find the results of [here](https://dl.acm.org/doi/abs/10.1145/3594739.3610686). However, if you have any further suggestions for improvements or run into trouble with installation, head over to our [discussion forum](https://github.com/TUMFARSynchrony/experimental-hub/discussions/categories/installation-help).
 
 ## Setting up Tools
-If you do not have any of the below requirements already installed, please first install them, otherwise skip ahead to [Installation and running](#installation-and-running). If you think you already have Python installed, please check to make sure it meets the version requirements. If your system has Python installed with a version between 3.10.3 and 3.12, you do not need to reinstall Python. 
+If you do not have any of the below requirements already installed, please first install them.
 
 - python (at least version 3.10.3)[1] + pip
 - node[2] and npm[3]
@@ -26,19 +27,19 @@ If you do not have any of the below requirements already installed, please first
 
 [1]: current tested versions are 3.10.4, 3.10.6, 3.10.7, 3.10.9, 3.11.6 Earlier python versions, e.g. 3.10.1 + 3.10.2, do not work. python version 3.12.00 will not work until some packages (i.e. av) have been updated to be used with it.
 
-[2]: currently tested versions node are: v16.17.1, v19.4.0, v19.6.0, v19.7.0  
+[2]: currently, tested versions node are: v16.17.1, v19.4.0, v19.6.0, v19.7.0  
 
 [3]: currently tested versions of npm are: 8.15.0, 9.4.0, 9.5.0, 9.6.1 
 
 ### Checking Installed Versions		
 
-To check the version number of each of the above requirements, for python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
+To check the version number of each of the above requirements, for Python type `which python`, `which pip`, `npm`, or `node` in your terminal respectively. 
 If you need to have multiple versions of a requirement, e.g. python, can use conda, for example, to manage them with conda e.g. `conda create -n synchrony_hub python=3.10.3`
 
-If you need detailed instructions for how to install python, follow these steps to install Python 3.11.4 to your computer:
+### Installing Python
+If you think you already have Python installed, please check to make sure it meets the version requirements. If your system has Python installed with a version between 3.10.3 and 3.12, you do not need to reinstall Python. If you need detailed instructions for how to install Python, follow these steps to install Python 3.11.4 on your computer:
 
-
-(Optional) Youtube links show how to install python on your machine for [Windows](https://www.youtube.com/watch?v=m9I-YpOjXVQ) and [Mac](https://www.youtube.com/watch?v=nhv82tvFfkM)
+(Optional) YouTube links show how to install Python on your machine for [Windows](https://www.youtube.com/watch?v=m9I-YpOjXVQ) and [Mac](https://www.youtube.com/watch?v=nhv82tvFfkM)
 
 #### Step 1: Download Python 3.11.4
 - Open your web browser and navigate to the official Python website: [https://www.python.org/downloads/release/python-3114/](https://www.python.org/downloads/release/python-3114/)
@@ -49,48 +50,138 @@ macOS: Download the "macOS 64-bit universal2 installer."\
 Linux: Linux users generally prefer to install Python via their package manager, but you can also download the source code and compile it.\
 
 
-
 #### Step 2: Install Python 3.11.4
-Follow the installer prompts (see below for step-by-step guide).
+Follow the installer prompts (see below for a step-by-step guide).
 Windows: Locate the downloaded installer file and double-click to run it. In the image below you will see the Python installation screen.
-<img width="614" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/f26e1a5a-d325-4ff7-bb00-a6bdbacb27a4">
 
 On the first screen, check the box that says "Add python.exe to PATH." This step is crucial as it allows you to run Python from the command line.
-Click on "Customize installation" to customize and allow all users on the computer to reach python. 
-<img width="681" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
+Click on "Customize installation" to customize and allow all users on the computer to reach Python. 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8f2c41ee-2b54-49b5-a200-86c9db00fa51">
 
-<img width="718" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
-
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/1b7fca07-cb36-42c4-b689-f18763057941">
 
 The installer will proceed with the installation. Once completed, you can click "Close."
 
 macOS: Locate the downloaded .pkg file and double-click to run it.
 Follow the Installation Wizard:
-<img width="624" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/a264a128-4a73-46e7-9cad-d6b53042f73a">
 
 Follow the on-screen instructions to install Python. The installer will guide you through the steps.
 
-Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run:
+Linux: Most Linux distributions allow you to install Python via the package manager. For example, on Ubuntu, you can run: \
+``` shell
 > sudo apt update
 > sudo apt install python3.11
+```
 Note that you might need to add a repository or update your package list depending on your distribution.
 
 Step 3: Verify Python Installation
 Regardless of your operating system, ensure that Python is properly installed and accessible from the command line. Open a terminal or command prompt and type the following command:
+``` shell
 > python --version
-or
+```
+or \
+``` shell 
 > python3 --version
+```
 The output should display the installed version as Python 3.11.4.
 
 By following these steps, Python 3.11.4 should be successfully installed on your system, allowing you to proceed with the installation of the SynthARium project.
 
+### Installing Node
+	
+Before you begin installing Node.js 18, it’s important to verify whether Node.js is already installed on your system and if it meets the version requirements. If your system already has Node.js version 18.x installed, you can skip the installation step. Otherwise, follow the instructions below to install Node.js 18.
+				
+(Optional) YouTube links show how to install node.js on your machine for [Windows](https://www.youtube.com/watch?v=4FAtFwKVhn0) and [Mac](https://www.youtube.com/watch?v=SwUKKCS3r3c).
+
+#### Step 1: Download and Install Node.js 18
+- Open your web browser and navigate to the Node.js download page: 
+https://nodejs.org/en/blog/release/v18.12.0
+- Download the Node.js 18 Installer: On the download page, you will see options for different versions of Node.js. Select the latest LTS (Long-Term Support) version under Node.js 18.x. This version is recommended for most users and ensures long-term stability.
+Choose the appropriate installer for your operating system:
+Windows: Download the .msi installer.
+macOS: Download the .pkg installer.
+Linux: Follow the instructions provided on the website, typically involving the use of a package manager like apt or yum.
+
+#### Step 2: Install Node.js 18
+Windows: Run the downloaded .msi installer.
+Follow the on-screen instructions, accept the license agreement, and choose the default installation settings unless you have specific preferences.
+macOS: Run the downloaded .pkg installer.
+Follow the installation prompts, and Node.js will be installed on your system.
+Node.js should automatically be added to your PATH.
+Linux: Follow the instructions provided on the Node.js download page to use your package manager. For example, on Ubuntu, you can run:
+`> curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -`
+`> sudo apt-get install -y nodejs`
+
+#### Step 3: Verify Node.js Installation (Optional)
+Regardless of your operating system, ensure that Node.js is properly installed and accessible from the command line. Open a terminal or command prompt and type the following command:
+`> node –-version`
+The output should display the installed version as Node 18.12.0.
+
+### Installing Git
+
+Before installing Git, it’s essential to verify if Git is already installed on your system and if it meets the necessary version requirements. If Git is installed and up-to-date, you can skip the installation step. Otherwise, follow the steps below to install Git.
+(Optional) YouTube links show how to install git on your machine for [Windows](https://www.youtube.com/watch?v=4xqVv2lTo40) and for [Mac](https://www.youtube.com/watch?v=O3vtpZgI0fQ).
+
+#### Step 1: Download Git
+- Open your web browser and navigate to the Git download page: https://git-scm.com/downloads.
+- On the download page, choose the appropriate installer for your operating system:
+Windows: Download the .exe installer.
+macOS: Download the .dmg installer or use Homebrew (see below).
+Linux: Follow the instructions for your specific distribution (see below).
+
+#### Step 2: Install Git
+Windows: Run the downloaded .exe installer.
+Follow the installation prompts, including accepting the license agreement and selecting your desired components. During installation, you can choose the default editor that Git will use. If you don’t have a preference, you can stick with the default (usually Vim or Nano).
+You will also be prompted to choose the PATH environment. It’s mandatory to select "Git from the command line and also from 3rd-party software."
+Complete the installation by clicking "Finish."
+macOS: Run the downloaded .dmg installer and follow the on-screen instructions.
+After installation, Git should be automatically added to your PATH.
+Linux: Git is usually available through the package manager. You can install it by running the appropriate command for your distribution. For example:
+`> sudo apt update`
+`> sudo apt install git`
+
+### Installing Docker
+
+Docker Desktop is recommended for integrating the OpenFace tool with the SynthARium project. While Docker Desktop is not mandatory for running the basic SynthARium setup, it is necessary if you plan to utilize OpenFace for facial analysis during your experiments unless you intend to build OpenFace yourself (see [manual build instructions for openface](#building-openface-for-au-filter)). If you don't require this feature, you can skip this installation step. Otherwise, follow the instructions below to install Docker Desktop.
+
+(Optional) YouTube links show how to install git on your machine for [Windows](https://www.youtube.com/watch?v=XgRGI0Pw2mM) and for [Mac](https://www.youtube.com/watch?v=-EXlfSsP49A).
+
+#### Step 1: Download Docker Desktop
+- Open your web browser and navigate to the Docker Desktop download page: https://www.docker.com/products/docker-desktop
+- Download Docker Desktop: Choose the appropriate installer for your operating system:
+Windows: Download the .exe installer.
+macOS: Download the .dmg installer.
+
+#### Step 2: Install Docker Desktop
+Windows: Run the downloaded .exe installer.
+Follow the installation prompts, including agreeing to the license agreement.
+During the installation, Docker Desktop will check if the required Windows features (like WSL 2) are enabled. If not, it will prompt you to enable them.
+Once the installation is complete, Docker Desktop will start automatically.
+macOS: Run the downloaded .dmg installer.
+Drag the Docker icon to the Applications folder.
+Open Docker Desktop from the Applications folder or Launchpad.
+Docker Desktop will start and install the necessary components. You may be prompted to enter your password to allow the installation.
+
+#### Step 3: Initial Setup (First-Time Run)
+After installation, the Docker Desktop will run automatically. On the first run, you may need to complete a short setup process.
+Follow the prompts to complete the setup. This may include logging into a Docker account or creating one if you don't already have one.
+
+
+
+# Manual Installation
+
+If you decided to manually set up the project, you likely have already forked our project and would like to make your own modifications to the code! 🧑‍🔬 That's very exciting and let us know how it goes in our [Github Discussions Page](https://github.com/orgs/TUMFARSynchrony/discussions/categories/installation-help). 
+
+
 ### Creating a Virtual Environment
 
-For maintaining isolated environments across different python projects, it is recommended to use virtual environments. If you don’t have it installed yet, use the following command:
+Virtual environments are recommended for maintaining isolated environments across different Python projects. If you don’t have it installed yet, use the following command:
  							
 `$ pip install virtualenv`
 
-or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add windows link -->. We recommend to create your venv in the root folder of the project code, e.g. within the cloned repo and you can setup your virtual environment for python dependencies using: 
+or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add Windows link -->. We recommend creating your venv in the root folder of the project code, e.g. within the cloned repo and you can set your virtual environment for Python dependencies using: 
 
 OSX/Linix: `python3 -m venv exp-hub-venv`
 
@@ -98,15 +189,10 @@ Windows: `py -m venv exp-hub-venv`
 
 Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv by running the following command in the same directory of your venv `source <name-of-venv>/bin/activate`	
  							
-(Note : the command maybe python or either python3 depending on your installation and the PATH variable) <!-- TODO, link to figure out python version-->
+(Note: the command may be python or either python3 depending on your installation and the PATH variable) <!-- TODO, link to figure out python version-->
 				
-### Installing node and npm
-					
-You can download and install the latest version of node and npm from its [official site](https://nodejs.org/en/download) for Windows, macOS and Linux. To verify the installation, run:
-					
-`$ node –version` `$ npm –version` 
 
-### Installing git
+### Installing Git
 			 							
 Git can be installed following the guide from its [official downloads page](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). To confirm it is correctly installed, run:
  							
@@ -122,11 +208,11 @@ If you are using git for the first time on your device, ensure that you have set
 
 ## Installation and running
 					
-In this section, we want to explain how to setup and run the experimental hub.
+In this section, we want to explain how to set up and run SynthARium.
 
 <!-- TODO: Add instructions for Beginners? -->
 				 							
-First, using the terminal, navigate to your desired directory on and clone the GitHub repo `[git clone https://github.com/TUMFARSynchrony/experimental-hub.git](https://github.com/TUMFARSynchrony/SynthARium.git)`
+First, using the terminal, navigate to your desired directory and clone the GitHub repo `[git clone https://github.com/TUMFARSynchrony/experimental-hub.git](https://github.com/TUMFARSynchrony/SynthARium.git)`
 	 									 	
 ### Building and Running the Frontend
 
@@ -184,7 +270,7 @@ Alternatively, you can serve the frontend separately using the [frontend develop
 If everything worked you should be able to see the following screen with the experimental sessions loaded:
 ![Frontend Home Screen](./images/FrontendHome.png) 
 
-These were the basics of setting up SynthARium. If you want to go further and also let other users from outside of your network access the hub then have a look at [hosting](./Hosting). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration).
+These were the basics of setting up SynthARium. Suppose you want to go further and also let others from outside of your network access the hub then have a look at [hosting](./Hosting). To get an overview of all config options you have when setting up the hub, look at the [configuration page](./Configuration).
 
 If you just want to try everything out you can continue with [running an experiment](#running-an-experiment).
 
