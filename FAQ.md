@@ -3,7 +3,7 @@
 A: Make sure the url is exactly like printed in the console (including the port number i.e. 8080). Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
 
 **Q: I can load the hub in the browser using localhost, but not when trying from a different computer.**<br/>
-A: This means accessing the website from the internet is not setup (correctly). Have a look at the [hosting guide](../Hosting#accessibility-from-the-internet).
+A: This means accessing the website from the internet is not setup (correctly). Have a look at the [hosting guide][(../Hosting#accessibility-from-the-internet](https://github.com/TUMFARSynchrony/SynthARium/wiki/Hosting)).
 
 **Q: When opening the url of the hub, there is a scary warning. Why is that?**<br/>
 A: This happens when using [self-signed certificates](../Hosting#using-an-self-signed-certificate). You need to click "accept the risk" to access the page. **Note: Make sure to only use self-signed certificates using development/testing. If you want to deploy the hub you should not use them.**
