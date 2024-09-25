@@ -1,5 +1,5 @@
 # Configuration
-There are several configuration options when setting up this project. These are done in the `.env` file and `config.json` for the frontend and backend respectively.
+There are several configuration options when setting up this project. If using the installer, some of the configurations such as Password, Dockerized OpenFace, ChatGPT, and Ngrok tokens, are accessible and can be enabled on the Launcher page. For those using a manual build/setup, the configurations are set in the `.env` file and `config.json` for the frontend and backend respectively.
 
 ## Frontend Configuration
 The frontend is configured using `frontend/.env`.
