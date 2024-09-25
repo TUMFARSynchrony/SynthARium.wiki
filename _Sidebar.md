@@ -3,7 +3,6 @@
     -   [Configuration](./Configuration)
     -   [Hosting](./Hosting)
     -   [ChatGPT](./ChatGPT)
--   [FAQ](./FAQ)
 -   [Usage](./Usage)
 -   [Frontend](./Frontend)
 -   [Backend](./Backend)
@@ -17,3 +16,4 @@
 -   [Acknowledgements](./Acknowledgements)
 -   [Privacy](./Privacy)
 -   [License](./License)
+-   [FAQ](./FAQ)
