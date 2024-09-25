@@ -7,8 +7,8 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [Installing Node](#installing-node)
     - [Installing Git](#installing-git)
     - [Installing Docker (Optional)](#installing-docker-optional)
-    - [Optional ngrok (Optional)](#configure-ngrok-optional)
-    - [Optional ChatGPT (Optional)](#configure-chatgpt-optional) 
+    - [Configure ngrok (Optional)](#configure-ngrok-optional)
+    - [Configure ChatGPT (Optional)](#configure-chatgpt-optional) 
 1) [Installer Installation](#installer-installation) 	
     - [Key Features](#key-features)
     - [Download Installer Launcher Application](#download-installer-launcher-application)
@@ -338,9 +338,9 @@ The "Configure OpenAI" step in the SynthARium Installer Launcher allows you to s
 
 - Logs Section: The logs section below the input field displays the status of your OpenAI token setup. If the token is successfully saved, the logs will confirm this with a message indicating that the token has been saved.
 
-### (Optional) Configure OpenFace
+### Configure OpenFace
 
-The "Configure OpenFace" step in the SynthARium Installer Launcher is designed to help users set up OpenFace, a tool for facial behavior analysis, within the SynthARium project. This step requires Docker, as OpenFace is deployed through a Docker container. The process involves checking for Docker on your machine and then pulling the necessary OpenFace image from the Docker repository. This step takes around 5 to 10 minutes depending on your internet speed.
+The "Configure OpenFace" step in the SynthARium Installer Launcher is designed to help users set up OpenFace, a tool for facial behavior analysis, within the SynthARium project. This step requires [Docker](#installing-docker-optional), as OpenFace is deployed through a Docker container. The process involves checking for Docker on your machine and then pulling the necessary OpenFace image from the Docker repository. This step takes around 5 to 10 minutes depending on your internet speed.
 
 - Objective: This step ensures that Docker is installed on your system and then pulls the OpenFace Docker image, allowing you to run OpenFace as part of the SynthARium project.
 
@@ -352,7 +352,7 @@ The "Configure OpenFace" step in the SynthARium Installer Launcher is designed t
 
 - Logs Section: The logs section below the "Open Face" button displays real-time updates on the configuration process. Messages such as "Checking for Docker installation in your computer," "Checking for Docker image in your computer," and "Requested OpenFace Docker image exists in your computer" provide feedback on the progress. If the configuration is successful, a message like "OpenFace successfully configured" will confirm that the setup is complete and that OpenFace is ready to use.
 
-### (Optional) Configure Experimenter Password
+### Configure Experimenter Password
 
 The "Configure Password" step in the SynthARium Installer Launcher allows you to set up an optional password for securing experiment logins within the SynthARium project. This is an important step if you want to ensure that access to your experiments is restricted and secure.
 
