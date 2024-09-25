@@ -6,9 +6,9 @@ The instructions for setting up the SynthARium Project are divided into 3 parts:
     - [Installing Python](#installing-python)
     - [Installing Node](#installing-node)
     - [Installing Git](#installing-git)
-    - [Installing Docker](#installing-docker)
-    - [Optional ngrok](#configure-ngrok)
-    - [Optional ChatGPT](#configure-chatgpt) 
+    - [Installing Docker](#installing-docker-(optional))
+    - [Optional ngrok](#configure-ngrok-(optional))
+    - [Optional ChatGPT](#configure-chatgpt-(optional)) 
 1) [Installer Installation](#installer-installation) 	
     - [Key Features](#key-features)
     - [Download Installer Launcher Application](#download-installer-launcher-application)
@@ -175,7 +175,7 @@ $ git config --global user.email "<email address linked to your github account>"
 ```
 
 
-### Installing Docker
+### Installing Docker (Optional)
 
 Docker Desktop is recommended for integrating the OpenFace tool with the SynthARium project. While Docker Desktop is not mandatory for running the basic SynthARium setup, it is necessary if you plan to utilize OpenFace for facial analysis during your experiments unless you intend to build OpenFace yourself (see [manual build instructions for openface](#building-openface-for-au-filter)). If you don't require this feature, you can skip this installation step. Otherwise, follow the instructions below to install Docker Desktop.
 
@@ -204,7 +204,7 @@ After installation, the Docker Desktop will run automatically. On the first run,
 Follow the prompts to complete the setup. This may include logging into a Docker account or creating one if you don't already have one.
 
 
-### Configure ngrok 
+### Configure ngrok (Optional)
 
 If you want your SynthARium instance to be accessible to the internet, one easy option is to sign up and use ngrok. If you plan to use Ngrok, for secure tunneling and remote access to your localhost server, you will need to configure it with an authentication token. This step is optional and only necessary if you require external access to your local development environment.
 
@@ -219,7 +219,7 @@ Note: If you already have an account, simply log in with your credentials.
 Access the Ngrok Dashboard, once you are logged in, you will be redirected to the Ngrok dashboard.
 Retrieve Your Authentication Token: On the dashboard, you will see a section labeled "Your Authtoken" or something similar. Copy the provided authentication token. This token will be used to configure Ngrok on your local machine in the installer application in [Step 1.4](https://docs.google.com/document/d/1pbafhj2a7fRbRjApaBNFbiCnIlBn85fogz1kTV9aY4o/edit#heading=h.il0x8c6bzzf9).
 
-### Configure ChatGPT 
+### Configure ChatGPT (Optional)
 
 To access the ChatGPT API or integrate it into SynthARium, you'll need to obtain an authentication token. This token is essential for secure access and will be used in your requests to the ChatGPT service.
 
