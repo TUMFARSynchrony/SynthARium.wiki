@@ -1,6 +1,6 @@
 # Hosting
 **Q: I cannot open the page of the hub. It just shows a blank screen or says the site does not exist**<br/>
-A: Make sure the url is exactly like printed in the console. Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
+A: Make sure the url is exactly like printed in the console (including the port number i.e. 8080). Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
 
 **Q: I can load the hub in the browser using localhost, but not when trying from a different computer.**<br/>
 A: This means accessing the website from the internet is not setup (correctly). Have a look at the [hosting guide](../Hosting#accessibility-from-the-internet).
