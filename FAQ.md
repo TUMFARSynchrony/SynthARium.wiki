@@ -1,7 +1,7 @@
 Do you have a question that is not addressed by this FAQ? Consider posting your question on our [discussion board](https://github.com/orgs/TUMFARSynchrony/discussions/categories/q-a).
 
 
-# Hosting
+# Hosting or Launching
 **Q: I cannot open the page of the hub. It just shows a blank screen or says the site does not exist**<br/>
 A: Make sure the url is exactly like printed in the console (including the port number i.e. 8080). Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
 
