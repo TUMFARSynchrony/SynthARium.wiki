@@ -423,11 +423,11 @@ Virtual environments are recommended for maintaining isolated environments acros
 
 or through [homebrew](https://formulae.brew.sh/formula/virtualenv) (if using OSX) or the Microsoft Store app (if using Windows)<!-- Add Windows link -->. We recommend creating your venv in the root folder of the project code, e.g. within the cloned repo and you can set your virtual environment for Python dependencies using: 
 
-OSX/Linix: `python3 -m venv exp-hub-venv`
+OSX/Linix: `python3 -m venv sar-venv`
 
-Windows: `py -m venv exp-hub-venv`
+Windows: `py -m venv sar-venv`
 
-Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv by running the following command in the same directory of your venv `source <name-of-venv>/bin/activate`	
+Where you can name the venv (`exp-hub-venv` above) anything that suits your purpose best. You can activate the venv by running the following command in the same directory of your venv `source <name-of-venv>/bin/activate`	 (for Linux + OSX) or `<name-of-venv>\Scripts\activate.bat` (for Windows))
  							
 (Note: the command may be python or either python3 depending on your installation and the PATH variable) <!-- TODO, link to figure out python version-->
 			
