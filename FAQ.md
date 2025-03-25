@@ -1,7 +1,12 @@
 Do you have a question that is not addressed by this FAQ? Consider posting your question on our [discussion board](https://github.com/orgs/TUMFARSynchrony/discussions/categories/q-a).
 
 
-# Hosting or Launching
+# Installation 
+**Q: When manually trying to run the project, I get `ImportError: cannot import name 'TypeGuard' from 'typing'`**<br/>
+A: check with the version of Python you are using to run the project with `python --version` and ensure it is at least 3.10. otherwise, you need to upgrade python. The current version of python tested with out project that run are: 3.10.4, 3.10.6, 3.10.7, 3.10.9, 3.11.6.
+
+
+# Hosting or Launching Application
 **Q: I cannot open the page of the hub. It just shows a blank screen or says the site does not exist**<br/>
 A: Make sure the url is exactly like printed in the console (including the port number i.e. 8080). Make sure to use `https://` when HTTPS is enabled and `http://` when its disabled.
 
